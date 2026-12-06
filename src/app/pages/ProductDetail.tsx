@@ -3,6 +3,7 @@ import { useParams, Link } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import { PRODUCTS, CATEGORIES } from '../data/products';
 import { MessageCircle, ArrowLeft } from 'lucide-react';
+import { SplitTitle } from '../components/catalogue';
 
 export function ProductDetail() {
   const { id } = useParams<{ id: string }>();
@@ -20,16 +21,17 @@ export function ProductDetail() {
 
   if (!product) {
     return (
-      <div className="pt-[100px] pb-24 min-h-[60vh] flex flex-col items-center justify-center bg-brand-cream text-center px-4">
-        <h1 className="font-serif text-3xl text-brand-dark-earth mb-4">
-          {isId ? 'Produk Tidak Ditemukan' : 'Product Not Found'}
+      <div className="pt-[140px] pb-24 min-h-[60vh] flex flex-col items-center justify-center bg-cream text-center px-6">
+        <h1 className="text-[36px] md:text-[44px] text-espresso mb-4">
+          <SplitTitle text={isId ? 'Produk Tidak Ditemukan' : 'Product Not Found'} />
         </h1>
-        <p className="text-neutral-500 font-sans mb-8">
+        <span className="gold-rule mx-auto mb-6" aria-hidden="true" />
+        <p className="text-muted mb-8">
           {isId ? 'Karya mebel yang Anda cari tidak tersedia.' : 'The requested furniture piece could not be located.'}
         </p>
         <Link
           to="/products"
-          className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-brand-terracotta text-white font-sans text-sm hover:bg-[#a55825] transition-colors"
+          className="btn"
         >
           <ArrowLeft size={16} />
           <span>{isId ? 'Kembali ke Katalog' : 'Return to Catalog'}</span>
@@ -56,52 +58,63 @@ export function ProductDetail() {
   );
   const whatsappUrl = `https://wa.me/6285168628421?text=${waMessage}`;
 
+  const bullets = (isSink ? SINK_BULLETS : WOOD_BULLETS).map(([id, en]) => (isId ? id : en));
+
+  const specs = [
+    {
+      label: isId ? 'Bahan' : 'Material',
+      value: isSink
+        ? isId
+          ? 'Batu sungai alami, dipahat dengan tangan'
+          : 'Natural river stone, hand-carved'
+        : product.material || (isId ? 'Kayu jati reklamasi atau pilihan premium' : 'Reclaimed or premium selected teak'),
+    },
+    {
+      label: isId ? 'Dimensi (P×L×T)' : 'Dimensions (W×D×H)',
+      value: product.dimensions || (isId ? 'Sesuai permintaan' : 'On request'),
+    },
+    {
+      label: isId ? 'Finishing' : 'Finish',
+      value: product.finish || (isId ? 'Sesuai permintaan' : 'On request'),
+    },
+];
+
   return (
-    <div className="pt-[68px] md:pt-[76px] min-h-screen bg-brand-cream">
-      {/* ─── Breadcrumb Strip ──────────────────────────────────── */}
-      <div className="w-full bg-[#f5f3ef] border-b border-brand-dark-earth/8">
-        <div className="max-w-7xl mx-auto px-6 lg:px-10 py-3 flex items-center justify-center gap-2 text-[13px] font-sans text-brand-dark-earth/50">
-          <Link to="/" className="hover:text-brand-dark-earth transition-colors">
+    <div className="pt-[72px] md:pt-[84px] min-h-screen bg-cream">
+      {/* Breadcrumb */}
+      <div className="border-b border-camel/40">
+        <nav
+          aria-label="Breadcrumb"
+          className="max-w-7xl mx-auto px-6 lg:px-10 py-4 eyebrow text-muted flex flex-wrap items-center justify-center gap-2"
+        >
+          <Link to="/" className="hover:text-espresso transition-colors">
             {isId ? 'Beranda' : 'Home'}
           </Link>
-          <span>/</span>
-          <Link to="/products" className="hover:text-brand-dark-earth transition-colors">
+          <span aria-hidden="true">/</span>
+          <Link to="/products" className="hover:text-espresso transition-colors">
             {isId ? 'Produk' : 'Products'}
           </Link>
-          <span>/</span>
-          <Link
-            to={`/products?category=${product.category}`}
-            className="hover:text-brand-dark-earth transition-colors"
-          >
+          <span aria-hidden="true">/</span>
+          <Link to={`/products?category=${product.category}`} className="hover:text-espresso transition-colors">
             {categoryLabel}
           </Link>
-          <span>/</span>
-          <span className="text-brand-dark-earth/80 font-medium truncate max-w-[200px] sm:max-w-none">
-            {product.name}
-          </span>
-        </div>
+          <span aria-hidden="true">/</span>
+          <span className="text-espresso truncate max-w-[200px] sm:max-w-none">{product.name}</span>
+        </nav>
       </div>
 
-      {/* ─── Detail Content ────────────────────────────────────── */}
-      <div className="max-w-6xl mx-auto px-6 lg:px-10 py-12 lg:py-16">
-        <Link
-          to="/products"
-          className="inline-flex items-center gap-1.5 text-xs uppercase tracking-widest text-neutral-500 hover:text-brand-dark-earth transition-colors mb-8 font-sans"
-        >
+      <div className="max-w-6xl mx-auto px-6 lg:px-10 py-12 lg:py-20">
+        <Link to="/products" className="inline-flex items-center gap-2 eyebrow text-muted hover:text-espresso transition-colors mb-10">
           <ArrowLeft size={14} />
           <span>{isId ? 'Kembali ke Katalog' : 'Back to Catalog'}</span>
         </Link>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-10 lg:gap-16 items-start">
-          {/* Image Container */}
-          <div className="relative aspect-square bg-white rounded-sm overflow-hidden flex items-center justify-center p-6 border border-brand-dark-earth/5 shadow-xs">
-            <img
-              src={product.image}
-              alt={product.name}
-              className="w-full h-full object-contain"
-            />
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-12 lg:gap-20 items-start">
+          {/* Image */}
+          <div className="arch relative aspect-[4/5] bg-white flex items-center justify-center p-8 border border-camel/40">
+            <img src={product.image} alt={product.name} className="w-full h-full object-contain" />
             {product.badge && (
-              <span className="absolute top-4 right-4 w-10 h-10 rounded-full bg-brand-terracotta text-white text-[11px] font-sans font-semibold flex items-center justify-center shadow-sm">
+              <span className="absolute bottom-4 left-1/2 -translate-x-1/2 eyebrow !text-[10px] bg-cream text-espresso px-2 py-1">
                 {product.badge}
               </span>
             )}
@@ -109,164 +122,78 @@ export function ProductDetail() {
 
           {/* Details */}
           <div className="flex flex-col">
-            <span className="text-xs uppercase tracking-[0.2em] font-medium text-brand-terracotta mb-2 font-sans">
-              {categoryLabel}
-            </span>
-            <h1 className="font-serif text-3xl md:text-4xl text-brand-dark-earth font-normal tracking-tight mb-4">
-              {product.name}
+            <p className="eyebrow text-muted mb-3">{categoryLabel}</p>
+            <h1 className="text-[36px] md:text-[48px] leading-[1.08] text-espresso">
+              <SplitTitle text={product.name} />
             </h1>
+            <span className="gold-rule mt-6 mb-8" aria-hidden="true" />
 
-            {/* Material & Spec Fields */}
-            <div className="space-y-2 mb-6 text-sm font-sans border-b border-brand-dark-earth/10 pb-6">
-              <p className="text-neutral-600">
-                <span className="font-medium text-brand-dark-earth">
-                  {isId ? 'Bahan:' : 'Material:'}
-                </span>{' '}
-                {isSink
+            <dl className="mb-8 border-t border-espresso/15">
+              {specs.map((spec) => (
+                <div key={spec.label} className="grid grid-cols-[minmax(0,2fr)_minmax(0,3fr)] gap-4 py-3 border-b border-espresso/15">
+                  <dt className="eyebrow text-muted pt-1">{spec.label}</dt>
+                  <dd className="text-espresso">{spec.value}</dd>
+                </div>
+              ))}
+            </dl>
+
+            <p className="text-espresso/90 mb-10">
+              {product.description ||
+                (isSink
                   ? isId
-                    ? 'Batu sungai alami, dipahat dengan tangan'
-                    : 'Natural river stone, hand-carved'
-                  : product.material ||
-                    (isId
-                      ? 'Kayu jati reklamasi atau pilihan premium'
-                      : 'Reclaimed or premium selected teak')}
-              </p>
-              <p className="text-neutral-600">
-                <span className="font-medium text-brand-dark-earth">
-                  {isId ? 'Dimensi (P×L×T):' : 'Dimensions (W×D×H):'}
-                </span>{' '}
-                {product.dimensions || (isId ? 'Sesuai permintaan' : 'On request')}
-              </p>
-              <p className="text-neutral-600">
-                <span className="font-medium text-brand-dark-earth">
-                  {isId ? 'Finishing:' : 'Finish:'}
-                </span>{' '}
-                {product.finish || (isId ? 'Sesuai permintaan' : 'On request')}
-              </p>
-            </div>
+                    ? 'Wastafel batu sungai alami dipahat dengan tangan dari batuan utuh.'
+                    : 'Natural river stone vessel basin hand-carved from solid boulder.'
+                  : isId
+                  ? 'Kriya kayu jati solid dibuat di Kudus, Jawa Tengah dengan sambungan purus & pasak tradisional serta finishing ramah lingkungan.'
+                  : 'Solid teak woodcraft handcrafted in Kudus, Central Java with traditional mortise and tenon joinery and botanical oil finish.')}
+            </p>
 
-            {/* Description */}
-            <div className="mb-8">
-              <p className="font-sans text-brand-dark-earth/75 text-sm md:text-base leading-relaxed">
-                {product.description ||
-                  (isSink
-                    ? isId
-                      ? 'Wastafel batu sungai alami dipahat dengan tangan dari batuan utuh.'
-                      : 'Natural river stone vessel basin hand-carved from solid boulder.'
-                    : isId
-                    ? 'Kriya kayu jati solid dibuat di Kudus, Jawa Tengah dengan sambungan purus & pasak tradisional serta finishing ramah lingkungan.'
-                    : 'Solid teak woodcraft handcrafted in Kudus, Central Java with traditional mortise and tenon joinery and botanical oil finish.')}
-              </p>
-            </div>
-
-            {/* CTA Buttons */}
             <div className="flex flex-col sm:flex-row gap-4">
-              <a
-                href={whatsappUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2.5 px-8 py-3.5 rounded-full bg-[#25D366] text-white font-sans text-sm font-medium hover:bg-[#20ba59] transition-all shadow-sm"
-              >
-                <MessageCircle size={18} />
+              <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className="btn">
+                <MessageCircle size={16} strokeWidth={1.6} />
                 <span>{isId ? 'Konsultasi via WhatsApp' : 'Inquire on WhatsApp'}</span>
               </a>
-
-              <Link
-                to="/contact"
-                className="inline-flex items-center justify-center px-8 py-3.5 rounded-full bg-brand-dark-earth text-white font-sans text-sm font-medium hover:bg-[#3f3326] transition-all shadow-sm"
-              >
+              <Link to="/contact" className="btn">
                 {isId ? 'Pemesanan Khusus' : 'Custom Order Inquiries'}
               </Link>
             </div>
 
-            {/* Category-Specific Bullets */}
-            <div className="mt-8 pt-6 border-t border-brand-dark-earth/10 space-y-2.5 text-xs md:text-[13px] text-neutral-600 font-sans">
-              {isSink ? (
-                <>
-                  <p className="flex items-center gap-2">
-                    <span className="text-brand-terracotta font-serif font-bold">✓</span>
-                    <span>
-                      {isId
-                        ? 'Batu sungai alami asli, dipahat langsung dengan tangan'
-                        : 'Natural river stone, hand-carved from solid boulder'}
-                    </span>
-                  </p>
-                  <p className="flex items-center gap-2">
-                    <span className="text-brand-terracotta font-serif font-bold">✓</span>
-                    <span>
-                      {isId
-                        ? 'Tekstur organik alami yang unik di setiap karya'
-                        : 'Unique organic texture and natural stone variation'}
-                    </span>
-                  </p>
-                  <p className="flex items-center gap-2">
-                    <span className="text-brand-terracotta font-serif font-bold">✓</span>
-                    <span>
-                      {isId
-                        ? 'Dimensi kustom dan pesanan khusus tersedia sesuai permintaan'
-                        : 'Custom sizes & bespoke dimensions available upon request'}
-                    </span>
-                  </p>
-                  <p className="flex items-center gap-2">
-                    <span className="text-brand-terracotta font-serif font-bold">✓</span>
-                    <span>
-                      {isId
-                        ? 'Pengemasan peti kayu standar ekspor & pengiriman internasional'
-                        : 'Safe export-grade crating & international shipping'}
-                    </span>
-                  </p>
-                </>
-              ) : (
-                <>
-                  <p className="flex items-center gap-2">
-                    <span className="text-brand-terracotta font-serif font-bold">✓</span>
-                    <span>
-                      {isId
-                        ? 'Kayu jati reklamasi atau pilihan premium dari Kudus'
-                        : 'Reclaimed or premium selected teak from Kudus'}
-                    </span>
-                  </p>
-                  <p className="flex items-center gap-2">
-                    <span className="text-brand-terracotta font-serif font-bold">✓</span>
-                    <span>
-                      {isId
-                        ? 'Dirakit dengan sambungan purus & pasak tradisional'
-                        : 'Handcrafted with traditional mortise & tenon joinery'}
-                    </span>
-                  </p>
-                  <p className="flex items-center gap-2">
-                    <span className="text-brand-terracotta font-serif font-bold">✓</span>
-                    <span>
-                      {isId
-                        ? 'Dimensi kustom dan pesanan khusus tersedia sesuai permintaan'
-                        : 'Custom sizes & bespoke dimensions available upon request'}
-                    </span>
-                  </p>
-                  <p className="flex items-center gap-2">
-                    <span className="text-brand-terracotta font-serif font-bold">✓</span>
-                    <span>
-                      {isId
-                        ? 'Pengemasan standar ekspor aman & pengiriman ke seluruh dunia'
-                        : 'Safe export-grade packaging & worldwide shipping'}
-                    </span>
-                  </p>
-                </>
-              )}
-            </div>
+            <ul className="mt-10 pt-8 border-t border-espresso/15 space-y-3 text-[15px] text-espresso/90">
+              {bullets.map((b) => (
+                <li key={b} className="flex gap-3">
+                  <span className="mt-[0.8em] w-4 h-px bg-camel flex-shrink-0" aria-hidden="true" />
+                  <span>{b}</span>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       </div>
 
-      {/* ─── Floating WhatsApp Button ──────────────────────────── */}
+      {/* Floating WhatsApp button */}
       <a
         href="https://wa.me/6285168628421"
         target="_blank"
         rel="noopener noreferrer"
-        className="fixed bottom-6 right-6 z-50 w-14 h-14 rounded-full bg-[#25D366] text-white flex items-center justify-center shadow-lg hover:shadow-xl hover:scale-105 transition-all duration-200"
+        className="fixed bottom-6 right-6 z-40 w-14 h-14 rounded-[6px] bg-espresso text-cream border border-camel flex items-center justify-center hover:bg-forest transition-colors duration-200"
         aria-label="Chat on WhatsApp"
       >
-        <MessageCircle size={26} strokeWidth={2} />
+        <MessageCircle size={24} strokeWidth={1.6} />
       </a>
     </div>
   );
 }
+
+const SINK_BULLETS: [string, string][] = [
+  ["Batu sungai alami asli, dipahat langsung dengan tangan", "Natural river stone, hand-carved from solid boulder"],
+  ["Tekstur organik alami yang unik di setiap karya", "Unique organic texture and natural stone variation"],
+  ["Dimensi kustom dan pesanan khusus tersedia sesuai permintaan", "Custom sizes & bespoke dimensions available upon request"],
+  ["Pengemasan peti kayu standar ekspor & pengiriman internasional", "Safe export-grade crating & international shipping"],
+];
+
+const WOOD_BULLETS: [string, string][] = [
+  ["Kayu jati reklamasi atau pilihan premium dari Kudus", "Reclaimed or premium selected teak from Kudus"],
+  ["Dirakit dengan sambungan purus & pasak tradisional", "Handcrafted with traditional mortise & tenon joinery"],
+  ["Dimensi kustom dan pesanan khusus tersedia sesuai permintaan", "Custom sizes & bespoke dimensions available upon request"],
+  ["Pengemasan standar ekspor aman & pengiriman ke seluruh dunia", "Safe export-grade packaging & worldwide shipping"],
+];

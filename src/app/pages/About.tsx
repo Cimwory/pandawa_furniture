@@ -1,14 +1,8 @@
 import { Link } from 'react-router';
-import { ImageWithFallback } from '../components/figma/ImageWithFallback';
 import { useTranslation } from 'react-i18next';
 import artisanImg from '../assets/d455cb17ae1190210b91ca432cd6a6d574f3963a.png';
 import { VisualShowcase } from '../components/VisualShowcase';
-import {
-  Particles,
-  Magnet,
-  CountUp,
-  SpotlightCard,
-} from '../components/reactbits';
+import { Reveal, SectionHeader, SplitTitle } from '../components/catalogue';
 
 export function About() {
   const { t } = useTranslation();
@@ -18,184 +12,124 @@ export function About() {
     if (el) el.scrollIntoView({ behavior: 'smooth' });
   };
 
+  const heroTitle = `${t('about.hero.headlinePart1')} *${t('about.hero.headlineHighlight')}* ${t(
+    'about.hero.headlinePart2'
+  )}`;
+
+  const pillars = [1, 2, 3].map((n) => ({
+    n: `0${n}`,
+    title: t(`about.pillar${n}.title`),
+    desc: t(`about.pillar${n}.desc`),
+  }));
+
   return (
-    <div className="pt-[68px] md:pt-[76px]">
-      {/* REFINED HERO SECTION: Warm Artisanal Editorial & Master Craft Showcase */}
-      <section className="relative w-full overflow-hidden bg-[#FAF7F2] border-b border-brand-dark-earth/10">
-
-        {/* Warm Subtle Ambient Wood Glows */}
-        <div className="absolute top-1/4 left-1/6 w-[450px] h-[450px] rounded-full bg-brand-terracotta/8 blur-[120px] pointer-events-none" />
-        <div className="absolute bottom-10 right-1/6 w-[400px] h-[400px] rounded-full bg-brand-deep-olive/8 blur-[120px] pointer-events-none" />
-
-        {/* Ambient Floating Warm Teak Dust */}
-        <Particles
-          className="z-5"
-          quantity={20}
-          color="#BE733D"
-          size={1.5}
-          staticity={40}
-        />
-
-        <div className="max-w-7xl mx-auto px-6 md:px-12 py-16 md:py-24 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center relative z-10">
-
-          {/* LEFT COLUMN: Narrative & Craftsmanship Essence */}
-          <div className="lg:col-span-6 flex flex-col justify-center text-left">
-
-            {/* High-Impact Editorial Headline */}
-            <h1 className="font-serif text-3xl sm:text-4xl md:text-5xl lg:text-[52px] font-normal text-brand-dark-earth tracking-tight leading-[1.15] mb-6">
-              {t('about.hero.headlinePart1')}{' '}
-              <span className="italic text-brand-terracotta font-serif">
-                {t('about.hero.headlineHighlight')}
-              </span>{' '}
-              {t('about.hero.headlinePart2')}
+    <div>
+      {/* Hero */}
+      <section className="frame-inset bg-forest text-cream">
+        <div className="max-w-5xl mx-auto px-10 md:px-14 pt-40 pb-28 md:pt-48 md:pb-36 text-center">
+          <Reveal>
+            <p className="eyebrow text-camel mb-6">{t('about.hero.eyebrow')}</p>
+            <h1 className="text-[clamp(40px,5vw,68px)] leading-[1.08] tracking-[-0.015em]">
+              <SplitTitle text={heroTitle} />
             </h1>
-
-            {/* Narrative Subtext */}
-            <p className="text-base md:text-lg text-brand-dark-earth/80 leading-relaxed mb-10 max-w-xl font-sans">
-              {t('about.hero.subtext')}
-            </p>
-
-            {/* Clean, Tactile Action Buttons - Enlarged and moved up */}
-            <div className="flex flex-wrap items-center gap-4 sm:gap-5">
-              <Magnet magnetStrength={0.2} className="w-full sm:w-auto">
-                <button
-                  onClick={scrollToFoundation}
-                  className="group w-full sm:w-auto inline-flex items-center justify-center gap-3 bg-brand-terracotta text-white h-14 sm:h-16 px-8 sm:px-10 rounded-full text-base font-semibold hover:bg-[#a55825] shadow-lg shadow-brand-terracotta/25 hover:shadow-xl hover:shadow-brand-terracotta/35 transition-all duration-300 cursor-pointer"
-                >
-                  <span>{t('about.hero.btnPhilosophy')}</span>
-                  <span className="text-sm transition-transform duration-300 group-hover:translate-y-1">↓</span>
-                </button>
-              </Magnet>
-
-              <Magnet magnetStrength={0.15} className="w-full sm:w-auto">
-                <Link
-                  to="/production"
-                  className="group w-full sm:w-auto inline-flex items-center justify-center gap-3 border-2 border-brand-dark-earth/20 bg-white/90 hover:bg-white text-brand-dark-earth h-14 sm:h-16 px-8 sm:px-9 rounded-full text-base font-semibold hover:border-brand-dark-earth transition-all duration-300 shadow-sm hover:shadow-md"
-                >
-                  <span>{t('about.hero.btnProcess')}</span>
-                  <span className="text-sm transition-transform duration-300 group-hover:translate-x-1">→</span>
-                </Link>
-              </Magnet>
+            <span className="gold-rule mx-auto mt-8 mb-10" aria-hidden="true" />
+            <div className="flex flex-col sm:flex-row gap-4 justify-center">
+              <button type="button" onClick={scrollToFoundation} className="btn btn-light">
+                {t('about.hero.btnPhilosophy')} <span aria-hidden="true">↓</span>
+              </button>
+              <Link to="/production" className="btn btn-light">
+                {t('about.hero.btnProcess')} <span aria-hidden="true">→</span>
+              </Link>
             </div>
+          </Reveal>
+        </div>
+      </section>
 
-          </div>
-
-          {/* RIGHT COLUMN: Master Artisan Showcase Portrait */}
-          <div className="lg:col-span-6 relative">
-            <div
-              className="relative rounded-3xl overflow-hidden bg-[#EAE2D8] border border-[#2D241B]/15 shadow-2xl transition-all duration-500 group"
-            >
-
-              {/* Subtle Natural Header Tag */}
-              <div className="px-6 py-3.5 bg-white/95 backdrop-blur-md text-brand-dark-earth flex items-center justify-between border-b border-brand-dark-earth/10 z-20 relative">
-                <div className="flex items-center gap-2.5">
-                  <span className="w-2 h-2 rounded-full bg-brand-deep-olive" />
-                  <span className="font-serif font-bold tracking-wide text-sm">
-                    {t('about.hero.artisanName')}
-                  </span>
-                </div>
-                <span className="text-xs text-brand-dark-earth/60 font-medium font-sans">
-                  {t('about.hero.artisanExp')}
-                </span>
-              </div>
-
-              {/* Main Image Container with Soft Natural Lighting */}
-              <div className="relative h-[460px] sm:h-[520px] w-full overflow-hidden bg-[#2D241B]/5">
-                <ImageWithFallback
+      {/* Story */}
+      <section className="bg-cream py-section-gap-mobile md:py-section-gap-desktop">
+        <div className="max-w-6xl mx-auto px-6 lg:px-10 grid grid-cols-1 md:grid-cols-2 gap-14 lg:gap-24 items-center">
+          <Reveal>
+            <figure className="max-w-md mx-auto">
+              <div className="arch aspect-[4/5] bg-beige">
+                <img
                   src={artisanImg}
                   alt="Pak Alex / Mr. Alex - Owner of Pandawa Furniture Workshop"
-                  className="object-cover object-center w-full h-full transition-transform duration-700 ease-out group-hover:scale-104"
+                  className="w-full h-full object-cover object-center"
                 />
               </div>
+              <figcaption className="eyebrow text-muted text-center mt-5">{t('about.hero.artisanName')}</figcaption>
+            </figure>
+          </Reveal>
 
-            </div>
-          </div>
-
+          <Reveal delay={120} className="text-center md:text-left">
+            <p className="eyebrow text-muted mb-4">{t('about.hero.badge')}</p>
+            <h2 className="text-[32px] md:text-[44px] leading-[1.1] text-espresso">
+              <SplitTitle text={t('about.story.title')} />
+            </h2>
+            <span className="gold-rule mt-6 mb-8 mx-auto md:mx-0" aria-hidden="true" />
+            <p className="text-espresso/90 mb-6">{t('about.hero.subtext')}</p>
+            <blockquote className="border-l border-camel pl-5 text-muted italic text-left">
+              {t('about.hero.artisanQuote')}
+            </blockquote>
+          </Reveal>
         </div>
       </section>
 
-      {/* Dynamic Stats Section with React Bits CountUp (20+ Years, 90% Export) */}
-      <section className="bg-brand-cream/60 border-y border-brand-dark-earth/10 py-16">
-        <div className="max-w-3xl mx-auto px-grid-margin grid grid-cols-1 sm:grid-cols-2 gap-8 md:gap-16 text-center">
-          <div className="p-4">
-            <div className="font-serif text-4xl md:text-5xl font-bold text-brand-terracotta mb-2">
-              <CountUp to={20} suffix="+" duration={2.0} />
-            </div>
-            <p className="text-xs md:text-sm font-medium uppercase tracking-wider text-brand-dark-earth/70 font-sans">
-              {t('about.stats.experience')}
-            </p>
-          </div>
-          <div className="p-4">
-            <div className="font-serif text-4xl md:text-5xl font-bold text-brand-deep-olive mb-2">
-              <CountUp to={90} suffix="%" duration={2.2} />
-            </div>
-            <p className="text-xs md:text-sm font-medium uppercase tracking-wider text-brand-dark-earth/70 font-sans">
-              {t('about.stats.wood')}
-            </p>
+      {/* Stats */}
+      <section className="bg-beige py-16 md:py-20">
+        <div className="max-w-3xl mx-auto px-6 grid grid-cols-1 sm:grid-cols-2 text-center">
+          <Reveal className="py-6 sm:border-r border-espresso/20">
+            <p className="text-[56px] md:text-[64px] font-light leading-none text-espresso mb-4">20+</p>
+            <p className="eyebrow text-espresso">{t('about.stats.experience')}</p>
+          </Reveal>
+          <Reveal delay={120} className="py-6">
+            <p className="text-[56px] md:text-[64px] font-light leading-none text-espresso mb-4">90%</p>
+            <p className="eyebrow text-espresso">{t('about.stats.wood')}</p>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* Foundation pillars */}
+      <section
+        id="foundation-section"
+        className="frame-inset bg-espresso text-cream py-section-gap-mobile md:py-section-gap-desktop scroll-mt-20"
+      >
+        <div className="max-w-6xl mx-auto px-10 md:px-14">
+          <SectionHeader
+            tone="dark"
+            eyebrow={t('about.foundation.badge')}
+            title={t('about.foundation.title')}
+            desc={t('about.foundation.desc')}
+            className="mb-16 md:mb-20"
+          />
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-14 md:gap-12">
+            {pillars.map((p, i) => (
+              <Reveal key={p.n} delay={i * 120} className="text-center md:text-left">
+                <p className="text-[48px] font-light leading-none text-camel mb-6" aria-hidden="true">
+                  {p.n}
+                </p>
+                <h3 className="text-[24px] mb-4">
+                  <SplitTitle text={p.title} />
+                </h3>
+                <p className="text-cream/80">{p.desc}</p>
+              </Reveal>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* Our Foundation with SpotlightCard */}
-      <section id="foundation-section" className="max-w-7xl mx-auto px-grid-margin py-section-gap-desktop scroll-mt-24">
-        <div className="text-center mb-16">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full border border-brand-dark-earth/15 bg-white/70 text-xs font-medium text-brand-terracotta uppercase tracking-wider mb-3 font-sans">
-            <span>{t('about.foundation.badge')}</span>
-          </div>
-          <h2 className="font-serif text-3xl md:text-4xl text-brand-dark-earth mb-4 font-normal tracking-tight">{t('about.foundation.title')}</h2>
-          <div className="w-16 h-1 bg-brand-terracotta mx-auto rounded-full"></div>
-        </div>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-grid-gutter">
-          <SpotlightCard 
-            spotlightColor="rgba(190, 115, 61, 0.15)"
-            borderColor="rgba(190, 115, 61, 0.3)"
-            className="p-10 text-center shadow-level1 bg-white hover:-translate-y-1 transition-transform duration-300 rounded-2xl"
-          >
-            <span className="material-symbols-outlined text-4xl text-brand-terracotta mb-6 block" style={{ fontVariationSettings: "'wght' 300" }}>family_history</span>
-            <h3 className="font-serif text-xl text-brand-dark-earth mb-4 font-normal">{t('about.pillar1.title')}</h3>
-            <p className="text-sm text-brand-dark-earth/75 leading-relaxed font-sans">{t('about.pillar1.desc')}</p>
-          </SpotlightCard>
-
-          <SpotlightCard 
-            spotlightColor="rgba(80, 100, 67, 0.15)"
-            borderColor="rgba(80, 100, 67, 0.3)"
-            className="p-10 text-center shadow-level1 bg-white hover:-translate-y-1 transition-transform duration-300 rounded-2xl"
-          >
-            <span className="material-symbols-outlined text-4xl text-brand-deep-olive mb-6 block" style={{ fontVariationSettings: "'wght' 300" }}>forest</span>
-            <h3 className="font-serif text-xl text-brand-dark-earth mb-4 font-normal">{t('about.pillar2.title')}</h3>
-            <p className="text-sm text-brand-dark-earth/75 leading-relaxed font-sans">{t('about.pillar2.desc')}</p>
-          </SpotlightCard>
-
-          <SpotlightCard 
-            spotlightColor="rgba(72, 49, 36, 0.15)"
-            borderColor="rgba(72, 49, 36, 0.3)"
-            className="p-10 text-center shadow-level1 bg-white hover:-translate-y-1 transition-transform duration-300 rounded-2xl"
-          >
-            <span className="material-symbols-outlined text-4xl text-brand-cocoa-brown mb-6 block" style={{ fontVariationSettings: "'wght' 300" }}>architecture</span>
-            <h3 className="font-serif text-xl text-brand-dark-earth mb-4 font-normal">{t('about.pillar3.title')}</h3>
-            <p className="text-sm text-brand-dark-earth/75 leading-relaxed font-sans">{t('about.pillar3.desc')}</p>
-          </SpotlightCard>
-        </div>
-      </section>
-
-      {/* Visual Showcase (Drift Wall) */}
+      {/* Gallery spread */}
       <VisualShowcase />
 
-      {/* Mission Statement with Particles */}
-      <section className="bg-brand-deep-olive py-section-gap-desktop px-grid-margin relative overflow-hidden">
-        <Particles
-          className="z-5"
-          quantity={25}
-          color="#d2eabf"
-          size={1.5}
-        />
-        <div className="max-w-4xl mx-auto text-center relative z-10">
-          <span className="material-symbols-outlined text-4xl text-brand-cream mb-8 opacity-50 block" style={{ fontVariationSettings: "'wght' 300" }}>format_quote</span>
-          <p 
-            className="font-serif text-2xl sm:text-3xl md:text-4xl text-brand-cream mb-8 leading-relaxed font-normal"
+      {/* Mission */}
+      <section className="frame-inset bg-forest text-cream py-section-gap-mobile md:py-section-gap-desktop px-10">
+        <Reveal className="max-w-4xl mx-auto text-center">
+          <span className="gold-rule mx-auto mb-10" aria-hidden="true" />
+          <p
+            className="text-[24px] sm:text-[30px] md:text-[36px] font-light leading-[1.4]"
             dangerouslySetInnerHTML={{ __html: t('about.mission.quote') }}
           />
-        </div>
+        </Reveal>
       </section>
     </div>
   );

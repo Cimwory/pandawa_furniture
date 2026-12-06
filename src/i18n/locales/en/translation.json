@@ -19,7 +19,8 @@
     "mobileTitle": "Collection Navigation",
     "mobileSubtitle": "Solid Teak Woodcraft",
     "consultation": "Design Consultation",
-    "mobileConsultation": "Design & Bespoke Order"
+    "mobileConsultation": "Design & Bespoke Order",
+    "place": "Kudus · Indonesia"
   },
   "footer": {
     "desc": "Timeless elegance from Indonesian reclaimed and selected teak.",
@@ -40,18 +41,26 @@
       "locationTitle": "Location",
       "locationDesc": "Jln. Lingkar Selatan Kudus–Jepara Km 3, Desa Pasuruhan Kidul, Kudus"
     },
-    "copyright": "© 2026 Pandawa Furniture. All rights reserved."
+    "copyright": "© 2026 Pandawa Furniture. All rights reserved.",
+    "about": {
+      "title": "About",
+      "text": "A family furniture workshop in Kudus, Central Java.\nReclaimed teak furniture and natural stone sinks, crafted for homes around the world."
+    },
+    "contactTitle": "Contact",
+    "warehouseTitle": "Warehouse",
+    "bottom": "© Pandawa Furniture · Kudus, Central Java, Indonesia"
   },
   "home": {
     "hero": {
-      "title": "Timeless Craft, Naturally Evolved",
+      "title": "*Timeless* Craft, *Naturally* Evolved",
       "desc": "Where heritage craftsmanship meets sustainable luxury. Each piece tells a story of nature, tradition, and modern living.",
       "explore": "Explore Collection",
-      "chat": "Chat with us"
+      "chat": "Chat with us",
+      "eyebrow": "Sustainable Furniture – Kudus, Indonesia"
     },
     "pillars": {
       "badge": "Pandawa Craft Pillars",
-      "title": "The Excellence of Pandawa Furniture"
+      "title": "*The* Excellence of Pandawa Furniture"
     },
     "values": {
       "badge1": "Sustainable Wood",
@@ -72,19 +81,35 @@
     },
     "collection": {
       "badge": "Curated Pandawa Collection",
-      "title": "Signature Pieces",
+      "title": "*The* Collection",
       "viewAll": "View Full Catalog",
       "viewAllBtn": "VIEW ALL PRODUCTS",
       "loadMore": "Show More Collections (+{{count}})"
     },
     "cta": {
-      "title": "Design Your Own Piece",
+      "title": "*Design* Your Own Piece",
       "desc": "Let's discuss your vision and craft furniture that perfectly fits your space and style.",
       "button": "Start Your Custom Order"
+    },
+    "reach": {
+      "eyebrow": "90% Export · Shipped Worldwide",
+      "title": "*Global* Reach",
+      "desc": "To date, 90% of our sales are generated through exports; our product quality and shipping adhere to international export standards.",
+      "countries": {
+        "us": "U.S.",
+        "es": "Spain",
+        "uk": "U.K.",
+        "be": "Belgium",
+        "nl": "Netherlands",
+        "tw": "Taiwan",
+        "mu": "Mauritius",
+        "in": "India"
+      }
     }
   },
   "showcase": {
-    "title": "A Glimpse of Our Art"
+    "title": "*A* Glimpse of Our Art",
+    "eyebrow": "From the Workshop"
   },
   "about": {
     "hero": {
@@ -109,18 +134,20 @@
       "artisanName": "Mr. Alex · Owner Pandawa Furniture",
       "artisanExp": "Two Decades of Craftsmanship",
       "artisanBadge": "Kudus Craft Dedication",
-      "artisanQuote": "\"Every grain of teak carries its own soul and character. Our calling is to patiently nurture it into a living heirloom that graces your home for generations.\""
+      "artisanQuote": "\"Every grain of teak carries its own soul and character. Our calling is to patiently nurture it into a living heirloom that graces your home for generations.\"",
+      "eyebrow": "Two Decades of Craftsmanship"
     },
     "stats": {
       "experience": "20+ Years of Craftsmanship",
       "wood": "90% Export",
       "shipped": "Handcrafted Pieces Delivered",
       "artisans": "Master Artisans in Kudus",
-      "furniture": "Heirloom Grade Craftsmanship"
+      "furniture": "Heirloom Grade Craftsmanship",
+      "eyebrow": "At a Glance"
     },
     "foundation": {
       "badge": "PHILOSOPHY & CORE VALUES",
-      "title": "Our Foundation",
+      "title": "*Our* Foundation",
       "desc": "Pandawa Furniture is built upon three main pillars that define who we are and what we create."
     },
     "pillar1": {
@@ -136,7 +163,10 @@
       "desc": "Aged recycled teak possesses unique textures and exceptional durability. The marks of history and weather make every piece stronger, more beautiful, and truly one-of-a-kind."
     },
     "mission": {
-      "quote": "Our mission is to bridge the gap between ancient Indonesian woodworking <span class=\"font-bold text-brand-terracotta\">heritage</span> and <span class=\"font-bold text-brand-terracotta\">modern</span>, conscious living. We craft heirloom pieces not just for today, but for generations, ensuring every cut <span class=\"font-bold text-brand-terracotta\">respects the earth</span>."
+      "quote": "Our mission is to bridge the gap between ancient Indonesian woodworking <span class=\"font-semibold text-camel\">heritage</span> and <span class=\"font-semibold text-camel\">modern</span>, conscious living. We craft heirloom pieces not just for today, but for generations, ensuring every cut <span class=\"font-semibold text-camel\">respects the earth</span>."
+    },
+    "story": {
+      "title": "*Pandawa* Story"
     }
   },
   "products": {
@@ -178,7 +208,8 @@
     "card": {
       "badge": "Pandawa Craft",
       "origin": "Kudus Craft",
-      "inquire": "Inquire Product"
+      "inquire": "Inquire Product",
+      "inquireShort": "Inquire"
     },
     "customSize": {
       "title": "Need Custom Dimensions?",
@@ -222,12 +253,30 @@
       "button": "Chat with us"
     },
     "items": {
-      "p1": { "name": "Rustic Dining Table", "desc": "Gather around the warmth of reclaimed teak" },
-      "p2": { "name": "Lounge Teak Chair", "desc": "Comfort meets artisan craftsmanship" },
-      "p3": { "name": "Water Sink Stone", "desc": "Hand-carved elegance for your sanctuary" },
-      "p4": { "name": "Coffee Table Minimalist", "desc": "Centerpieces that spark conversation" },
-      "p5": { "name": "Vintage Sideboard", "desc": "Elegant solutions for organized living" },
-      "p6": { "name": "Bedroom Wardrobe", "desc": "Rest in sustainable elegance" }
+      "p1": {
+        "name": "Rustic Dining Table",
+        "desc": "Gather around the warmth of reclaimed teak"
+      },
+      "p2": {
+        "name": "Lounge Teak Chair",
+        "desc": "Comfort meets artisan craftsmanship"
+      },
+      "p3": {
+        "name": "Water Sink Stone",
+        "desc": "Hand-carved elegance for your sanctuary"
+      },
+      "p4": {
+        "name": "Coffee Table Minimalist",
+        "desc": "Centerpieces that spark conversation"
+      },
+      "p5": {
+        "name": "Vintage Sideboard",
+        "desc": "Elegant solutions for organized living"
+      },
+      "p6": {
+        "name": "Bedroom Wardrobe",
+        "desc": "Rest in sustainable elegance"
+      }
     }
   },
   "production": {
@@ -236,7 +285,7 @@
       "desc": "From reclaimed wood to your home — a transparent journey of craftsmanship, sustainability, and care."
     },
     "process": {
-      "title": "Our Transparent Process",
+      "title": "*Our* Transparent Process",
       "desc": "We believe in complete transparency. Here's exactly how your furniture goes from reclaimed wood to a finished masterpiece.",
       "steps": {
         "s1": {
@@ -255,10 +304,11 @@
           "title": "Global Shipping",
           "desc": "We deliver our products across the world with trusted logistic providers to ensure your furniture arrives safely, no matter where you are. We have shipped to the U.S., Spain, the U.K., Belgium, the Netherlands, Taiwan, India and the UAE. Each piece is carefully crated with protective materials and full tracking is provided."
         }
-      }
+      },
+      "eyebrow": "From Timber to Heirloom"
     },
     "craft": {
-      "title": "Craftsmanship in Every Detail",
+      "title": "*Craftsmanship* in Every Detail",
       "desc1": "Our artisans honor the wood's history and create pieces that will be cherished for generations.",
       "desc2": "From selecting the ideal timber to the final hand-rubbed botanical finish, every step is performed with care, skill, and respect for the natural material.",
       "point1": "Traditional joinery techniques",
@@ -266,14 +316,36 @@
       "point3": "Rigorous quality inspection at every stage"
     },
     "shipping": {
-      "title": "Global Shipping",
+      "title": "*Global* Shipping",
       "desc": "We ship worldwide, ensuring your furniture arrives in pristine condition."
+    },
+    "ordering": {
+      "eyebrow": "How to Order",
+      "title": "*Ordering* Process",
+      "desc": "Four clear steps from the first conversation to delivery at your door.",
+      "s1": {
+        "title": "Design Consultation",
+        "desc": "Share your ideas, dimensions and references with our team via WhatsApp or email. We advise on timber, finish and construction."
+      },
+      "s2": {
+        "title": "Payment",
+        "desc": "Once the design and quotation are agreed, a down payment confirms your order and secures its place in our production schedule."
+      },
+      "s3": {
+        "title": "Production",
+        "desc": "Our skilled artisans use traditional techniques passed down through generations. Each joint, curve, and surface is carefully shaped by hand, bringing timeless designs to life while preserving time-honored craftsmanship."
+      },
+      "s4": {
+        "title": "Shipping",
+        "desc": "Each piece is safeguarded with export-grade protective packaging, featuring multi-layer foam wrapping, reinforced corner guards, and custom wooden crating to ensure pristine arrival across any journey."
+      }
     }
   },
   "contact": {
     "hero": {
-      "title": "Get in Touch",
-      "desc": "Let's discuss your custom furniture project. We're here to bring your vision to life."
+      "title": "*Get* in Touch",
+      "desc": "Let's discuss your custom furniture project. We're here to bring your vision to life.",
+      "eyebrow": "Workshop & Warehouse · Kudus"
     },
     "methods": {
       "wa": {
@@ -293,13 +365,13 @@
       "email": "Email"
     },
     "cta": {
-      "title": "Ready to craft your legacy?",
+      "title": "*Ready* to craft your legacy?",
       "desc": "Every piece tells a story. Let us help you tell yours with sustainable, handcrafted precision.",
       "button": "Start a Project"
     }
   },
   "notFound": {
-    "title": "Page Not Found",
+    "title": "*Page* Not Found",
     "desc": "The page you're looking for doesn't exist.",
     "button": "Return Home"
   }

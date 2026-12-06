@@ -1,66 +1,80 @@
-import { Link } from 'react-router';
 import { useTranslation } from 'react-i18next';
-import { Mail, MessageCircle, MapPin } from 'lucide-react';
 
 export function Footer() {
   const { t } = useTranslation();
+  const aboutLines = t('footer.about.text').split('\n');
 
   return (
-    <footer className="bg-surface-container-high dark:bg-surface-container-lowest w-full pt-section-gap-desktop pb-12 border-t border-brand-dark-earth/10">
-      <div className="max-w-7xl mx-auto px-grid-margin grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-grid-gutter">
-        {/* Brand */}
-        <div className="col-span-1 lg:col-span-1">
-          <h3 className="font-serif text-2xl text-primary dark:text-primary-fixed-dim mb-1 tracking-wider font-normal">PANDAWA</h3>
-          <h4 className="text-[11px] uppercase tracking-widest text-primary dark:text-primary-fixed-dim mb-4 opacity-70 font-sans font-semibold">Furniture</h4>
-          <p className="font-sans text-sm text-on-surface-variant max-w-sm mb-6 leading-relaxed">
-            {t('footer.desc')}
+    <footer className="frame-inset bg-espresso text-cream w-full">
+      <div className="max-w-7xl mx-auto px-10 md:px-16 pt-20 md:pt-24 pb-14">
+        {/* Wordmark */}
+        <div className="mb-14 text-center md:text-left">
+          <p className="text-[26px] leading-none">
+            <span className="font-bold">Pandawa</span> <span className="font-light">Furniture</span>
           </p>
+          <span className="gold-rule mt-5 mx-auto md:mx-0" aria-hidden="true" />
         </div>
 
-        {/* Quick Links */}
-        <div>
-          <h4 className="font-sans text-xs text-primary dark:text-primary-fixed-dim font-bold mb-4 uppercase tracking-wider">{t('footer.quickLinks.title')}</h4>
-          <ul className="space-y-3 font-sans text-sm">
-            <li><Link className="text-on-surface-variant hover:text-primary transition-colors duration-200 ease-in-out" to="/">{t('nav.home')}</Link></li>
-            <li><Link className="text-on-surface-variant hover:text-primary transition-colors duration-200 ease-in-out" to="/about">{t('nav.about')}</Link></li>
-            <li><Link className="text-on-surface-variant hover:text-primary transition-colors duration-200 ease-in-out" to="/products">{t('nav.products')}</Link></li>
-            <li><Link className="text-on-surface-variant hover:text-primary transition-colors duration-200 ease-in-out" to="/production">{t('nav.production')}</Link></li>
-          </ul>
-        </div>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-12 md:gap-10 text-center md:text-left">
+          {/* About */}
+          <div>
+            <h2 className="eyebrow text-camel mb-4">{t('footer.about.title')}</h2>
+            {aboutLines.map((line, i) => (
+              <p key={i} className="text-cream/85 text-[15px] max-w-xs mx-auto md:mx-0">
+                {line}
+              </p>
+            ))}
+          </div>
 
-        {/* Commitment */}
-        <div>
-          <h4 className="font-sans text-xs text-primary dark:text-primary-fixed-dim font-bold mb-4 uppercase tracking-wider">{t('footer.commitment.title')}</h4>
-          <ul className="space-y-3 font-sans text-sm text-on-surface-variant">
-            <li>{t('footer.commitment.item1')}</li>
-            <li>{t('footer.commitment.item2')}</li>
-            <li>{t('footer.commitment.item3')}</li>
-            <li>{t('footer.commitment.item4')}</li>
-          </ul>
-        </div>
+          {/* Contact */}
+          <div>
+            <h2 className="eyebrow text-camel mb-4">{t('footer.contactTitle')}</h2>
+            <ul className="space-y-2 text-[15px]">
+              <li>
+                <a
+                  href="https://wa.me/6285168628421"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-cream/85 hover:text-cream border-b border-transparent hover:border-camel transition-colors"
+                >
+                  WhatsApp +62 851-6862-8421 <span className="font-semibold text-cream">Zidane</span>
+                </a>
+              </li>
+              <li>
+                <a
+                  href="https://wa.me/6281325892625"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-cream/85 hover:text-cream border-b border-transparent hover:border-camel transition-colors"
+                >
+                  WhatsApp +62 813-2589-2625 <span className="font-semibold text-cream">Alex</span>
+                </a>
+              </li>
+              <li>
+                <a
+                  href="mailto:Yusavitocompanies@gmail.com"
+                  className="text-cream/85 hover:text-cream border-b border-transparent hover:border-camel transition-colors break-all"
+                >
+                  Yusavitocompanies@gmail.com
+                </a>
+              </li>
+            </ul>
+          </div>
 
-        {/* Contact */}
-        <div>
-          <h4 className="font-sans text-xs text-primary dark:text-primary-fixed-dim font-bold mb-4 uppercase tracking-wider">{t('footer.connect.title')}</h4>
-          <div className="space-y-3 font-sans text-sm mb-6">
-            <a href="https://wa.me/6285168628421" target="_blank" rel="noopener noreferrer" className="flex items-center space-x-2 text-on-surface-variant hover:text-primary transition-colors duration-200 ease-in-out">
-              <MessageCircle size={16} />
-              <span>WhatsApp: +62 851-6862-8421</span>
-            </a>
-            <a href="mailto:Yusavitocompanies@gmail.com" className="flex items-center space-x-2 text-on-surface-variant hover:text-primary transition-colors duration-200 ease-in-out">
-              <Mail size={16} />
-              <span>Yusavitocompanies@gmail.com</span>
-            </a>
-            <div className="flex items-start space-x-2 text-on-surface-variant text-xs mt-3 leading-relaxed">
-              <MapPin size={16} className="flex-shrink-0 mt-0.5 text-brand-terracotta" />
-              <span>Jln. Lingkar Selatan Kudus–Jepara Km 3, Desa Pasuruhan Kidul, Kudus</span>
-            </div>
+          {/* Warehouse */}
+          <div>
+            <h2 className="eyebrow text-camel mb-4">{t('footer.warehouseTitle')}</h2>
+            <address className="not-italic text-cream/85 text-[15px] max-w-xs mx-auto md:mx-0">
+              Jln. Lingkar Selatan Kudus–Jepara Km 3,
+              <br />
+              Desa Pasuruhan Kidul, Kudus
+            </address>
           </div>
         </div>
-      </div>
-      
-      <div className="max-w-7xl mx-auto px-grid-margin mt-12 pt-8 border-t border-brand-cocoa-brown/10 text-center text-xs text-on-surface-variant font-sans">
-        <p>{t('footer.copyright')}</p>
+
+        <div className="mt-16 pt-8 border-t border-camel/30 text-center">
+          <p className="eyebrow !tracking-[0.14em] text-cream/70">{t('footer.bottom')}</p>
+        </div>
       </div>
     </footer>
   );

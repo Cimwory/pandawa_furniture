@@ -9,15 +9,10 @@ import baliCoffeeTableImg from '../assets/bali_coffee_table.jpg';
 import dressoirSetImg from '../assets/dressoir_set_new.jpg';
 import sumatraCredenzaImg from '../assets/sumatra_media_credenza.png';
 import { VisualShowcase } from '../components/VisualShowcase';
-import {
-  SplitText,
-  ShinyText,
-  SpotlightCard,
-  Magnet,
-  StarBorder,
-  Particles,
-} from '../components/reactbits';
 import { ExpressiveCard } from '../components/animejs/ExpressiveCard';
+import { Reveal, SectionHeader, SplitTitle } from '../components/catalogue';
+
+const COUNTRY_CODES = ['us', 'es', 'uk', 'be', 'nl', 'tw', 'mu', 'in'] as const;
 
 export function Home() {
   const { t, i18n } = useTranslation();
@@ -30,274 +25,190 @@ export function Home() {
       title: isId ? "Set Meja Makan" : "Dining Set",
       subtitle: isId ? "Meja Makan Kayu Jati Solid Pilihan" : "Solid Reclaimed Teak Dining Table",
       image: floresTableImg,
-      categoryName: isId ? 'Set Meja Makan' : 'Dining Set',
     },
     {
       id: 'mandeling',
-      title: isId ? "Wastafel Batu Alam" : "Water Sink Stone",
+      title: isId ? "Koleksi Batu Sungai" : "River Stone Collection",
       subtitle: isId ? "Wastafel Batu Sungai Alami Berpadu Kayu Jati" : "Solid River Stone Washbasin & Handcrafted Vanity",
       image: teakVanityImg,
-      categoryName: isId ? 'Wastafel Batu' : 'Water Sink Stone',
     },
     {
       id: 'kudus',
-      title: isId ? "Lemari & Penyimpanan" : "Cabinet & Storage",
+      title: isId ? "Koleksi Penyimpanan" : "Storage Collection",
       subtitle: isId ? "Lemari Rak & Penyimpanan Kayu Jati Solid" : "Solid Teak Bookshelf & Storage Cabinet",
       image: cabinetStorageImg,
-      categoryName: isId ? 'Lemari & Penyimpanan' : 'Cabinet & Storage',
     },
     {
       id: 'bali',
-      title: isId ? "Meja Kopi Jati" : "Coffee Tables",
+      title: isId ? "Set Meja Kopi" : "Coffee Table Set",
       subtitle: isId ? "Meja Kopi Kayu Jati dengan Laci Penyimpanan" : "Solid Teak Coffee Table with Storage Drawers",
       image: baliCoffeeTableImg,
-      categoryName: isId ? 'Meja Kopi' : 'Coffee Tables',
     },
     {
       id: 'aceh',
       title: isId ? "Set Bufet & Dressoir" : "Sideboard Set",
       subtitle: isId ? "Bufet Bilah Kayu Jati dengan Laci Fungsional" : "Solid Teak Louvre Sideboard",
       image: dressoirSetImg,
-      categoryName: isId ? 'Set Dressoir' : 'Sideboard Set',
     },
     {
       id: 'sumatra',
-      title: isId ? "Set Ruang TV" : "TV Room Set",
+      title: isId ? "Set Ruang Keluarga" : "Living Room Set",
       subtitle: isId ? "Kredensa TV Kayu Jati 4 Laci & Rak Terbuka" : "Solid Teak Media TV Console with 4 Drawers",
       image: sumatraCredenzaImg,
-      categoryName: isId ? 'Set Ruang TV' : 'TV Room Set',
     },
   ];
 
+  const pillars = [1, 2, 3].map((n) => ({
+    n: `0${n}`,
+    title: t(`home.values.title${n}`),
+    desc: t(`home.values.desc${n}`),
+  }));
+
   return (
-    <div className="pt-[68px] md:pt-[76px]">
-      {/* 1. Hero Section */}
-      <section className="relative min-h-[92vh] flex items-center justify-center overflow-hidden">
-        {/* Background Image */}
-        <div className="absolute inset-0 z-0">
-          <div className="bg-cover bg-center w-full h-full" style={{ backgroundImage: `url(${heroBg})` }}></div>
-        </div>
-        {/* Overlay */}
-        <div className="absolute inset-0 bg-brand-dark-earth/50 z-10"></div>
-        
-        {/* React Bits Ambient Floating Teak Dust Particles */}
-        <Particles
-          className="z-15"
-          quantity={40}
-          color="#ffdcc7"
-          size={2}
-          staticity={30}
-          ease={40}
-        />
-
-        <div className="relative z-20 max-w-4xl mx-auto px-grid-margin text-center text-brand-cream py-12">
-          {/* Refined Luxury Headline */}
-          <h1 className="font-serif text-3xl sm:text-5xl md:text-6xl mb-6 leading-tight font-normal">
-            <SplitText 
-              text={t('home.hero.title')} 
-              delay={35}
-              duration={0.6}
-              className="justify-center"
-            />
-          </h1>
-          
-          <p className="text-base sm:text-lg md:text-xl mb-10 max-w-2xl mx-auto opacity-90 leading-relaxed font-sans font-light">
-            {t('home.hero.desc')}
-          </p>
-
-          {/* Warm Luxury Buttons */}
-          <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
-            <Magnet magnetStrength={0.25}>
-              <Link 
-                to="/products" 
-                className="inline-flex items-center justify-center bg-brand-terracotta text-white text-sm md:text-base font-medium h-14 px-9 rounded-full hover:bg-[#a55825] shadow-xl shadow-brand-terracotta/30 hover:shadow-2xl transition-all duration-300"
-              >
+    <div>
+      {/* 1. Hero — catalogue cover: forest-green panel meeting the photo in one soft curve */}
+      <section className="frame-inset relative bg-forest text-cream overflow-hidden">
+        <div className="relative z-10 max-w-7xl mx-auto px-8 lg:px-14 pt-36 pb-14 lg:py-0 lg:min-h-[min(100svh,960px)] lg:flex lg:items-center">
+          <Reveal className="lg:w-[46%] lg:py-40">
+            <p className="eyebrow text-camel mb-6">{t('home.hero.eyebrow')}</p>
+            <h1 className="text-[clamp(48px,6vw,88px)] leading-[1.02] tracking-[-0.02em] mb-8">
+              <SplitTitle text={t('home.hero.title')} italic />
+            </h1>
+            <p className="text-[17px] text-cream/85 max-w-md mb-7">{t('home.hero.desc')}</p>
+            <span className="gold-rule mb-10" aria-hidden="true" />
+            <div className="flex flex-col sm:flex-row gap-4">
+              <Link to="/products" className="btn btn-light">
                 {t('home.hero.explore')}
               </Link>
-            </Magnet>
-
-            <Magnet magnetStrength={0.2}>
-              <Link 
-                to="/contact" 
-                className="inline-flex items-center justify-center border border-white/40 hover:border-white text-white text-sm md:text-base font-medium h-14 px-9 rounded-full hover:bg-white hover:text-brand-dark-earth shadow-lg backdrop-blur-md transition-all duration-300"
-              >
+              <Link to="/contact" className="btn btn-light">
                 {t('home.hero.chat')}
               </Link>
-            </Magnet>
-          </div>
+            </div>
+          </Reveal>
+        </div>
+
+        <div className="relative h-[min(52vh,460px)] min-h-[320px] lg:absolute lg:inset-y-0 lg:right-0 lg:h-auto lg:w-[54%]">
+          <img src={heroBg} alt="" className="absolute inset-0 w-full h-full object-cover" />
+          {/* Soft shade so the transparent header stays legible over the photo */}
+          <div className="hidden lg:block absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-espresso/75 to-transparent" aria-hidden="true" />
+          {/* Mobile: curve along the top edge of the photo */}
+          <svg
+            className="lg:hidden absolute top-0 left-0 w-full h-20"
+            viewBox="0 0 100 100"
+            preserveAspectRatio="none"
+            aria-hidden="true"
+          >
+            <path d="M0 0 H100 V18 C 72 112, 28 112, 0 46 Z" fill="#2F4A3F" />
+          </svg>
+          {/* Desktop: curve along the left edge of the photo */}
+          <svg
+            className="hidden lg:block absolute inset-y-0 left-0 h-full w-[24%]"
+            viewBox="0 0 100 100"
+            preserveAspectRatio="none"
+            aria-hidden="true"
+          >
+            <path d="M0 0 H30 C 112 22, 112 74, 14 100 H0 Z" fill="#2F4A3F" />
+          </svg>
         </div>
       </section>
 
-      {/* 2. Visual Showcase (Drift Wall) */}
+      {/* 2. Gallery spread */}
       <VisualShowcase />
 
-      {/* 3. Brand Values Section */}
-      <section className="py-section-gap-mobile md:py-section-gap-desktop bg-brand-cream/50">
-        <div className="max-w-7xl mx-auto px-grid-margin">
-          
-          <div className="text-center max-w-2xl mx-auto mb-14">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full border border-brand-dark-earth/15 bg-white/70 mb-3 text-xs uppercase tracking-wider text-brand-terracotta font-medium font-sans">
-              <span className="w-1.5 h-1.5 rounded-full bg-brand-terracotta"></span>
-              {t('home.pillars.badge')}
-            </div>
-            <h2 className="font-serif text-3xl md:text-4xl text-brand-dark-earth font-normal tracking-tight">
-              {t('home.pillars.title')}
-            </h2>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {/* Value 1 */}
-            <SpotlightCard
-              spotlightColor="rgba(255, 255, 255, 0.25)"
-              borderColor="rgba(255, 255, 255, 0.5)"
-              className="p-8 shadow-md shadow-brand-terracotta/20 flex flex-col justify-start transition-transform hover:-translate-y-1 duration-300 bg-brand-terracotta border border-white/20 rounded-2xl relative text-white"
-            >
-              <div>
-                <div className="flex items-center justify-between border-b border-white/20 pb-3 mb-6 text-xs font-sans">
-                  <span className="px-2.5 py-0.5 rounded-full bg-white/20 text-white border border-white/30 font-medium">
-                    {t('home.values.badge1')}
-                  </span>
-                  <span className="text-white/70 font-mono">01</span>
-                </div>
-
-                <div className="w-14 h-14 rounded-2xl bg-white/15 border border-white/20 flex items-center justify-center mb-6 text-white">
-                  <span className="material-symbols-outlined text-3xl">nest_eco_leaf</span>
-                </div>
-                <h3 className="font-serif text-xl text-white mb-3 font-normal">{t('home.values.title1')}</h3>
-                <p className="text-sm text-white/90 leading-relaxed font-sans">{t('home.values.desc1')}</p>
-              </div>
-            </SpotlightCard>
-            
-            {/* Value 2 */}
-            <SpotlightCard
-              spotlightColor="rgba(255, 255, 255, 0.25)"
-              borderColor="rgba(255, 255, 255, 0.5)"
-              className="p-8 shadow-md shadow-brand-terracotta/20 flex flex-col justify-start transition-transform hover:-translate-y-1 duration-300 bg-brand-terracotta border border-white/20 rounded-2xl relative text-white"
-            >
-              <div>
-                <div className="flex items-center justify-between border-b border-white/20 pb-3 mb-6 text-xs font-sans">
-                  <span className="px-2.5 py-0.5 rounded-full bg-white/20 text-white border border-white/30 font-medium">
-                    {t('home.values.badge2')}
-                  </span>
-                  <span className="text-white/70 font-mono">02</span>
-                </div>
-
-                <div className="w-14 h-14 rounded-2xl bg-white/15 border border-white/20 flex items-center justify-center mb-6 text-white">
-                  <span className="material-symbols-outlined text-3xl">group</span>
-                </div>
-                <h3 className="font-serif text-xl text-white mb-3 font-normal">{t('home.values.title2')}</h3>
-                <p className="text-sm text-white/90 leading-relaxed font-sans">{t('home.values.desc2')}</p>
-              </div>
-            </SpotlightCard>
-            
-            {/* Value 3 */}
-            <SpotlightCard
-              spotlightColor="rgba(255, 255, 255, 0.25)"
-              borderColor="rgba(255, 255, 255, 0.5)"
-              className="p-8 shadow-md shadow-brand-terracotta/20 flex flex-col justify-start transition-transform hover:-translate-y-1 duration-300 bg-brand-terracotta border border-white/20 rounded-2xl relative text-white"
-            >
-              <div>
-                <div className="flex items-center justify-between border-b border-white/20 pb-3 mb-6 text-xs font-sans">
-                  <span className="px-2.5 py-0.5 rounded-full bg-white/20 text-white border border-white/30 font-medium">
-                    {t('home.values.badge3')}
-                  </span>
-                  <span className="text-white/70 font-mono">03</span>
-                </div>
-
-                <div className="w-14 h-14 rounded-2xl bg-white/15 border border-white/20 flex items-center justify-center mb-6 text-white">
-                  <span className="material-symbols-outlined text-3xl">auto_awesome</span>
-                </div>
-                <h3 className="font-serif text-xl text-white mb-3 font-normal">{t('home.values.title3')}</h3>
-                <p className="text-sm text-white/90 leading-relaxed font-sans">{t('home.values.desc3')}</p>
-              </div>
-            </SpotlightCard>
-          </div>
-        </div>
-      </section>
-
-      {/* 4. All Collection Section with ExpressiveCard */}
-      <section className="py-section-gap-mobile md:py-section-gap-desktop bg-surface">
-        <div className="max-w-7xl mx-auto px-grid-margin">
-          
-          <div className="flex flex-col md:flex-row items-center justify-between mb-16 pb-6 border-b border-brand-dark-earth/10 gap-4">
-            <div>
-              <div className="inline-flex items-center gap-2 text-xs text-brand-terracotta uppercase font-medium tracking-wider mb-2 font-sans">
-                <span>{t('home.collection.badge')}</span>
-              </div>
-              <h2 className="font-serif text-3xl md:text-4xl text-brand-dark-earth font-normal tracking-tight">
-                {t('home.collection.title')}
-              </h2>
-            </div>
-
-            <Link
-              to="/products"
-              className="inline-flex items-center gap-2 text-xs font-semibold tracking-wider text-brand-terracotta hover:text-brand-dark-earth transition-colors px-5 py-2.5 rounded-full border border-brand-terracotta/30 hover:border-brand-terracotta bg-brand-terracotta/5 font-sans"
-            >
-              <span>{t('home.collection.viewAllBtn')}</span>
-              <span>→</span>
-            </Link>
-          </div>
-          
-          {/* Collection Grid of ExpressiveCards */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8">
-            {collections.slice(0, visibleItems).map((item) => (
-              <ExpressiveCard
-                key={item.id}
-                title={item.title}
-                subtitle={item.subtitle}
-                image={item.image}
-                categoryName={item.categoryName}
-              />
+      {/* 3. Pillars */}
+      <section className="frame-inset bg-forest text-cream py-section-gap-mobile md:py-section-gap-desktop">
+        <div className="max-w-6xl mx-auto px-10 md:px-14">
+          <SectionHeader
+            tone="dark"
+            eyebrow={t('home.pillars.badge')}
+            title={t('home.pillars.title')}
+            className="mb-16 md:mb-20"
+          />
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-14 md:gap-12">
+            {pillars.map((p, i) => (
+              <Reveal key={p.n} delay={i * 120} className="text-center md:text-left">
+                <p className="text-[48px] font-light leading-none text-camel mb-6" aria-hidden="true">
+                  {p.n}
+                </p>
+                <h3 className="text-[24px] mb-4">
+                  <SplitTitle text={p.title} />
+                </h3>
+                <p className="text-cream/80">{p.desc}</p>
+              </Reveal>
             ))}
           </div>
-          
-          {/* Load More Button with Magnet */}
-          {visibleItems < collections.length && (
-            <div className="mt-16 text-center">
-              <Magnet magnetStrength={0.2}>
-                <button 
-                  onClick={() => setVisibleItems(prev => prev + 3)}
-                  className="inline-flex items-center justify-center border border-brand-dark-earth text-brand-dark-earth text-xs h-12 px-9 rounded-full hover:bg-brand-dark-earth hover:text-white transition-colors duration-300 tracking-wider font-semibold shadow-sm font-sans"
-                >
-                  {t('home.collection.loadMore', { count: collections.length - visibleItems })}
-                </button>
-              </Magnet>
-            </div>
-          )}
         </div>
       </section>
 
-      {/* 5. CTA Banner Section with Particles & Magnet */}
-      <section className="bg-brand-deep-olive py-24 relative overflow-hidden">
-        {/* Decorative structural elements */}
-        <div className="absolute top-0 right-0 w-1/2 h-full bg-white/5 skew-x-12 translate-x-1/4 pointer-events-none"></div>
-        
-        {/* Ambient floating specks */}
-        <Particles
-          className="z-5"
-          quantity={25}
-          color="#d2eabf"
-          size={1.5}
-        />
+      {/* 4. The Collection */}
+      <section className="bg-cream py-section-gap-mobile md:py-section-gap-desktop">
+        <div className="max-w-7xl mx-auto px-6 lg:px-10">
+          <SectionHeader
+            eyebrow={t('home.collection.badge')}
+            title={t('home.collection.title')}
+            className="mb-16 md:mb-20"
+          />
 
-        <div className="max-w-4xl mx-auto px-grid-margin text-center relative z-10 text-brand-cream">
-          <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl mb-6 leading-tight font-normal">
-            {t('home.cta.title')}
-          </h2>
-          <p className="font-sans text-base sm:text-lg mb-10 opacity-90 max-w-2xl mx-auto leading-relaxed">
-            {t('home.cta.desc')}
-          </p>
-          <Magnet magnetStrength={0.3}>
-            <StarBorder color="#ffffff" speed="3s">
-              <Link 
-                to="/contact" 
-                className="inline-flex items-center justify-center bg-brand-terracotta text-white font-sans text-sm md:text-base h-14 px-10 rounded-full hover:bg-[#d6854b] shadow-2xl shadow-brand-terracotta/50 transition-all duration-300 font-medium"
-              >
-                <ShinyText text={t('home.cta.button')} color="#ffffff" shineColor="#ffdcc7" speed={2.5} />
-              </Link>
-            </StarBorder>
-          </Magnet>
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-x-10 gap-y-16">
+            {collections.slice(0, visibleItems).map((item, i) => (
+              <Reveal key={item.id} delay={(i % 3) * 120}>
+                <ExpressiveCard title={item.title} subtitle={item.subtitle} image={item.image} />
+              </Reveal>
+            ))}
+          </div>
+
+          <div className="mt-16 flex flex-col sm:flex-row gap-4 justify-center">
+            {visibleItems < collections.length && (
+              <button type="button" onClick={() => setVisibleItems((prev) => prev + 3)} className="btn">
+                {t('home.collection.loadMore', { count: collections.length - visibleItems })}
+              </button>
+            )}
+            <Link to="/products" className="btn">
+              {t('home.collection.viewAllBtn')} <span aria-hidden="true">→</span>
+            </Link>
+          </div>
         </div>
+      </section>
+
+      {/* 5. Global Reach */}
+      <section className="frame-inset bg-espresso text-cream py-section-gap-mobile md:py-section-gap-desktop">
+        <div className="max-w-7xl mx-auto px-10 md:px-14">
+          <SectionHeader
+            tone="dark"
+            eyebrow={t('home.reach.eyebrow')}
+            title={t('home.reach.title')}
+            className="mb-14 md:mb-20"
+          />
+          <ul className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-x-5 gap-y-10">
+            {COUNTRY_CODES.map((code, i) => (
+              <Reveal as="li" key={code} delay={(i % 4) * 80} className="text-center">
+                <p className="eyebrow text-cream mb-3 min-h-[3em] flex items-end justify-center">
+                  {t(`home.reach.countries.${code}`)}
+                </p>
+                <div className="arch aspect-[3/4] border border-camel/70 flex items-end justify-center pb-6">
+                  <span className="text-[26px] font-light tracking-[0.08em] text-camel" aria-hidden="true">
+                    {code.toUpperCase()}
+                  </span>
+                </div>
+              </Reveal>
+            ))}
+          </ul>
+          <Reveal>
+            <p className="mt-14 md:mt-16 max-w-2xl mx-auto text-center text-cream/85">
+              {t('home.reach.desc')}
+            </p>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* 6. CTA */}
+      <section className="bg-beige py-section-gap-mobile md:py-section-gap-desktop px-6">
+        <SectionHeader tone="beige" title={t('home.cta.title')} desc={t('home.cta.desc')} />
+        <Reveal className="mt-10 text-center">
+          <Link to="/contact" className="btn">
+            {t('home.cta.button')} <span aria-hidden="true">→</span>
+          </Link>
+        </Reveal>
       </section>
     </div>
   );

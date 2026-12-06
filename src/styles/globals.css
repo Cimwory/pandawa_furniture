@@ -1,152 +1,171 @@
 @import "tailwindcss";
 
-@theme {
-  /* Color Palette */
-  --color-surface-container-highest: #f0e0d1;
-  --color-primary: #8c4b18;
-  --color-on-tertiary: #ffffff;
-  --color-on-secondary-fixed-variant: #394c2d;
-  --color-inverse-surface: #382f25;
-  --color-on-primary-fixed: #311300;
-  --color-outline: #867369;
-  --color-secondary: #506443;
-  --color-primary-container: #aa632e;
-  --color-primary-fixed: #ffdcc7;
-  --color-on-error: #ffffff;
-  --color-secondary-fixed: #d2eabf;
-  --color-background: #fff8f4;
-  --color-error-container: #ffdad6;
-  --color-on-secondary-container: #566a48;
-  --color-on-background: #221a11;
-  --color-on-surface: #221a11;
-  --color-on-primary: #ffffff;
-  --color-surface-tint: #8f4d1a;
-  --color-on-secondary: #ffffff;
-  --color-surface-variant: #f0e0d1;
-  --color-on-secondary-fixed: #0e2006;
-  --color-primary-fixed-dim: #ffb787;
-  --color-tertiary-fixed: #ffdbc9;
-  --color-secondary-fixed-dim: #b7cea5;
-  --color-on-error-container: #93000a;
-  --color-on-tertiary-container: #fffbff;
-  --color-on-primary-container: #fffbff;
-  --color-on-tertiary-fixed-variant: #5a4133;
-  --color-surface-container-high: #f6e5d7;
-  --color-on-primary-fixed-variant: #723702;
-  --color-inverse-on-surface: #ffeedf;
-  --color-tertiary-container: #8c6e5f;
-  --color-surface: #fff8f4;
-  --color-tertiary-fixed-dim: #e3bfad;
-  --color-surface-container-low: #fff1e6;
-  --color-error: #ba1a1a;
-  --color-outline-variant: #d9c2b5;
-  --color-tertiary: #715647;
-  --color-surface-bright: #fff8f4;
-  --color-inverse-primary: #ffb787;
-  --color-surface-dim: #e8d7c9;
-  --color-on-surface-variant: #53443a;
-  --color-secondary-container: #d2eabf;
-  --color-surface-container: #fcebdc;
-  --color-surface-container-lowest: #ffffff;
-  --color-on-tertiary-fixed: #2a170b;
-  
-  --color-brand-terracotta: #BE733D;
-  --color-brand-deep-olive: #4A5E3D;
-  --color-brand-dark-earth: #2D241B;
-  --color-brand-cocoa-brown: #483124;
-  --color-brand-cream: #FDFBF6;
+/* ─────────────────────────────────────────────────────────────
+   Pandawa Furniture · printed-catalogue design system
+   ───────────────────────────────────────────────────────────── */
 
-  /* Typography */
-  --font-serif: "Playfair Display", Georgia, serif;
-  --font-sans: "Source Sans 3", sans-serif;
-  --font-headline-md: "Syne", sans-serif;
-  --font-body-lg: "Source Sans 3", sans-serif;
-  --font-label-md: "Source Sans 3", sans-serif;
-  --font-headline-lg-mobile: "Syne", sans-serif;
-  --font-headline-lg: "Syne", sans-serif;
-  --font-body-md: "Source Sans 3", sans-serif;
-  --font-display-lg: "Syne", sans-serif;
+@theme {
+  /* Palette */
+  --color-forest: #2F4A3F;   /* hero / feature sections */
+  --color-espresso: #3B2F25; /* dark sections, footer, main text */
+  --color-beige: #E5D3BA;    /* alternate section background */
+  --color-cream: #F6EFE4;    /* page background, text on dark */
+  --color-camel: #C9A27A;    /* accent lines, details, borders, hover */
+  --color-muted: #7A6A5B;    /* muted text — use on cream only (4.55:1); on beige use espresso */
+
+  /* Typography: one geometric sans family */
+  --font-sans: "Jost", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Jost", ui-sans-serif, system-ui, sans-serif;
 
   /* Spacing */
   --spacing-grid-gutter: 24px;
+  --spacing-grid-margin: 24px;
   --spacing-section-gap-desktop: 128px;
-  --spacing-base: 8px;
-  --spacing-grid-margin: 40px;
-  --spacing-section-gap-mobile: 64px;
-
-  /* Box Shadows */
-  --shadow-level1: 0 10px 30px -5px rgba(45, 36, 27, 0.04);
-  --shadow-level2: 0 20px 40px -10px rgba(45, 36, 27, 0.08);
+  --spacing-section-gap-mobile: 80px;
 }
 
 @layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
   body {
-    background-color: var(--color-background);
-    color: var(--color-on-background);
-  }
-}
-
-@layer utilities {
-  .text-headline-md {
-    font-size: 28px;
-    line-height: normal; overflow: visible;
-    font-weight: 500;
-    padding-bottom: 0.1em;
-  }
-  .text-body-lg {
-    font-size: 18px;
-    line-height: 1.6;
+    background-color: var(--color-cream);
+    color: var(--color-espresso);
+    font-family: var(--font-sans);
     font-weight: 400;
-  }
-  .text-label-md {
-    font-size: 14px;
-    line-height: normal; overflow: visible;
-    letter-spacing: 0.05em;
-    font-weight: 600;
-    padding-bottom: 0.1em;
-  }
-  .text-headline-lg-mobile {
-    font-size: 32px;
-    line-height: normal; overflow: visible;
-    font-weight: 600;
-    padding-bottom: 0.1em;
-  }
-  .text-headline-lg {
-    font-size: 40px;
-    line-height: normal; overflow: visible;
-    letter-spacing: -0.01em;
-    font-weight: 600;
-    padding-bottom: 0.1em;
-  }
-  .text-body-md {
     font-size: 16px;
-    line-height: 1.6;
-    font-weight: 400;
+    line-height: 1.7;
   }
-  .text-display-lg {
-    font-size: 64px;
-    line-height: normal; overflow: visible;
-    letter-spacing: -0.02em;
+  @media (min-width: 768px) {
+    body { font-size: 17px; }
+  }
+  h1, h2, h3, h4 {
+    font-family: var(--font-sans);
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+  }
+  ::selection {
+    background: var(--color-camel);
+    color: var(--color-espresso);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-camel);
+    outline-offset: 3px;
+  }
+  /* Warm, slightly muted photography */
+  main img,
+  .photo {
+    filter: saturate(0.88) contrast(1.04) brightness(0.97) sepia(0.06);
+  }
+}
+
+@layer components {
+  /* Small uppercase eyebrow label */
+  .eyebrow {
+    font-family: var(--font-sans);
+    font-weight: 500;
+    font-size: 12px;
+    line-height: 1.5;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+  }
+
+  /* 48 × 3 camel rule */
+  .gold-rule {
+    display: block;
+    width: 48px;
+    height: 3px;
+    background: var(--color-camel);
+  }
+
+  /* Thin printed-page inset border */
+  .frame-inset {
+    position: relative;
+  }
+  .frame-inset::after {
+    content: "";
+    position: absolute;
+    inset: 16px;
+    border: 1px solid rgb(201 162 122 / 0.6);
+    pointer-events: none;
+    z-index: 30;
+  }
+  @media (min-width: 768px) {
+    .frame-inset::after { inset: 24px; }
+  }
+
+  /* Arch mask: full round top, flat bottom */
+  .arch {
+    border-top-left-radius: 9999px;
+    border-top-right-radius: 9999px;
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+    overflow: hidden;
+  }
+
+  /* Buttons: 6px radius, 1px camel border, transparent fill */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6em;
+    min-height: 48px;
+    padding: 0 28px;
+    border: 1px solid var(--color-camel);
+    border-radius: 6px;
+    background: transparent;
+    color: var(--color-espresso);
+    font-family: var(--font-sans);
+    font-weight: 500;
+    font-size: 13px;
+    line-height: 1;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    cursor: pointer;
+    transition: background-color 250ms ease, color 250ms ease, border-color 250ms ease;
+  }
+  .btn:hover {
+    background: var(--color-camel);
+    color: var(--color-espresso);
+  }
+  .btn-light {
+    color: var(--color-cream);
+  }
+
+  /* "Inquire →" text link */
+  .text-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5em;
     font-weight: 700;
-    padding-bottom: 0.1em;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: var(--color-espresso);
+    padding-bottom: 3px;
+    border-bottom: 1px solid var(--color-camel);
+    transition: gap 250ms ease;
   }
-}
+  .text-link:hover {
+    gap: 0.9em;
+  }
 
-@keyframes float {
-  0%, 100% {
-    transform: translateY(0);
+  /* Gentle scroll fade-in */
+  .reveal {
+    opacity: 0;
+    transform: translateY(12px);
+    transition: opacity 700ms ease, transform 700ms ease;
   }
-  50% {
-    transform: translateY(-15px);
+  .reveal.is-visible {
+    opacity: 1;
+    transform: none;
   }
-}
-
-@layer utilities {
-  .animate-float {
-    animation: float 6s ease-in-out infinite;
-  }
-  .animate-float-delayed {
-    animation: float 6s ease-in-out infinite;
-    animation-delay: 3s;
+  @media (prefers-reduced-motion: reduce) {
+    .reveal {
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
   }
 }

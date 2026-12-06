@@ -1,5 +1,3 @@
-import DriftWall from './DriftWall';
-import './DriftWall.css';
 
 // Imports generated dynamically
 import img1 from '../../assets/cabinet/02702143-1.jpg';
@@ -53,29 +51,35 @@ export const showcaseImages = [
 ];
 
 import { useTranslation } from 'react-i18next';
+import { Reveal, SectionHeader } from './catalogue';
+
+/** Pieces shown in the static catalogue spread: two of each family. */
+const SPREAD = [0, 4, 11, 17, 2, 7, 13, 20];
 
 export function VisualShowcase({ title }: { title?: string }) {
   const { t } = useTranslation();
   const displayTitle = title || t('showcase.title');
 
   return (
-    <section className="w-full relative py-section-gap-desktop overflow-hidden bg-brand-cream/10 border-y border-brand-dark-earth/10">
-      <div className="text-center mb-16 relative z-10 px-grid-margin">
-        <h2 className="font-serif text-3xl md:text-4xl text-brand-dark-earth mb-4 font-normal tracking-tight">{displayTitle}</h2>
-        <div className="w-16 h-1 bg-brand-terracotta mx-auto rounded-full"></div>
-      </div>
-      <div className="w-full h-[600px] md:h-[800px] relative">
-        <DriftWall
-          items={showcaseImages}
-          direction="up"
-          speed={0.7}
-          columns={7}
-          tileWidth={200}
-          tileHeight={260}
-          gap={12}
-          radius={8}
-          overlayColor="rgba(0, 0, 0, 0.05)"
-        />
+    <section className="bg-cream py-section-gap-mobile md:py-section-gap-desktop">
+      <div className="max-w-7xl mx-auto px-6 lg:px-10">
+        <SectionHeader eyebrow={t('showcase.eyebrow')} title={displayTitle} className="mb-14 md:mb-20" />
+
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
+          {SPREAD.map((idx, i) => {
+            const item = showcaseImages[idx];
+            // Checkerboard rhythm of arches and plain plates, like a printed spread
+            const row = Math.floor(i / 4);
+            const arched = (i + row) % 2 === 1;
+            return (
+              <Reveal key={idx} delay={(i % 4) * 90}>
+                <div className={`aspect-[4/5] bg-white overflow-hidden ${arched ? 'arch' : ''}`}>
+                  <img src={item.image} alt={item.alt} loading="lazy" className="w-full h-full object-cover" />
+                </div>
+              </Reveal>
+            );
+          })}
+        </div>
       </div>
     </section>
   );

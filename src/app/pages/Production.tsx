@@ -10,239 +10,167 @@ import image_810c3ec98355f08a9c766659a6ea0cd9314b15ac from '../assets/810c3ec983
 import image_ba07c6ac9f6733b987465b474d9baa59a1afefd6 from '../assets/ba07c6ac9f6733b987465b474d9baa59a1afefd6.png';
 import image_621d39621b0ef347797640e713ebeb2bd5c51081 from '../assets/621d39621b0ef347797640e713ebeb2bd5c51081.png';
 import image_61f250a254b4a06e52d903637392bbace611f978 from '../assets/61f250a254b4a06e52d903637392bbace611f978.png';
-import {
-  BlurText,
-  SpotlightCard,
-  TiltedCard,
-  Particles,
-} from '../components/reactbits';
+import { Reveal, SectionHeader, SplitTitle } from '../components/catalogue';
 
 export function Production() {
-  const { t, i18n } = useTranslation();
-  const isId = (i18n.resolvedLanguage || i18n.language)?.startsWith('id');
+  const { t } = useTranslation();
+
+  const processSteps = ['s1', 's2', 's3', 's4'].map((k, i) => ({
+    n: `0${i + 1}`,
+    title: t(`production.process.steps.${k}.title`),
+    desc: t(`production.process.steps.${k}.desc`),
+  }));
+
+  const orderSteps = ['s1', 's2', 's3', 's4'].map((k, i) => ({
+    n: `${i + 1}`,
+    title: t(`production.ordering.${k}.title`),
+    desc: t(`production.ordering.${k}.desc`),
+  }));
+
+  const craftPoints = [t('production.craft.point1'), t('production.craft.point2'), t('production.craft.point3')];
+
+  // Large plate on the left, two small plates and one wide plate on the right: a clean 4×2 spread
+  const gallery = [
+    { src: image_ea4e0d3666996065ddeb190c4028a8c43ca1eab2, alt: 'Warehouse Facility', cls: 'md:col-span-2 md:row-span-2' },
+    { src: image_f5553a4a208f9b99979e04e8268a24f5a5feabcd, alt: 'Artisan Workshop', cls: 'md:col-span-1 md:row-span-1' },
+    { src: image_1aad063b976faef1f4b68af17eca100c145ee9a7, alt: 'Furniture Delivery', cls: 'md:col-span-1 md:row-span-1' },
+    { src: image_e77818745e813bf5ce0d49cc96412216566da6c8, alt: 'Happy Customer with Furniture', cls: 'md:col-span-2 md:row-span-1' },
+  ];
+
+  const shippingImages = [
+    { src: image_810c3ec98355f08a9c766659a6ea0cd9314b15ac, alt: 'Furniture Packaging Detail 1' },
+    { src: image_ba07c6ac9f6733b987465b474d9baa59a1afefd6, alt: 'Loading Shipping Truck' },
+    { src: image_621d39621b0ef347797640e713ebeb2bd5c51081, alt: 'Furniture Packaging Detail 2' },
+    { src: image_61f250a254b4a06e52d903637392bbace611f978, alt: 'Shipping Container' },
+  ];
 
   return (
-    <div className="pt-[68px] md:pt-[76px]">
-      {/* Hero Section */}
-      <section className="relative w-full h-[70vh] min-h-[500px] flex items-center justify-center overflow-hidden">
-        <div className="absolute inset-0 z-0">
-          <div className="absolute inset-0 bg-brand-dark-earth/65 z-10"></div>
-          <ImageWithFallback src={productionHeroImg} alt="Production & Shipping Hero" className="w-full h-full object-cover" />
-        </div>
-
-        {/* Ambient Particles */}
-        <Particles
-          className="z-15"
-          quantity={30}
-          color="#ffdcc7"
-          size={2}
-          staticity={35}
-        />
-
-        <div className="relative z-20 text-center px-grid-margin max-w-4xl mx-auto flex flex-col items-center">
-          <h1 className="font-serif text-3xl sm:text-5xl md:text-6xl text-white mb-6 drop-shadow-md leading-tight font-normal">
-            <BlurText text={t('production.hero.title')} delay={70} duration={0.8} />
+    <div>
+      {/* Hero */}
+      <section className="frame-inset relative w-full min-h-[min(78vh,760px)] flex items-center justify-center overflow-hidden text-cream">
+        <ImageWithFallback src={productionHeroImg} alt="" className="absolute inset-0 w-full h-full object-cover" />
+        <div className="absolute inset-0 bg-espresso/70" />
+        <Reveal className="relative z-10 text-center px-10 pt-32 pb-24 max-w-4xl mx-auto">
+          <p className="eyebrow text-camel mb-6">{t('production.process.eyebrow')}</p>
+          <h1 className="text-[clamp(44px,6vw,80px)] leading-[1.04] tracking-[-0.02em]">
+            <SplitTitle text={t('production.hero.title')} italic />
           </h1>
-          <p className="font-sans text-lg md:text-xl text-brand-cream/90 max-w-2xl text-center drop-shadow-md leading-relaxed font-light">
-            {t('production.hero.desc')}
-          </p>
+          <span className="gold-rule mx-auto my-8" aria-hidden="true" />
+          <p className="text-[17px] text-cream/90 max-w-2xl mx-auto">{t('production.hero.desc')}</p>
+        </Reveal>
+      </section>
+
+      {/* Transparent process */}
+      <section className="bg-cream py-section-gap-mobile md:py-section-gap-desktop">
+        <div className="max-w-7xl mx-auto px-6 lg:px-10">
+          <SectionHeader
+            title={t('production.process.title')}
+            desc={t('production.process.desc')}
+            className="mb-16 md:mb-20"
+          />
+          <ol className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-12 lg:gap-10">
+            {processSteps.map((step, i) => (
+              <Reveal as="li" key={step.n} delay={i * 100} className="border-t border-camel pt-8">
+                <p className="text-[48px] font-light leading-none text-espresso mb-6" aria-hidden="true">
+                  {step.n}
+                </p>
+                <h3 className="text-[22px] text-espresso mb-3">
+                  <SplitTitle text={step.title} />
+                </h3>
+                <p className="text-muted text-[15px]">{step.desc}</p>
+              </Reveal>
+            ))}
+          </ol>
         </div>
       </section>
 
-      {/* Timeline Section with SpotlightCards */}
-      <section className="py-section-gap-desktop px-grid-margin max-w-7xl mx-auto">
-        <div className="text-center max-w-3xl mx-auto mb-16">
-          <h2 className="font-serif text-3xl md:text-4xl text-brand-dark-earth mb-4 font-normal tracking-tight">{t('production.process.title')}</h2>
-          <p className="font-sans text-base md:text-lg text-brand-dark-earth/70">
-            {t('production.process.desc')}
-          </p>
-          <div className="w-16 h-1 bg-brand-terracotta mx-auto mt-4 rounded-full"></div>
-        </div>
-
-        {/* Bento Timeline Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-grid-gutter relative">
-          {/* Decorative Line (Desktop) */}
-          <div className="hidden md:block absolute top-[60px] left-[10%] right-[10%] h-[1px] bg-brand-cocoa-brown/20 z-0"></div>
-
-          {/* Step 1 */}
-          <SpotlightCard
-            spotlightColor="rgba(80, 100, 67, 0.25)"
-            borderColor="rgba(80, 100, 67, 0.4)"
-            className="p-8 shadow-level1 relative z-10 flex flex-col items-center text-center group hover:-translate-y-2 transition-transform duration-300 bg-white rounded-2xl"
-          >
-            <div className="w-16 h-16 rounded-full bg-brand-deep-olive/10 text-brand-deep-olive flex items-center justify-center mb-6 shadow-sm">
-              <span className="material-symbols-outlined text-[32px]" style={{ fontVariationSettings: "'FILL' 1, 'wght' 300" }}>energy_savings_leaf</span>
-            </div>
-            <span className="font-mono text-xs tracking-widest text-brand-cocoa-brown font-semibold mb-2">{isId ? 'TAHAP 01' : 'STEP 01'}</span>
-            <h3 className="font-serif text-xl text-brand-dark-earth mb-3 font-normal">{t('production.process.steps.s1.title')}</h3>
-            <p className="font-sans text-sm text-brand-dark-earth/75 leading-relaxed">{t('production.process.steps.s1.desc')}</p>
-          </SpotlightCard>
-
-          {/* Step 2 */}
-          <SpotlightCard
-            spotlightColor="rgba(190, 115, 61, 0.25)"
-            borderColor="rgba(190, 115, 61, 0.4)"
-            className="p-8 shadow-level1 relative z-10 flex flex-col items-center text-center group hover:-translate-y-2 transition-transform duration-300 bg-white rounded-2xl"
-          >
-            <div className="w-16 h-16 rounded-full bg-brand-terracotta/10 text-brand-terracotta flex items-center justify-center mb-6 shadow-sm">
-              <span className="material-symbols-outlined text-[32px]" style={{ fontVariationSettings: "'FILL' 1, 'wght' 300" }}>handyman</span>
-            </div>
-            <span className="font-mono text-xs tracking-widest text-brand-cocoa-brown font-semibold mb-2">{isId ? 'TAHAP 02' : 'STEP 02'}</span>
-            <h3 className="font-serif text-xl text-brand-dark-earth mb-3 font-normal">{t('production.process.steps.s2.title')}</h3>
-            <p className="font-sans text-sm text-brand-dark-earth/75 leading-relaxed">{t('production.process.steps.s2.desc')}</p>
-          </SpotlightCard>
-
-          {/* Step 3 */}
-          <SpotlightCard
-            spotlightColor="rgba(72, 49, 36, 0.25)"
-            borderColor="rgba(72, 49, 36, 0.4)"
-            className="p-8 shadow-level1 relative z-10 flex flex-col items-center text-center group hover:-translate-y-2 transition-transform duration-300 bg-white rounded-2xl"
-          >
-            <div className="w-16 h-16 rounded-full bg-brand-cocoa-brown text-white flex items-center justify-center mb-6 shadow-sm">
-              <span className="material-symbols-outlined text-[32px]" style={{ fontVariationSettings: "'FILL' 1, 'wght' 300" }}>inventory_2</span>
-            </div>
-            <span className="font-mono text-xs tracking-widest text-brand-cocoa-brown font-semibold mb-2">{isId ? 'TAHAP 03' : 'STEP 03'}</span>
-            <h3 className="font-serif text-xl text-brand-dark-earth mb-3 font-normal">{t('production.process.steps.s3.title')}</h3>
-            <p className="font-sans text-sm text-brand-dark-earth/75 leading-relaxed">{t('production.process.steps.s3.desc')}</p>
-          </SpotlightCard>
-
-          {/* Step 4 */}
-          <SpotlightCard
-            spotlightColor="rgba(80, 100, 67, 0.25)"
-            borderColor="rgba(80, 100, 67, 0.4)"
-            className="p-8 shadow-level1 relative z-10 flex flex-col items-center text-center group hover:-translate-y-2 transition-transform duration-300 bg-white rounded-2xl"
-          >
-            <div className="w-16 h-16 rounded-full bg-brand-deep-olive/10 text-brand-deep-olive flex items-center justify-center mb-6 shadow-sm">
-              <span className="material-symbols-outlined text-[32px]" style={{ fontVariationSettings: "'FILL' 1, 'wght' 300" }}>local_shipping</span>
-            </div>
-            <span className="font-mono text-xs tracking-widest text-brand-cocoa-brown font-semibold mb-2">{isId ? 'TAHAP 04' : 'STEP 04'}</span>
-            <h3 className="font-serif text-xl text-brand-dark-earth mb-3 font-normal">{t('production.process.steps.s4.title')}</h3>
-            <p className="font-sans text-sm text-brand-dark-earth/75 leading-relaxed">{t('production.process.steps.s4.desc')}</p>
-          </SpotlightCard>
-        </div>
-      </section>
-
-      {/* Craftsmanship Section */}
-      <section className="py-section-gap-desktop bg-[#fff1e6] px-6 md:px-16 lg:px-24">
-        <div className="w-full max-w-[1440px] mx-auto grid grid-cols-1 md:grid-cols-12 gap-12 lg:gap-24 items-center">
-          <div className="md:col-span-6 order-2 md:order-1 flex flex-col justify-center pr-0 md:pr-8 lg:pr-12">
-            <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl leading-tight text-brand-dark-earth mb-8 font-normal">{t('production.craft.title')}</h2>
-            <p className="font-sans text-lg md:text-xl text-brand-dark-earth/80 mb-10 leading-relaxed">
-              {t('production.craft.desc1')}
-            </p>
-            <ul className="space-y-6">
-              <li className="flex items-center bg-white/70 backdrop-blur-sm p-4 rounded-xl shadow-sm border border-brand-cocoa-brown/10 hover:border-brand-terracotta/40 transition-all">
-                <div className="w-12 h-12 rounded-full bg-brand-deep-olive/10 flex items-center justify-center mr-6 flex-shrink-0">
-                  <span className="material-symbols-outlined text-brand-deep-olive text-[28px]" style={{ fontVariationSettings: "'FILL' 1, 'wght' 300" }}>check_circle</span>
-                </div>
-                <div>
-                  <h4 className="font-serif text-lg md:text-xl text-brand-dark-earth font-normal">{t('production.craft.point1')}</h4>
-                </div>
-              </li>
-              <li className="flex items-center bg-white/70 backdrop-blur-sm p-4 rounded-xl shadow-sm border border-brand-cocoa-brown/10 hover:border-brand-terracotta/40 transition-all">
-                <div className="w-12 h-12 rounded-full bg-brand-deep-olive/10 flex items-center justify-center mr-6 flex-shrink-0">
-                  <span className="material-symbols-outlined text-brand-deep-olive text-[28px]" style={{ fontVariationSettings: "'FILL' 1, 'wght' 300" }}>check_circle</span>
-                </div>
-                <div>
-                  <h4 className="font-serif text-lg md:text-xl text-brand-dark-earth font-normal">{t('production.craft.point2')}</h4>
-                </div>
-              </li>
-              <li className="flex items-center bg-white/70 backdrop-blur-sm p-4 rounded-xl shadow-sm border border-brand-cocoa-brown/10 hover:border-brand-terracotta/40 transition-all">
-                <div className="w-12 h-12 rounded-full bg-brand-deep-olive/10 flex items-center justify-center mr-6 flex-shrink-0">
-                  <span className="material-symbols-outlined text-brand-deep-olive text-[28px]" style={{ fontVariationSettings: "'FILL' 1, 'wght' 300" }}>check_circle</span>
-                </div>
-                <div>
-                  <h4 className="font-serif text-lg md:text-xl text-brand-dark-earth font-normal">{t('production.craft.point3')}</h4>
-                </div>
-              </li>
+      {/* Craftsmanship */}
+      <section className="bg-beige py-section-gap-mobile md:py-section-gap-desktop">
+        <div className="max-w-6xl mx-auto px-6 lg:px-10 grid grid-cols-1 md:grid-cols-2 gap-14 lg:gap-24 items-center">
+          <Reveal className="order-2 md:order-1 text-center md:text-left">
+            <h2 className="text-[32px] md:text-[44px] leading-[1.1] text-espresso">
+              <SplitTitle text={t('production.craft.title')} />
+            </h2>
+            <span className="gold-rule mt-6 mb-8 mx-auto md:mx-0" aria-hidden="true" />
+            <p className="text-espresso mb-8">{t('production.craft.desc1')}</p>
+            <ul className="space-y-0 border-t border-espresso/20 text-left">
+              {craftPoints.map((point, i) => (
+                <li key={point} className="flex items-baseline gap-5 py-4 border-b border-espresso/20">
+                  <span className="eyebrow text-espresso">0{i + 1}</span>
+                  <span className="font-semibold text-espresso">{point}</span>
+                </li>
+              ))}
             </ul>
-          </div>
-          <div className="md:col-span-6 order-1 md:order-2 mb-10 md:mb-0">
-            <TiltedCard maxTilt={8} scale={1.02}>
-              <div className="relative w-full aspect-[4/3] md:aspect-auto md:h-[700px] rounded-2xl overflow-hidden shadow-level2 group border border-brand-dark-earth/10">
-                <ImageWithFallback src={image_08deb210930238d0b61573463464031a301d6be3} alt="Artisan Craftsmanship Detail" className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
-              </div>
-            </TiltedCard>
-          </div>
-        </div>
-      </section>
-
-      {/* Visual Gallery with TiltedCards */}
-      <section className="py-section-gap-desktop px-grid-margin max-w-7xl mx-auto">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-6 md:auto-rows-[300px]">
-          <div className="md:col-span-1 md:row-span-1">
-            <TiltedCard maxTilt={8} className="h-full">
-              <div className="h-full rounded-2xl overflow-hidden shadow-level1 group relative border border-brand-dark-earth/10">
-                <div className="absolute inset-0 bg-brand-dark-earth/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-10 pointer-events-none"></div>
-                <ImageWithFallback src={image_f5553a4a208f9b99979e04e8268a24f5a5feabcd} alt="Artisan Workshop" className="w-full h-[300px] md:h-full object-cover transition-transform duration-700 group-hover:scale-105" />
-              </div>
-            </TiltedCard>
-          </div>
-
-          <div className="md:col-span-2 md:row-span-2">
-            <TiltedCard maxTilt={6} className="h-full">
-              <div className="h-full rounded-2xl overflow-hidden shadow-level2 group relative border border-brand-dark-earth/10">
-                <div className="absolute inset-0 bg-brand-dark-earth/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-10 pointer-events-none"></div>
-                <ImageWithFallback src={image_ea4e0d3666996065ddeb190c4028a8c43ca1eab2} alt="Warehouse Facility" className="w-full h-[300px] md:h-full object-cover transition-transform duration-700 group-hover:scale-105" />
-              </div>
-            </TiltedCard>
-          </div>
-
-          <div className="md:col-span-1 md:row-span-1">
-            <TiltedCard maxTilt={8} className="h-full">
-              <div className="h-full rounded-2xl overflow-hidden shadow-level1 group relative border border-brand-dark-earth/10">
-                <div className="absolute inset-0 bg-brand-dark-earth/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-10 pointer-events-none"></div>
-                <ImageWithFallback src={image_1aad063b976faef1f4b68af17eca100c145ee9a7} alt="Furniture Delivery" className="w-full h-[300px] md:h-full object-cover transition-transform duration-700 group-hover:scale-105" />
-              </div>
-            </TiltedCard>
-          </div>
-
-          <div className="md:col-span-2 md:row-span-1">
-            <TiltedCard maxTilt={8} className="h-full">
-              <div className="h-full rounded-2xl overflow-hidden shadow-level1 group relative border border-brand-dark-earth/10">
-                <div className="absolute inset-0 bg-brand-dark-earth/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-10 pointer-events-none"></div>
-                <ImageWithFallback src={image_e77818745e813bf5ce0d49cc96412216566da6c8} alt="Happy Customer with Furniture" className="w-full h-[300px] md:h-full object-cover transition-transform duration-700 group-hover:scale-105" />
-              </div>
-            </TiltedCard>
-          </div>
-        </div>
-      </section>
-
-      {/* Global Shipping & Logistics Section */}
-      <section className="py-section-gap-desktop bg-[#fff8f4] px-grid-margin border-t border-brand-dark-earth/10">
-        <div className="max-w-7xl mx-auto">
-          <div className="text-center max-w-3xl mx-auto mb-16">
-            <h2 className="font-serif text-3xl md:text-4xl text-brand-dark-earth mb-4 font-normal tracking-tight">{t('production.shipping.title')}</h2>
-            <p className="font-sans text-base md:text-lg text-brand-dark-earth/70">
-              {t('production.shipping.desc')}
-            </p>
-            <div className="w-16 h-1 bg-brand-terracotta mx-auto mt-4 rounded-full"></div>
-          </div>
-
-          <div className="bg-white rounded-2xl p-6 md:p-10 shadow-level2 border border-brand-dark-earth/5">
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-grid-gutter">
-              <TiltedCard maxTilt={10}>
-                <div className="rounded-xl overflow-hidden aspect-square group">
-                  <ImageWithFallback src={image_810c3ec98355f08a9c766659a6ea0cd9314b15ac} alt="Furniture Packaging Detail 1" className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
-                </div>
-              </TiltedCard>
-              <TiltedCard maxTilt={10}>
-                <div className="rounded-xl overflow-hidden aspect-square group">
-                  <ImageWithFallback src={image_ba07c6ac9f6733b987465b474d9baa59a1afefd6} alt="Loading Shipping Truck" className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
-                </div>
-              </TiltedCard>
-              <TiltedCard maxTilt={10}>
-                <div className="rounded-xl overflow-hidden aspect-square group">
-                  <ImageWithFallback src={image_621d39621b0ef347797640e713ebeb2bd5c51081} alt="Furniture Packaging Detail 2" className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
-                </div>
-              </TiltedCard>
-              <TiltedCard maxTilt={10}>
-                <div className="rounded-xl overflow-hidden aspect-square group">
-                  <ImageWithFallback src={image_61f250a254b4a06e52d903637392bbace611f978} alt="Shipping Container" className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
-                </div>
-              </TiltedCard>
+          </Reveal>
+          <Reveal delay={120} className="order-1 md:order-2">
+            <div className="arch aspect-[4/5] max-w-md mx-auto bg-cream">
+              <ImageWithFallback
+                src={image_08deb210930238d0b61573463464031a301d6be3}
+                alt="Artisan Craftsmanship Detail"
+                className="w-full h-full object-cover"
+              />
             </div>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* Workshop gallery */}
+      <section className="bg-cream py-section-gap-mobile md:py-section-gap-desktop">
+        <div className="max-w-7xl mx-auto px-6 lg:px-10 grid grid-cols-1 md:grid-cols-4 gap-4 md:gap-6 md:auto-rows-[300px]">
+          {gallery.map((g, i) => (
+            <Reveal key={g.alt} delay={i * 90} className={g.cls}>
+              <ImageWithFallback src={g.src} alt={g.alt} className="w-full h-[300px] md:h-full object-cover" />
+            </Reveal>
+          ))}
+        </div>
+      </section>
+
+      {/* Global shipping */}
+      <section className="bg-cream pb-section-gap-mobile md:pb-section-gap-desktop">
+        <div className="max-w-7xl mx-auto px-6 lg:px-10 pt-section-gap-mobile md:pt-24 border-t border-camel/40">
+          <SectionHeader
+            title={t('production.shipping.title')}
+            desc={t('production.shipping.desc')}
+            className="mb-14 md:mb-16"
+          />
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
+            {shippingImages.map((img, i) => (
+              <Reveal key={img.alt} delay={i * 90}>
+                <div className={`aspect-square overflow-hidden ${i % 2 === 1 ? 'arch' : ''}`}>
+                  <ImageWithFallback src={img.src} alt={img.alt} className="w-full h-full object-cover" />
+                </div>
+              </Reveal>
+            ))}
           </div>
+        </div>
+      </section>
+
+      {/* Ordering process */}
+      <section className="frame-inset bg-forest text-cream py-section-gap-mobile md:py-section-gap-desktop">
+        <div className="max-w-7xl mx-auto px-10 md:px-14">
+          <SectionHeader
+            tone="dark"
+            eyebrow={t('production.ordering.eyebrow')}
+            title={t('production.ordering.title')}
+            desc={t('production.ordering.desc')}
+            className="mb-16 md:mb-20"
+          />
+          <ol className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-12 lg:gap-10">
+            {orderSteps.map((step, i) => (
+              <Reveal as="li" key={step.n} delay={i * 100} className="text-center lg:text-left">
+                <div className="flex items-center gap-4 mb-6 justify-center lg:justify-start">
+                  <span className="text-[48px] font-light leading-none text-camel" aria-hidden="true">
+                    {step.n}
+                  </span>
+                  <span className="hidden lg:block flex-1 h-px bg-camel/50" aria-hidden="true" />
+                </div>
+                <h3 className="text-[22px] mb-3">
+                  <SplitTitle text={step.title} />
+                </h3>
+                <p className="text-cream/80 text-[15px]">{step.desc}</p>
+              </Reveal>
+            ))}
+          </ol>
         </div>
       </section>
     </div>

@@ -19,7 +19,8 @@
     "mobileTitle": "Navigasi Koleksi",
     "mobileSubtitle": "Kriya Jati Solid",
     "consultation": "Konsultasi Desain",
-    "mobileConsultation": "Konsultasi Desain & Pemesanan"
+    "mobileConsultation": "Konsultasi Desain & Pemesanan",
+    "place": "Kudus · Indonesia"
   },
   "footer": {
     "desc": "Keanggunan abadi kriya mebel kayu jati reklamasi dan jati pilihan dari pengrajin Kudus, Jawa Tengah.",
@@ -40,18 +41,26 @@
       "locationTitle": "Lokasi",
       "locationDesc": "Jln. Lingkar Selatan Kudus–Jepara Km 3, Desa Pasuruhan Kidul, Kudus"
     },
-    "copyright": "© 2026 Pandawa Furniture. Hak cipta dilindungi undang-undang."
+    "copyright": "© 2026 Pandawa Furniture. Hak cipta dilindungi undang-undang.",
+    "about": {
+      "title": "Tentang",
+      "text": "Bengkel mebel keluarga di Kudus, Jawa Tengah.\nFurnitur jati reklamasi dan wastafel batu alam, dibuat untuk hunian di seluruh dunia."
+    },
+    "contactTitle": "Kontak",
+    "warehouseTitle": "Gudang",
+    "bottom": "© Pandawa Furniture · Kudus, Jawa Tengah, Indonesia"
   },
   "home": {
     "hero": {
-      "title": "Karya Abadi, Berevolusi Alami",
+      "title": "*Karya* Abadi, *Berevolusi* Alami",
       "desc": "Di mana keahlian warisan bertemu dengan kemewahan yang berkelanjutan. Setiap karya menceritakan kisah alam, tradisi, dan kehidupan modern.",
       "explore": "Jelajahi Koleksi",
-      "chat": "Hubungi Kami"
+      "chat": "Hubungi Kami",
+      "eyebrow": "Furnitur Berkelanjutan – Kudus, Indonesia"
     },
     "pillars": {
       "badge": "Pilar Kriya Pandawa",
-      "title": "Keunggulan Pandawa Furniture"
+      "title": "*Keunggulan* Pandawa Furniture"
     },
     "values": {
       "badge1": "Kayu Berkelanjutan",
@@ -72,19 +81,35 @@
     },
     "collection": {
       "badge": "Koleksi Pilihan Pandawa",
-      "title": "Koleksi Pilihan",
+      "title": "*Koleksi* Pilihan",
       "viewAll": "Lihat Katalog Lengkap",
       "viewAllBtn": "LIHAT SEMUA PRODUK",
       "loadMore": "Tampilkan Lebih Banyak Koleksi (+{{count}})"
     },
     "cta": {
-      "title": "Rancang Desain Anda Sendiri",
+      "title": "*Rancang* Desain Anda Sendiri",
       "desc": "Mari diskusikan visi Anda dan ciptakan furnitur yang sesuai dengan ruang dan gaya Anda.",
       "button": "Mulai Pesanan Khusus"
+    },
+    "reach": {
+      "eyebrow": "90% Ekspor · Dikirim ke Seluruh Dunia",
+      "title": "*Jangkauan* Global",
+      "desc": "Hingga saat ini, 90% penjualan kami berasal dari ekspor; kualitas produk dan pengiriman kami mengikuti standar ekspor internasional.",
+      "countries": {
+        "us": "Amerika Serikat",
+        "es": "Spanyol",
+        "uk": "Inggris",
+        "be": "Belgia",
+        "nl": "Belanda",
+        "tw": "Taiwan",
+        "mu": "Mauritius",
+        "in": "India"
+      }
     }
   },
   "showcase": {
-    "title": "Sekilas Karya Kriya Kami"
+    "title": "*Sekilas* Karya Kriya Kami",
+    "eyebrow": "Dari Bengkel Kami"
   },
   "about": {
     "hero": {
@@ -109,18 +134,20 @@
       "artisanName": "Pak Alex · Owner Pandawa Furniture",
       "artisanExp": "Dua Dekade Kriya",
       "artisanBadge": "Dedikasi Kriya Kudus",
-      "artisanQuote": "\"Setiap bilah kayu memiliki jiwa dan alur seratnya sendiri. Tugas kami adalah merawatnya dengan sabar agar menjadi karya yang hidup di rumah Anda selama bergenerasi.\""
+      "artisanQuote": "\"Setiap bilah kayu memiliki jiwa dan alur seratnya sendiri. Tugas kami adalah merawatnya dengan sabar agar menjadi karya yang hidup di rumah Anda selama bergenerasi.\"",
+      "eyebrow": "Dua Dekade Kriya"
     },
     "stats": {
       "experience": "20+ Tahun Pengalaman Kriya",
       "wood": "90% Ekspor",
       "shipped": "Karya Mebel Terkirim",
       "artisans": "Pengrajin Ahli Kudus",
-      "furniture": "Empu Kriya Berpengalaman"
+      "furniture": "Empu Kriya Berpengalaman",
+      "eyebrow": "Sekilas Angka"
     },
     "foundation": {
       "badge": "FILOSOFI & NILAI DASAR",
-      "title": "Fondasi Kami",
+      "title": "*Fondasi* Kami",
       "desc": "Pandawa Furniture dibangun di atas tiga pilar utama yang mendefinisikan siapa kami dan apa yang kami ciptakan."
     },
     "pillar1": {
@@ -136,7 +163,10 @@
       "desc": "Kayu jati daur ulang dan jati tua memiliki tekstur unik dan daya tahan yang luar biasa. Jejak sejarah dan cuaca membuat setiap karya menjadi lebih kokoh, indah, dan benar-benar unik."
     },
     "mission": {
-      "quote": "Misi kami adalah menjembatani <span class=\"font-bold text-brand-terracotta\">warisan</span> seni kriya kayu nusantara dengan gaya hidup sadar lingkungan yang <span class=\"font-bold text-brand-terracotta\">modern</span>. Kami menciptakan furnitur pusaka yang abadi lintas generasi, memastikan setiap potongan kayu senantiasa <span class=\"font-bold text-brand-terracotta\">menghormati bumi</span>."
+      "quote": "Misi kami adalah menjembatani <span class=\"font-semibold text-camel\">warisan</span> seni kriya kayu nusantara dengan gaya hidup sadar lingkungan yang <span class=\"font-semibold text-camel\">modern</span>. Kami menciptakan furnitur pusaka yang abadi lintas generasi, memastikan setiap potongan kayu senantiasa <span class=\"font-semibold text-camel\">menghormati bumi</span>."
+    },
+    "story": {
+      "title": "*Kisah* Pandawa"
     }
   },
   "products": {
@@ -178,7 +208,8 @@
     "card": {
       "badge": "Karya Pandawa",
       "origin": "Kriya Kudus",
-      "inquire": "Konsultasi Produk"
+      "inquire": "Konsultasi Produk",
+      "inquireShort": "Tanyakan"
     },
     "customSize": {
       "title": "Ingin Menyesuaikan Ukuran Khusus?",
@@ -222,12 +253,30 @@
       "button": "Hubungi Kami"
     },
     "items": {
-      "p1": { "name": "Meja Makan Rustic", "desc": "Berkumpul di sekitar kehangatan jati daur ulang" },
-      "p2": { "name": "Kursi Santai Jati", "desc": "Kenyamanan bertemu keahlian pengrajin" },
-      "p3": { "name": "Wastafel Batu Air", "desc": "Keanggunan ukiran tangan untuk tempat perlindungan Anda" },
-      "p4": { "name": "Meja Kopi Minimalis", "desc": "Pusat perhatian yang memicu percakapan" },
-      "p5": { "name": "Dressoir Vintage", "desc": "Solusi elegan untuk hunian tertata" },
-      "p6": { "name": "Lemari Pakaian Kamar Tidur", "desc": "Beristirahat dalam keanggunan yang berkelanjutan" }
+      "p1": {
+        "name": "Meja Makan Rustic",
+        "desc": "Berkumpul di sekitar kehangatan jati daur ulang"
+      },
+      "p2": {
+        "name": "Kursi Santai Jati",
+        "desc": "Kenyamanan bertemu keahlian pengrajin"
+      },
+      "p3": {
+        "name": "Wastafel Batu Air",
+        "desc": "Keanggunan ukiran tangan untuk tempat perlindungan Anda"
+      },
+      "p4": {
+        "name": "Meja Kopi Minimalis",
+        "desc": "Pusat perhatian yang memicu percakapan"
+      },
+      "p5": {
+        "name": "Dressoir Vintage",
+        "desc": "Solusi elegan untuk hunian tertata"
+      },
+      "p6": {
+        "name": "Lemari Pakaian Kamar Tidur",
+        "desc": "Beristirahat dalam keanggunan yang berkelanjutan"
+      }
     }
   },
   "production": {
@@ -236,7 +285,7 @@
       "desc": "Dari kayu jati reklamasi hingga ke hunian Anda — perjalanan transparan dari keahlian tangan, keberlanjutan, dan perhatian mutu."
     },
     "process": {
-      "title": "Proses Transparan Kami",
+      "title": "*Proses* Transparan Kami",
       "desc": "Kami percaya pada transparansi penuh. Berikut ini adalah persis bagaimana furnitur Anda dibuat dari kayu daur ulang menjadi mahakarya yang telah selesai.",
       "steps": {
         "s1": {
@@ -255,10 +304,11 @@
           "title": "Pengiriman Global",
           "desc": "Kami mengirimkan produk kami ke seluruh dunia dengan penyedia logistik terpercaya untuk memastikan furnitur Anda tiba dengan aman. Kami telah melakukan pengiriman ke Amerika Serikat, Spanyol, Inggris, Belgia, Belanda, Taiwan, India, dan UEA. Setiap karya dikemas secara aman dengan peti kayu pelindung dan pelacakan lengkap."
         }
-      }
+      },
+      "eyebrow": "Dari Kayu Menjadi Pusaka"
     },
     "craft": {
-      "title": "Keahlian di Setiap Detail",
+      "title": "*Keahlian* di Setiap Detail",
       "desc1": "Pengrajin kami menghormati sejarah kayu dan menciptakan karya yang akan dihargai dari generasi ke generasi.",
       "desc2": "Mulai dari memilih potongan kayu yang ideal hingga sentuhan akhir minyak nabati gosokan tangan, setiap langkah dilakukan dengan perhatian, keterampilan, dan integritas kriya.",
       "point1": "Teknik sambungan purus & pasak tradisional",
@@ -266,14 +316,36 @@
       "point3": "Inspeksi kualitas ketat di setiap tahap"
     },
     "shipping": {
-      "title": "Pengiriman Global",
+      "title": "*Pengiriman* Global",
       "desc": "Kami melayani pengiriman ke seluruh dunia, memastikan furnitur Anda tiba dalam kondisi sempurna."
+    },
+    "ordering": {
+      "eyebrow": "Cara Memesan",
+      "title": "*Proses* Pemesanan",
+      "desc": "Empat langkah jelas dari percakapan pertama hingga furnitur tiba di tempat Anda.",
+      "s1": {
+        "title": "Konsultasi Desain",
+        "desc": "Sampaikan ide, ukuran, dan referensi Anda kepada tim kami melalui WhatsApp atau email. Kami memberi saran soal kayu, finishing, dan konstruksi."
+      },
+      "s2": {
+        "title": "Pembayaran",
+        "desc": "Setelah desain dan penawaran disepakati, uang muka mengonfirmasi pesanan Anda dan mengamankan jadwal produksinya."
+      },
+      "s3": {
+        "title": "Produksi",
+        "desc": "Pengrajin terampil kami menggunakan teknik tradisional yang diwariskan dari generasi ke generasi. Setiap sambungan, kurva, dan permukaan dibentuk dengan cermat dengan tangan, menghidupkan desain abadi sambil melestarikan keahlian yang telah lama ada."
+      },
+      "s4": {
+        "title": "Pengiriman",
+        "desc": "Setiap karya dilindungi dengan standar pengemasan ekspor berlapis, dilengkapi bantalan busa tebal, pelindung sudut khusus, dan peti kayu kokoh untuk menjamin furnitur tiba dalam kondisi sempurna."
+      }
     }
   },
   "contact": {
     "hero": {
-      "title": "Hubungi Kami",
-      "desc": "Mari diskusikan proyek furnitur khusus Anda. Kami siap mewujudkan visi Anda."
+      "title": "*Hubungi* Kami",
+      "desc": "Mari diskusikan proyek furnitur khusus Anda. Kami siap mewujudkan visi Anda.",
+      "eyebrow": "Workshop & Gudang · Kudus"
     },
     "methods": {
       "wa": {
@@ -293,13 +365,13 @@
       "email": "Email"
     },
     "cta": {
-      "title": "Siap Mewujudkan Karya Pusaka Anda?",
+      "title": "*Siap* Mewujudkan Karya Pusaka Anda?",
       "desc": "Setiap karya menyimpan cerita berharga. Mari wujudkan visi Anda bersama presisi kriya kayu jati yang berkelanjutan.",
       "button": "Mulai Konsultasi Proyek"
     }
   },
   "notFound": {
-    "title": "Halaman Tidak Ditemukan",
+    "title": "*Halaman* Tidak Ditemukan",
     "desc": "Halaman yang Anda cari tidak ada.",
     "button": "Kembali ke Beranda"
   }
