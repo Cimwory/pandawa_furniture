@@ -28,7 +28,7 @@ export function Contact() {
         <div className="max-w-6xl mx-auto px-6 lg:px-10 grid grid-cols-1 md:grid-cols-2 gap-14 md:gap-0">
           {/* WhatsApp */}
           <Reveal className="md:pr-14 lg:pr-20 md:border-r border-camel/50 flex flex-col">
-            <p className="eyebrow text-muted mb-4">01 · WhatsApp</p>
+            <p className="eyebrow text-muted mb-4">WhatsApp</p>
             <h2 className="text-[28px] md:text-[34px] leading-[1.15] text-espresso">
               <SplitTitle text={t('contact.methods.wa.title')} />
             </h2>
@@ -74,7 +74,7 @@ export function Contact() {
 
           {/* Email */}
           <Reveal delay={120} className="md:pl-14 lg:pl-20 flex flex-col">
-            <p className="eyebrow text-muted mb-4">02 · Email</p>
+            <p className="eyebrow text-muted mb-4">Email</p>
             <h2 className="text-[28px] md:text-[34px] leading-[1.15] text-espresso">
               <SplitTitle text={t('contact.methods.email.title')} />
             </h2>

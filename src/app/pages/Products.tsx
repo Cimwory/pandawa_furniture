@@ -176,8 +176,8 @@ export function Products() {
             <div className="flex items-center justify-between pb-6 mb-10 border-b border-espresso/15 gap-4">
               <p className="text-[14px] text-muted">
                 {isId
-                  ? `Menampilkan ${showingStart}–${showingEnd} dari ${sortedProducts.length} produk`
-                  : `Showing ${showingStart}–${showingEnd} of ${sortedProducts.length} products`}
+                  ? `Menampilkan ${showingStart} sampai ${showingEnd} dari ${sortedProducts.length} produk`
+                  : `Showing ${showingStart} to ${showingEnd} of ${sortedProducts.length} products`}
               </p>
               <div>
                 <label htmlFor="product-sort" className="sr-only">
@@ -193,7 +193,7 @@ export function Products() {
                   className="text-[13px] text-espresso bg-transparent border border-camel rounded-[6px] px-3 py-2 focus:outline-none cursor-pointer"
                 >
                   <option value="newest">{isId ? 'Urutkan terbaru' : 'Sort by newest'}</option>
-                  <option value="name-az">{isId ? 'Nama A–Z' : 'Name A–Z'}</option>
+                  <option value="name-az">{isId ? 'Nama, A sampai Z' : 'Name, A to Z'}</option>
                 </select>
               </div>
             </div>
@@ -202,12 +202,12 @@ export function Products() {
               <div className="grid grid-cols-2 lg:grid-cols-3 gap-x-5 gap-y-14 md:gap-x-10 md:gap-y-16">
                 {paginatedProducts.map((product) => (
                   <Link key={product.id} to={`/products/${product.id}`} className="group block">
-                    <div className="relative aspect-[4/5] w-full bg-white overflow-hidden mb-5">
+                    <div className="relative aspect-[4/5] w-full bg-cream border border-espresso/10 overflow-hidden mb-5 flex items-center justify-center">
                       <img
                         src={product.image}
                         alt={product.name}
                         loading="lazy"
-                        className="w-full h-full object-contain p-3 transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+                        className="w-full h-full object-contain object-center p-4 mix-blend-multiply transition-transform duration-500 ease-out group-hover:scale-[1.03]"
                       />
                       {product.badge && (
                         <span className="absolute top-3 left-3 eyebrow !text-[10px] bg-cream text-espresso px-2 py-1">

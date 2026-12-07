@@ -1,9 +1,9 @@
 {
   "upbar": {
     "location": "Workshop & Gallery: Kudus, Central Java",
-    "badge": "Selected Solid Teak · Heritage Joinery & Natural Finish",
+    "badge": "Selected solid teak with heritage joinery and a natural finish",
     "shipping": "Nationwide Delivery & International Export Ready",
-    "hours": "Mon – Sat: 08:00 – 17:00 WIB",
+    "hours": "Monday to Saturday, 08:00 to 17:00 WIB",
     "chat": "Artisan WhatsApp",
     "status": "Online",
     "chatTitle": "Fast WhatsApp Consultation",
@@ -20,7 +20,7 @@
     "mobileSubtitle": "Solid Teak Woodcraft",
     "consultation": "Design Consultation",
     "mobileConsultation": "Design & Bespoke Order",
-    "place": "Kudus · Indonesia"
+    "place": "Kudus, Indonesia"
   },
   "footer": {
     "desc": "Timeless elegance from Indonesian reclaimed and selected teak.",
@@ -48,7 +48,7 @@
     },
     "contactTitle": "Contact",
     "warehouseTitle": "Warehouse",
-    "bottom": "© Pandawa Furniture · Kudus, Central Java, Indonesia"
+    "bottom": "© Pandawa Furniture, Kudus, Central Java, Indonesia"
   },
   "home": {
     "hero": {
@@ -56,11 +56,11 @@
       "desc": "Where heritage craftsmanship meets sustainable luxury. Each piece tells a story of nature, tradition, and modern living.",
       "explore": "Explore Collection",
       "chat": "Chat with us",
-      "eyebrow": "Sustainable Furniture – Kudus, Indonesia"
+      "eyebrow": "Sustainable furniture from Kudus, Indonesia"
     },
     "pillars": {
       "badge": "Pandawa Craft Pillars",
-      "title": "*The* Excellence of Pandawa Furniture"
+      "title": "*Why* Pandawa"
     },
     "values": {
       "badge1": "Sustainable Wood",
@@ -81,7 +81,7 @@
     },
     "collection": {
       "badge": "Curated Pandawa Collection",
-      "title": "*The* Collection",
+      "title": "*Signature* Collection",
       "viewAll": "View Full Catalog",
       "viewAllBtn": "VIEW ALL PRODUCTS",
       "loadMore": "Show More Collections (+{{count}})"
@@ -90,30 +90,15 @@
       "title": "*Design* Your Own Piece",
       "desc": "Let's discuss your vision and craft furniture that perfectly fits your space and style.",
       "button": "Start Your Custom Order"
-    },
-    "reach": {
-      "eyebrow": "90% Export · Shipped Worldwide",
-      "title": "*Global* Reach",
-      "desc": "To date, 90% of our sales are generated through exports; our product quality and shipping adhere to international export standards.",
-      "countries": {
-        "us": "U.S.",
-        "es": "Spain",
-        "uk": "U.K.",
-        "be": "Belgium",
-        "nl": "Netherlands",
-        "tw": "Taiwan",
-        "mu": "Mauritius",
-        "in": "India"
-      }
     }
   },
   "showcase": {
-    "title": "*A* Glimpse of Our Art",
+    "title": "*Glimpse* of Our Art",
     "eyebrow": "From the Workshop"
   },
   "about": {
     "hero": {
-      "badge": "Heritage Woodcraft · Kudus",
+      "badge": "Heritage woodcraft from Kudus",
       "headlinePart1": "Two Decades of Honoring",
       "headlineHighlight": "Timeless Beauty",
       "headlinePart2": "in Natural Teak.",
@@ -131,7 +116,7 @@
       },
       "btnPhilosophy": "Explore Our Philosophy",
       "btnProcess": "Crafting Process",
-      "artisanName": "Mr. Alex · Owner Pandawa Furniture",
+      "artisanName": "Mr. Alex, Owner of Pandawa Furniture",
       "artisanExp": "Two Decades of Craftsmanship",
       "artisanBadge": "Kudus Craft Dedication",
       "artisanQuote": "\"Every grain of teak carries its own soul and character. Our calling is to patiently nurture it into a living heirloom that graces your home for generations.\"",
@@ -282,7 +267,7 @@
   "production": {
     "hero": {
       "title": "Production & Shipping",
-      "desc": "From reclaimed wood to your home — a transparent journey of craftsmanship, sustainability, and care."
+      "desc": "From reclaimed wood to your home. A transparent journey of craftsmanship, sustainability and care."
     },
     "process": {
       "title": "*Our* Transparent Process",
@@ -345,7 +330,7 @@
     "hero": {
       "title": "*Get* in Touch",
       "desc": "Let's discuss your custom furniture project. We're here to bring your vision to life.",
-      "eyebrow": "Workshop & Warehouse · Kudus"
+      "eyebrow": "Workshop and warehouse in Kudus"
     },
     "methods": {
       "wa": {

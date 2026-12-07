@@ -65,7 +65,7 @@
   display: block;
   border-radius: var(--dw-radius);
   overflow: hidden;
-  background: #EAE2D8;
+  background: #F6EFE4;
   opacity: var(--dw-dim);
   transform: translateZ(0);
   pointer-events: none;
@@ -82,6 +82,7 @@
   display: block;
   filter: grayscale(var(--dw-gray)) saturate(0.92);
   transition: filter 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+  mix-blend-mode: multiply;
   user-select: none;
   -webkit-user-drag: none;
 }

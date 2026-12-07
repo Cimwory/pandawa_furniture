@@ -12,8 +12,6 @@ import { VisualShowcase } from '../components/VisualShowcase';
 import { ExpressiveCard } from '../components/animejs/ExpressiveCard';
 import { Reveal, SectionHeader, SplitTitle } from '../components/catalogue';
 
-const COUNTRY_CODES = ['us', 'es', 'uk', 'be', 'nl', 'tw', 'mu', 'in'] as const;
-
 export function Home() {
   const { t, i18n } = useTranslation();
   const [visibleItems, setVisibleItems] = useState(3);
@@ -140,7 +138,7 @@ export function Home() {
         </div>
       </section>
 
-      {/* 4. The Collection */}
+      {/* 4. Signature Collection */}
       <section className="bg-cream py-section-gap-mobile md:py-section-gap-desktop">
         <div className="max-w-7xl mx-auto px-6 lg:px-10">
           <SectionHeader
@@ -170,38 +168,7 @@ export function Home() {
         </div>
       </section>
 
-      {/* 5. Global Reach */}
-      <section className="frame-inset bg-espresso text-cream py-section-gap-mobile md:py-section-gap-desktop">
-        <div className="max-w-7xl mx-auto px-10 md:px-14">
-          <SectionHeader
-            tone="dark"
-            eyebrow={t('home.reach.eyebrow')}
-            title={t('home.reach.title')}
-            className="mb-14 md:mb-20"
-          />
-          <ul className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-x-5 gap-y-10">
-            {COUNTRY_CODES.map((code, i) => (
-              <Reveal as="li" key={code} delay={(i % 4) * 80} className="text-center">
-                <p className="eyebrow text-cream mb-3 min-h-[3em] flex items-end justify-center">
-                  {t(`home.reach.countries.${code}`)}
-                </p>
-                <div className="arch aspect-[3/4] border border-camel/70 flex items-end justify-center pb-6">
-                  <span className="text-[26px] font-light tracking-[0.08em] text-camel" aria-hidden="true">
-                    {code.toUpperCase()}
-                  </span>
-                </div>
-              </Reveal>
-            ))}
-          </ul>
-          <Reveal>
-            <p className="mt-14 md:mt-16 max-w-2xl mx-auto text-center text-cream/85">
-              {t('home.reach.desc')}
-            </p>
-          </Reveal>
-        </div>
-      </section>
-
-      {/* 6. CTA */}
+      {/* 5. CTA */}
       <section className="bg-beige py-section-gap-mobile md:py-section-gap-desktop px-6">
         <SectionHeader tone="beige" title={t('home.cta.title')} desc={t('home.cta.desc')} />
         <Reveal className="mt-10 text-center">

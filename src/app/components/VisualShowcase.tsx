@@ -1,3 +1,6 @@
+import DriftWall from './DriftWall';
+import './DriftWall.css';
+
 
 // Imports generated dynamically
 import img1 from '../../assets/cabinet/02702143-1.jpg';
@@ -51,35 +54,34 @@ export const showcaseImages = [
 ];
 
 import { useTranslation } from 'react-i18next';
-import { Reveal, SectionHeader } from './catalogue';
+import { SectionHeader } from './catalogue';
 
-/** Pieces shown in the static catalogue spread: two of each family. */
-const SPREAD = [0, 4, 11, 17, 2, 7, 13, 20];
-
+/**
+ * "Glimpse of Our Art": the layered 3D drifting gallery (perspective plane,
+ * columns at different depths and speeds, soft faded edges, pointer parallax),
+ * set on cream with the catalogue header.
+ */
 export function VisualShowcase({ title }: { title?: string }) {
   const { t } = useTranslation();
   const displayTitle = title || t('showcase.title');
 
   return (
-    <section className="bg-cream py-section-gap-mobile md:py-section-gap-desktop">
-      <div className="max-w-7xl mx-auto px-6 lg:px-10">
-        <SectionHeader eyebrow={t('showcase.eyebrow')} title={displayTitle} className="mb-14 md:mb-20" />
-
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
-          {SPREAD.map((idx, i) => {
-            const item = showcaseImages[idx];
-            // Checkerboard rhythm of arches and plain plates, like a printed spread
-            const row = Math.floor(i / 4);
-            const arched = (i + row) % 2 === 1;
-            return (
-              <Reveal key={idx} delay={(i % 4) * 90}>
-                <div className={`aspect-[4/5] bg-white overflow-hidden ${arched ? 'arch' : ''}`}>
-                  <img src={item.image} alt={item.alt} loading="lazy" className="w-full h-full object-cover" />
-                </div>
-              </Reveal>
-            );
-          })}
-        </div>
+    <section className="w-full relative bg-cream py-section-gap-mobile md:py-section-gap-desktop overflow-hidden border-y border-camel/40">
+      <div className="relative z-10 px-6 lg:px-10 mb-12 md:mb-16">
+        <SectionHeader eyebrow={t('showcase.eyebrow')} title={displayTitle} />
+      </div>
+      <div className="w-full h-[600px] md:h-[800px] relative">
+        <DriftWall
+          items={showcaseImages}
+          direction="up"
+          speed={0.7}
+          columns={7}
+          tileWidth={200}
+          tileHeight={260}
+          gap={12}
+          radius={8}
+          overlayColor="rgba(59, 47, 37, 0.05)"
+        />
       </div>
     </section>
   );

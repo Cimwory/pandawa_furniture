@@ -1,9 +1,9 @@
 {
   "upbar": {
     "location": "Workshop & Galeri: Kudus, Jawa Tengah",
-    "badge": "Kayu Jati Solid Pilihan · Garansi Mutu & Finishing Alami",
+    "badge": "Kayu jati solid pilihan dengan garansi mutu dan finishing alami",
     "shipping": "Pengiriman Seluruh Nusantara & Ekspor Internasional",
-    "hours": "Senin – Sabtu: 08.00 – 17.00 WIB",
+    "hours": "Senin sampai Sabtu, 08.00 sampai 17.00 WIB",
     "chat": "WhatsApp Pengrajin",
     "status": "Online",
     "chatTitle": "Konsultasi Cepat via WhatsApp",
@@ -20,7 +20,7 @@
     "mobileSubtitle": "Kriya Jati Solid",
     "consultation": "Konsultasi Desain",
     "mobileConsultation": "Konsultasi Desain & Pemesanan",
-    "place": "Kudus · Indonesia"
+    "place": "Kudus, Indonesia"
   },
   "footer": {
     "desc": "Keanggunan abadi kriya mebel kayu jati reklamasi dan jati pilihan dari pengrajin Kudus, Jawa Tengah.",
@@ -48,7 +48,7 @@
     },
     "contactTitle": "Kontak",
     "warehouseTitle": "Gudang",
-    "bottom": "© Pandawa Furniture · Kudus, Jawa Tengah, Indonesia"
+    "bottom": "© Pandawa Furniture, Kudus, Jawa Tengah, Indonesia"
   },
   "home": {
     "hero": {
@@ -56,11 +56,11 @@
       "desc": "Di mana keahlian warisan bertemu dengan kemewahan yang berkelanjutan. Setiap karya menceritakan kisah alam, tradisi, dan kehidupan modern.",
       "explore": "Jelajahi Koleksi",
       "chat": "Hubungi Kami",
-      "eyebrow": "Furnitur Berkelanjutan – Kudus, Indonesia"
+      "eyebrow": "Furnitur berkelanjutan dari Kudus, Indonesia"
     },
     "pillars": {
       "badge": "Pilar Kriya Pandawa",
-      "title": "*Keunggulan* Pandawa Furniture"
+      "title": "*Mengapa* Pandawa"
     },
     "values": {
       "badge1": "Kayu Berkelanjutan",
@@ -81,7 +81,7 @@
     },
     "collection": {
       "badge": "Koleksi Pilihan Pandawa",
-      "title": "*Koleksi* Pilihan",
+      "title": "*Koleksi* Unggulan",
       "viewAll": "Lihat Katalog Lengkap",
       "viewAllBtn": "LIHAT SEMUA PRODUK",
       "loadMore": "Tampilkan Lebih Banyak Koleksi (+{{count}})"
@@ -90,21 +90,6 @@
       "title": "*Rancang* Desain Anda Sendiri",
       "desc": "Mari diskusikan visi Anda dan ciptakan furnitur yang sesuai dengan ruang dan gaya Anda.",
       "button": "Mulai Pesanan Khusus"
-    },
-    "reach": {
-      "eyebrow": "90% Ekspor · Dikirim ke Seluruh Dunia",
-      "title": "*Jangkauan* Global",
-      "desc": "Hingga saat ini, 90% penjualan kami berasal dari ekspor; kualitas produk dan pengiriman kami mengikuti standar ekspor internasional.",
-      "countries": {
-        "us": "Amerika Serikat",
-        "es": "Spanyol",
-        "uk": "Inggris",
-        "be": "Belgia",
-        "nl": "Belanda",
-        "tw": "Taiwan",
-        "mu": "Mauritius",
-        "in": "India"
-      }
     }
   },
   "showcase": {
@@ -113,7 +98,7 @@
   },
   "about": {
     "hero": {
-      "badge": "Warisan Kriya Kayu · Kudus",
+      "badge": "Warisan kriya kayu dari Kudus",
       "headlinePart1": "Dua Dekade Merawat",
       "headlineHighlight": "Keindahan Abadi",
       "headlinePart2": "Kayu Jati Alami.",
@@ -131,7 +116,7 @@
       },
       "btnPhilosophy": "Mengenal Filosofi Kami",
       "btnProcess": "Proses Pembuatan",
-      "artisanName": "Pak Alex · Owner Pandawa Furniture",
+      "artisanName": "Pak Alex, Owner Pandawa Furniture",
       "artisanExp": "Dua Dekade Kriya",
       "artisanBadge": "Dedikasi Kriya Kudus",
       "artisanQuote": "\"Setiap bilah kayu memiliki jiwa dan alur seratnya sendiri. Tugas kami adalah merawatnya dengan sabar agar menjadi karya yang hidup di rumah Anda selama bergenerasi.\"",
@@ -282,7 +267,7 @@
   "production": {
     "hero": {
       "title": "Produksi & Pengiriman",
-      "desc": "Dari kayu jati reklamasi hingga ke hunian Anda — perjalanan transparan dari keahlian tangan, keberlanjutan, dan perhatian mutu."
+      "desc": "Dari kayu jati reklamasi hingga ke hunian Anda. Perjalanan transparan dari keahlian tangan, keberlanjutan, dan perhatian mutu."
     },
     "process": {
       "title": "*Proses* Transparan Kami",
@@ -345,7 +330,7 @@
     "hero": {
       "title": "*Hubungi* Kami",
       "desc": "Mari diskusikan proyek furnitur khusus Anda. Kami siap mewujudkan visi Anda.",
-      "eyebrow": "Workshop & Gudang · Kudus"
+      "eyebrow": "Workshop dan gudang di Kudus"
     },
     "methods": {
       "wa": {

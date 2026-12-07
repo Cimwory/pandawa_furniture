@@ -83,7 +83,7 @@ export function Navigation() {
     >
       <div className="w-full max-w-7xl mx-auto px-6 lg:px-10 flex items-center justify-between h-[72px] md:h-[84px]">
         {/* Wordmark */}
-        <Link to="/" className={`flex flex-col leading-none ${ink}`} aria-label="Pandawa Furniture — Home">
+        <Link to="/" className={`flex flex-col leading-none ${ink}`} aria-label="Pandawa Furniture, Home">
           <span className="text-[22px] md:text-[26px] tracking-[0.01em]">
             <span className="font-bold">Pandawa</span>{' '}
             <span className="font-light">Furniture</span>

@@ -25,12 +25,12 @@ export const ExpressiveCard: React.FC<ExpressiveCardProps> = ({
 
   return (
     <article className={`group flex flex-col h-full ${className}`}>
-      <div className="arch aspect-[4/5] w-full bg-beige">
+      <div className="arch aspect-[3/4] w-full bg-beige">
         <img
           src={image}
           alt={plainTitle(title)}
           loading="lazy"
-          className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+          className="block w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.03]"
         />
       </div>
 

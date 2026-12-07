@@ -3,7 +3,7 @@ import { ElementType, ReactNode, useEffect, useRef, useState } from 'react';
 /**
  * Signature two-weight title.
  * Words wrapped in *asterisks* are Bold (700), the rest Light (300).
- * Without markers, the first word is Bold.
+ * Without markers, the first word is Bold (skipping a leading "A", "An" or "The").
  * `italic` renders the bold words in Bold Italic (hero titles).
  */
 export function SplitTitle({ text, italic = false }: { text: string; italic?: boolean }) {
@@ -20,12 +20,15 @@ export function SplitTitle({ text, italic = false }: { text: string; italic?: bo
       }
     });
   } else {
-    const space = text.indexOf(' ');
-    if (space === -1) {
+    // Bold the first meaningful word: never a lone article such as "A" or "The".
+    const m = text.match(/^((?:(?:a|an|the)\s+)?)(\S+)([\s\S]*)$/i);
+    if (!m) {
       parts.push({ bold: true, value: text });
     } else {
-      parts.push({ bold: true, value: text.slice(0, space) });
-      parts.push({ bold: false, value: text.slice(space) });
+      const [, article, word, rest] = m;
+      if (article) parts.push({ bold: false, value: article });
+      parts.push({ bold: true, value: word });
+      if (rest) parts.push({ bold: false, value: rest });
     }
   }
 
