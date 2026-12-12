@@ -1,4 +1,5 @@
 import { useTranslation } from 'react-i18next';
+import { InstagramLink } from './InstagramLink';
 
 export function Footer() {
   const { t } = useTranslation();
@@ -57,6 +58,9 @@ export function Footer() {
                 >
                   Yusavitocompanies@gmail.com
                 </a>
+              </li>
+              <li className="text-cream/85 hover:text-cream">
+                <InstagramLink />
               </li>
             </ul>
           </div>

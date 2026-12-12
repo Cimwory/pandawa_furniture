@@ -2,6 +2,7 @@ import { useTranslation } from 'react-i18next';
 import { MessageCircle, Mail } from 'lucide-react';
 import contactHeroImg from '../assets/contact-hero.jpeg';
 import { Reveal, SectionHeader, SplitTitle } from '../components/catalogue';
+import { InstagramLink } from '../components/InstagramLink';
 
 export function Contact() {
   const { t, i18n } = useTranslation();
@@ -101,9 +102,9 @@ export function Contact() {
         </div>
       </section>
 
-      {/* Location / WhatsApp / Email summary */}
+      {/* Contact summary */}
       <section className="bg-beige py-section-gap-mobile md:py-24">
-        <div className="max-w-6xl mx-auto px-6 lg:px-10 grid grid-cols-1 md:grid-cols-3 gap-12 text-center">
+        <div className="max-w-7xl mx-auto px-6 lg:px-10 grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-12 text-center">
           <Reveal>
             <h3 className="eyebrow text-espresso mb-4">{t('contact.info.location')}</h3>
             <span className="gold-rule mx-auto mb-5" aria-hidden="true" />
@@ -135,6 +136,11 @@ export function Contact() {
             <a href="mailto:Yusavitocompanies@gmail.com" className="text-espresso hover:underline break-all">
               Yusavitocompanies@gmail.com
             </a>
+          </Reveal>
+          <Reveal delay={300} className="text-espresso">
+            <h3 className="eyebrow mb-4">Instagram</h3>
+            <span className="gold-rule mx-auto mb-5" aria-hidden="true" />
+            <InstagramLink />
           </Reveal>
         </div>
       </section>
