@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { Menu, X } from 'lucide-react';
 
 /** Routes that open with a full-bleed dark hero, so the header starts transparent. */
-const HERO_ROUTES = ['/', '/about', '/production', '/contact'];
+const HERO_ROUTES = ['/about', '/production', '/contact'];
 
 export function Navigation() {
   const location = useLocation();
@@ -77,7 +77,7 @@ export function Navigation() {
 
   return (
     <header
-      className={`fixed top-0 w-full z-50 transition-colors duration-300 ${
+      className={`${location.pathname === '/' ? 'sticky' : 'fixed'} top-0 w-full z-50 transition-colors duration-300 ${
         overHero ? 'bg-transparent' : 'bg-cream border-b border-camel/40'
       }`}
     >

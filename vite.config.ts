@@ -17,6 +17,8 @@ function figmaAssetResolver() {
 }
 
 export default defineConfig({
+  // next/image uses its default context when served by Vite.
+  define: { 'process.env.__NEXT_IMAGE_OPTS': 'undefined' },
   plugins: [
     figmaAssetResolver(),
     // The React and Tailwind plugins are both required for Make, even if

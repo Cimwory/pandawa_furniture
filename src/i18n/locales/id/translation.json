@@ -51,45 +51,45 @@
     "bottom": "© Pandawa Furniture, Kudus, Jawa Tengah, Indonesia"
   },
   "home": {
+    "proof": {
+      "workshop": "20 tahun bengkel keluarga di Kudus",
+      "shipping": "Ekspor ke 8 negara",
+      "drawing": "Sesuai gambar Anda"
+    },
     "hero": {
-      "title": "*Karya* Abadi, *Berevolusi* Alami",
-      "desc": "Di mana keahlian warisan bertemu dengan kemewahan yang berkelanjutan. Setiap karya menceritakan kisah alam, tradisi, dan kehidupan modern.",
-      "explore": "Jelajahi Koleksi",
-      "chat": "Hubungi Kami",
-      "eyebrow": "Furnitur berkelanjutan dari Kudus, Indonesia"
+      "eyebrow": "Bengkel jati daur ulang, Kudus, Jawa Tengah",
+      "title": "*Mebel jati daur ulang*, dibuat sesuai gambar Anda di Kudus.",
+      "desc": "Bufet, lemari laci, lemari, dan meja untuk importir, toko, dan desainer interior. Dibuat sesuai pesanan dari jati tua Jawa. Tim kami sendiri menangani finishing dan pengemasan.",
+      "chat": "Kirim desain Anda via WhatsApp",
+      "process": "Lihat cara kami bekerja",
+      "caption": "Membongkar rumah lama di dekat Kudus. Papan-papannya kami bawa ke bengkel."
     },
     "pillars": {
-      "badge": "Pilar Kriya Pandawa",
-      "title": "*Mengapa* Pandawa"
+      "badge": "Tentang kami",
+      "title": "Bengkel keluarga kami di *Kudus*"
     },
     "values": {
-      "badge1": "Kayu Berkelanjutan",
-      "title1": "Bersumber dari Alam",
-      "desc1": "Menghargai keindahan sumber daya alam Indonesia melalui pengerjaan yang bertanggung jawab.",
-      "sourceLabel": "Sumber Kayu",
-      "sourceVal": "Jati Perhutani Legal",
-      "badge2": "Pengrajin Kudus",
-      "title2": "Dibuat oleh Pengrajin",
-      "desc2": "Berkolaborasi dengan pengrajin lokal Indonesia, memberdayakan komunitas dan melestarikan keterampilan tradisional.",
-      "traditionLabel": "Tradisi Ukir",
-      "traditionVal": "Generasi Ke-3",
-      "badge3": "Pesanan Khusus",
-      "title3": "Desain Sesuai Pesanan",
-      "desc3": "Setiap karya dapat disesuaikan dengan visi Anda, menciptakan furnitur yang unik milik Anda.",
-      "constructionLabel": "Konstruksi",
-      "constructionVal": "Purus & Pasak Kuat"
+      "desc1": "Bengkel keluarga kami telah berdiri di Kudus selama sekitar 20 tahun. Kami menggunakan kayu jati dari bongkaran rumah dan bangunan lama di Jawa.",
+      "title2": "Sesuai pesanan",
+      "desc2": "Jaringan perajin lokal kami membuat mebel berdasarkan gambar atau foto Anda. Tim kami di Kudus menangani finishing, pengemasan, dan pemuatan ke dalam kontainer.",
+      "title3": "Wastafel batu alam",
+      "desc3": "Kami menyediakan wastafel buatan perajin mitra kami di Tulungagung. Pilihan bahannya meliputi batu kali, oniks, marmer, dan fosil kayu."
     },
     "collection": {
-      "badge": "Koleksi Pilihan Pandawa",
-      "title": "*Koleksi* Unggulan",
-      "viewAll": "Lihat Katalog Lengkap",
+      "badge": "Sesuai pesanan",
+      "title": "*Mebel jati* daur ulang",
       "viewAllBtn": "LIHAT SEMUA PRODUK",
-      "loadMore": "Tampilkan Lebih Banyak Koleksi (+{{count}})"
+      "desc": "Kami membuat bufet, lemari laci, lemari, meja, rak TV, dan perabot penyimpanan."
     },
     "cta": {
-      "title": "*Rancang* Desain Anda Sendiri",
-      "desc": "Mari diskusikan visi Anda dan ciptakan furnitur yang sesuai dengan ruang dan gaya Anda.",
-      "button": "Mulai Pesanan Khusus"
+      "title": "Kirim *gambar atau foto* Anda",
+      "desc": "Uang muka 50% dibayarkan saat memesan, lalu sisanya sebelum pemuatan kontainer. Ketentuan pembayaran dapat dinegosiasikan.",
+      "button": "Hubungi kami via WhatsApp"
+    },
+    "footer": {
+      "about": "Bengkel keluarga di Kudus, Jawa Tengah. Kami membuat mebel jati daur ulang sesuai pesanan dan menyediakan wastafel batu alam.",
+      "shipping": "Tujuan pengiriman",
+      "countries": "Kami pernah mengirim ke Amerika Serikat, Spanyol, Inggris, Belgia, Belanda, Taiwan, Mauritius, dan India."
     }
   },
   "showcase": {

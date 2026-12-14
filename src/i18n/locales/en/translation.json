@@ -51,45 +51,45 @@
     "bottom": "© Pandawa Furniture, Kudus, Central Java, Indonesia"
   },
   "home": {
+    "proof": {
+      "workshop": "Family workshop in Kudus for 20 years",
+      "shipping": "Shipped to 8 countries",
+      "drawing": "Made to your drawing"
+    },
     "hero": {
-      "title": "*Timeless* Craft, *Naturally* Evolved",
-      "desc": "Where heritage craftsmanship meets sustainable luxury. Each piece tells a story of nature, tradition, and modern living.",
-      "explore": "Explore Collection",
-      "chat": "Chat with us",
-      "eyebrow": "Sustainable furniture from Kudus, Indonesia"
+      "eyebrow": "Recycled teak workshop, Kudus, Central Java",
+      "title": "*Reclaimed teak* furniture, made to your drawings in Kudus.",
+      "desc": "Sideboards, dressers, cabinets and tables for importers, shops and interior designers. Built to order from old Javanese teak, finished and packed by our own team.",
+      "chat": "Send your design on WhatsApp",
+      "process": "See how we work",
+      "caption": "Taking apart an old house near Kudus. The boards go back to our workshop."
     },
     "pillars": {
-      "badge": "Pandawa Craft Pillars",
-      "title": "*Why* Pandawa"
+      "badge": "About us",
+      "title": "Our family workshop in *Kudus*"
     },
     "values": {
-      "badge1": "Sustainable Wood",
-      "title1": "Source from Nature",
-      "desc1": "Honoring the beauty of Indonesian resources through responsible craftsmanship.",
-      "sourceLabel": "Wood Source",
-      "sourceVal": "Legal Perhutani Teak",
-      "badge2": "Kudus Artisans",
-      "title2": "Artisan Crafted",
-      "desc2": "Collaborating with local Indonesian artisans, empowering communities and preserving traditional skills.",
-      "traditionLabel": "Carving Tradition",
-      "traditionVal": "3rd Generation",
-      "badge3": "Bespoke Orders",
-      "title3": "Bespoke Design",
-      "desc3": "Every piece can be customized to your vision, creating furniture that is uniquely yours.",
-      "constructionLabel": "Construction",
-      "constructionVal": "Strong Mortise & Tenon"
+      "desc1": "Our family workshop has been in Kudus for about 20 years. We use teak recovered from old houses and buildings in Java.",
+      "title2": "Made to order",
+      "desc2": "Our network of local craftspeople builds each piece from your drawing or photo. Our team in Kudus handles finishing, packing and container loading.",
+      "title3": "Natural stone sinks",
+      "desc3": "We supply sinks made by our partner craftspeople in Tulungagung. Choose from river stone, onyx, marble or petrified wood."
     },
     "collection": {
-      "badge": "Curated Pandawa Collection",
-      "title": "*Signature* Collection",
-      "viewAll": "View Full Catalog",
+      "badge": "Made to order",
+      "title": "*Recycled teak* furniture",
       "viewAllBtn": "VIEW ALL PRODUCTS",
-      "loadMore": "Show More Collections (+{{count}})"
+      "desc": "We make sideboards, dressers, cabinets, tables, TV units and storage furniture."
     },
     "cta": {
-      "title": "*Design* Your Own Piece",
-      "desc": "Let's discuss your vision and craft furniture that perfectly fits your space and style.",
-      "button": "Start Your Custom Order"
+      "title": "Send us your *drawing or photo*",
+      "desc": "We ask for a 50% deposit when you order and the balance before container loading. Payment terms are negotiable.",
+      "button": "Message us on WhatsApp"
+    },
+    "footer": {
+      "about": "A family workshop in Kudus, Central Java. We make recycled teak furniture to order and supply natural stone sinks.",
+      "shipping": "Where we’ve shipped",
+      "countries": "We’ve shipped to the U.S., Spain, the U.K., Belgium, the Netherlands, Taiwan, Mauritius and India."
     }
   },
   "showcase": {
