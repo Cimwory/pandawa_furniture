@@ -1,4 +1,5 @@
-import { createBrowserRouter } from "react-router";
+import type { RouteObject } from "react-router";
+import { Privacy } from "./pages/Privacy";
 import { Root } from "./pages/Root";
 import { Home } from "./pages/Home";
 import { About } from "./pages/About";
@@ -8,7 +9,7 @@ import { Production } from "./pages/Production";
 import { Contact } from "./pages/Contact";
 import { NotFound } from "./pages/NotFound";
 
-export const router = createBrowserRouter([
+export const routes: RouteObject[] = [
   {
     path: "/",
     Component: Root,
@@ -19,7 +20,8 @@ export const router = createBrowserRouter([
       { path: "products/:id", Component: ProductDetail },
       { path: "production", Component: Production },
       { path: "contact", Component: Contact },
+      { path: "privacy", Component: Privacy },
       { path: "*", Component: NotFound },
     ],
   },
-]);
+];

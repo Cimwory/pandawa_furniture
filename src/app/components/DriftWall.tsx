@@ -1,14 +1,16 @@
-import { CSSProperties, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { CSSProperties, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import './DriftWall.css';
 
 export interface DriftWallItem {
   image: string;
+  content?: React.ReactNode;
   title?: string;
   href?: string;
 }
 
 export interface DriftWallProps {
   items?: DriftWallItem[];
+  reducedFallback?: React.ReactNode;
   columns?: number;
   tileWidth?: number;
   tileHeight?: number;
@@ -57,6 +59,7 @@ const columnFactor = (index: number, variance: number): number => {
 
 const DriftWall = ({
   items = DEFAULT_ITEMS,
+  reducedFallback,
   columns = 5,
   tileWidth = 200,
   tileHeight = 132,
@@ -96,7 +99,9 @@ const DriftWall = ({
   const [containerHeight, setContainerHeight] = useState(600);
   const [activeId, setActiveId] = useState<string | null>(null);
   const activeIdRef = useRef<string | null>(null);
-  const [reduced, setReduced] = useState(false);
+  // Render the static gallery until the browser can check the motion preference.
+  const [reduced, setReduced] = useState(() => reducedFallback != null || prefersReducedMotion());
+  const showFallback = reduced && reducedFallback != null;
 
   useEffect(() => {
     setReduced(prefersReducedMotion());
@@ -121,14 +126,14 @@ const DriftWall = ({
     });
   }, [columnItems, tileHeight, gap, containerHeight]);
 
-  useLayoutEffect(() => {
+  useEffect(() => {
     if (!containerRef.current) return;
     const ro = new ResizeObserver(([entry]) => {
       setContainerHeight(entry.contentRect.height || 600);
     });
     ro.observe(containerRef.current);
     return () => ro.disconnect();
-  }, []);
+  }, [showFallback]);
 
   const baseVelocities = useMemo<number[]>(() => {
     const dirSign = direction === 'up' ? 1 : -1;
@@ -156,6 +161,7 @@ const DriftWall = ({
   );
 
   useEffect(() => {
+    if (showFallback) return;
     const animate = (ts: number) => {
       if (lastTsRef.current === null) lastTsRef.current = ts;
       const dt = Math.min(0.05, Math.max(0, ts - lastTsRef.current) / 1000);
@@ -203,7 +209,7 @@ const DriftWall = ({
       rafRef.current = null;
       lastTsRef.current = null;
     };
-  }, [baseVelocities, columnMeta, pauseOnHover, parallax, reduced, applyPlaneTransform]);
+  }, [baseVelocities, columnMeta, pauseOnHover, parallax, reduced, showFallback, applyPlaneTransform]);
 
   const activate = useCallback((id: string, index: number): void => {
     activeIdRef.current = id;
@@ -265,7 +271,7 @@ const DriftWall = ({
   const renderTile = (item: DriftWallItem, id: string, colIndex: number) => {
     const inner = (
       <span className="drift-wall__inner">
-        <img src={item.image} alt={item.title ?? ''} decoding="async" draggable={false} />
+        {item.content ?? <img src={item.image} alt={item.title ?? ''} decoding="async" draggable={false} />}
         <span className="drift-wall__overlay" aria-hidden="true" />
       </span>
     );
@@ -283,12 +289,17 @@ const DriftWall = ({
         </a>
       );
     }
+    if (item.content) {
+      return <div key={id} {...commonProps}>{inner}</div>;
+    }
     return (
       <div key={id} tabIndex={0} role="button" aria-label={item.title ?? 'tile'} {...commonProps}>
         {inner}
       </div>
     );
   };
+
+  if (showFallback) return <>{reducedFallback}</>;
 
   const rootClass = ['drift-wall', reduced ? 'drift-wall--reduced' : '', className].filter(Boolean).join(' ');
 

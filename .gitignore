@@ -8,6 +8,7 @@ pnpm-debug.log*
 lerna-debug.log*
 
 node_modules
+public/photos/responsive/
 dist
 dist-ssr
 *.local

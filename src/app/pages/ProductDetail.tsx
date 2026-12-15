@@ -1,3 +1,4 @@
+import { whatsappLink } from '../whatsapp';
 import { useEffect } from 'react';
 import { useParams, Link } from 'react-router';
 import { useTranslation } from 'react-i18next';
@@ -12,11 +13,13 @@ export function ProductDetail() {
   const product = PRODUCTS.find((p) => p.id === id);
 
   useEffect(() => {
+    const previousTitle = document.title;
     if (product) {
       document.title = `${product.name} | Pandawa Furniture`;
     } else {
       document.title = 'Product Not Found | Pandawa Furniture';
     }
+    return () => { document.title = previousTitle; };
   }, [product]);
 
   if (!product) {
@@ -52,11 +55,6 @@ export function ProductDetail() {
     : 'Products';
 
   const isSink = product.category === 'sink-stone';
-
-  const waMessage = encodeURIComponent(
-    `Halo Pandawa Furniture, saya tertarik dengan produk ${product.name} (ID: ${product.id}). Bisakah minta informasi detail, ketersediaan, dan harganya?`
-  );
-  const whatsappUrl = `https://wa.me/6285168628421?text=${waMessage}`;
 
   const bullets = (isSink ? SINK_BULLETS : WOOD_BULLETS).map(([id, en]) => (isId ? id : en));
 
@@ -149,7 +147,7 @@ export function ProductDetail() {
             </p>
 
             <div className="flex flex-col sm:flex-row gap-4">
-              <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className="btn">
+              <a {...whatsappLink} className="btn">
                 <MessageCircle size={16} strokeWidth={1.6} />
                 <span>{isId ? 'Konsultasi via WhatsApp' : 'Inquire on WhatsApp'}</span>
               </a>
@@ -172,9 +170,7 @@ export function ProductDetail() {
 
       {/* Floating WhatsApp button */}
       <a
-        href="https://wa.me/6285168628421"
-        target="_blank"
-        rel="noopener noreferrer"
+        {...whatsappLink}
         className="fixed bottom-6 right-6 z-40 w-14 h-14 rounded-[6px] bg-espresso text-cream border border-camel flex items-center justify-center hover:bg-forest transition-colors duration-200"
         aria-label="Chat on WhatsApp"
       >

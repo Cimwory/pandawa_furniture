@@ -50,46 +50,131 @@
     "warehouseTitle": "Gudang",
     "bottom": "© Pandawa Furniture, Kudus, Jawa Tengah, Indonesia"
   },
+  "privacy": {
+    "title": "Kebijakan privasi",
+    "messages": {
+      "title": "Saat Anda menghubungi kami",
+      "text": "Kami menggunakan informasi yang Anda kirim untuk menjawab pertanyaan, menyiapkan penawaran, dan mengurus pesanan. Informasi ini bisa berupa nama, kontak, gambar, foto, ukuran, dan alamat pengiriman."
+    },
+    "browser": {
+      "title": "Pilihan bahasa",
+      "text": "Saat Anda memilih bahasa, kami menyimpan pilihan itu di peramban Anda. Untuk menghapusnya, bersihkan data situs."
+    },
+    "services": {
+      "title": "Layanan lain",
+      "text": "Penyedia hosting menerima alamat IP Anda dan permintaan halaman untuk menampilkan situs. Peramban Anda menghubungi Google Fonts untuk memuat huruf. WhatsApp dan Instagram menangani kunjungan dan pesan sesuai kebijakan privasi masing-masing. Anda bisa mengubah teks pesan WhatsApp sebelum mengirimnya."
+    },
+    "contact": {
+      "title": "Pertanyaan tentang data Anda",
+      "text": "Jika ingin menanyakan, memperbaiki, atau menghapus data Anda, hubungi kami melalui email."
+    }
+  },
   "home": {
+    "nav": {
+      "about": "Tentang kami",
+      "production": "Produksi dan pengiriman",
+      "consultation": "Bahas desain Anda",
+      "mobileConsultation": "Bahas desain Anda"
+    },
+    "galleryTitle": "*Sekilas* karya kami",
+    "galleryEyebrow": "Dari bengkel kami",
+    "galleryDescription": "Setiap karya di sini dibuat di bengkel kami.",
+    "process": {
+      "eyebrow": "Dari jati tua hingga ke kontainer Anda",
+      "heading": "Kami tunjukkan *seluruh prosesnya.*",
+      "houses": {
+        "title": "Rumah lama",
+        "caption": "Papan jati dari rumah lama di Jawa, masih dengan paku dan sisa cat."
+      },
+      "sorting": {
+        "title": "Pemilahan",
+        "caption": "Kami memilih papan yang masih bagus dan ukiran yang layak disimpan."
+      },
+      "joinery": {
+        "title": "Penyambungan",
+        "caption": "Perajin kami menyambung rangka dengan tangan."
+      },
+      "sanding": {
+        "title": "Pengamplasan",
+        "caption": "Kami mengamplas setiap permukaan sebelum tahap finishing."
+      },
+      "unfinished": {
+        "title": "Sebelum finishing",
+        "caption": "Ini lemari sebelum kami olesi minyak. Anda bisa meminta foto pada tahap ini."
+      },
+      "loading": {
+        "title": "Pemuatan",
+        "caption": "Tim kami membungkus mebel dan memuatnya ke kontainer di Kudus."
+      },
+      "arrival": {
+        "title": "Tiba di tujuan",
+        "caption": "Di tempat tujuan, mebel diturunkan dari kontainer."
+      }
+    },
     "proof": {
-      "workshop": "20 tahun bengkel keluarga di Kudus",
+      "workshop": "Bengkel keluarga di Kudus sejak 20 tahun lalu",
       "shipping": "Ekspor ke 8 negara",
       "drawing": "Sesuai gambar Anda"
     },
     "hero": {
       "eyebrow": "Bengkel jati daur ulang, Kudus, Jawa Tengah",
       "title": "*Mebel jati daur ulang*, dibuat sesuai gambar Anda di Kudus.",
-      "desc": "Bufet, lemari laci, lemari, dan meja untuk importir, toko, dan desainer interior. Dibuat sesuai pesanan dari jati tua Jawa. Tim kami sendiri menangani finishing dan pengemasan.",
+      "desc": "Kami membuat bufet, lemari laci, lemari, dan meja dari jati tua Jawa untuk importir, toko, dan desainer interior. Tim kami menangani finishing dan pengemasan di Kudus.",
       "chat": "Kirim desain Anda via WhatsApp",
       "process": "Lihat cara kami bekerja",
       "caption": "Membongkar rumah lama di dekat Kudus. Papan-papannya kami bawa ke bengkel."
     },
-    "pillars": {
-      "badge": "Tentang kami",
-      "title": "Bengkel keluarga kami di *Kudus*"
-    },
-    "values": {
-      "desc1": "Bengkel keluarga kami telah berdiri di Kudus selama sekitar 20 tahun. Kami menggunakan kayu jati dari bongkaran rumah dan bangunan lama di Jawa.",
-      "title2": "Sesuai pesanan",
-      "desc2": "Jaringan perajin lokal kami membuat mebel berdasarkan gambar atau foto Anda. Tim kami di Kudus menangani finishing, pengemasan, dan pemuatan ke dalam kontainer.",
-      "title3": "Wastafel batu alam",
-      "desc3": "Kami menyediakan wastafel buatan perajin mitra kami di Tulungagung. Pilihan bahannya meliputi batu kali, oniks, marmer, dan fosil kayu."
-    },
     "collection": {
-      "badge": "Sesuai pesanan",
-      "title": "*Mebel jati* daur ulang",
-      "viewAllBtn": "LIHAT SEMUA PRODUK",
-      "desc": "Kami membuat bufet, lemari laci, lemari, meja, rak TV, dan perabot penyimpanan."
+      "title": "Yang kami buat",
+      "sideboards": {
+        "title": "Bufet dan lemari laci",
+        "description": "Anda tentukan panjang dan jumlah laci."
+      },
+      "cabinets": {
+        "title": "Lemari dan rak penyimpanan",
+        "description": "Dibuat sesuai ukuran ruangan Anda."
+      },
+      "sinks": {
+        "title": "Wastafel batu alam",
+        "description": "Batu kali, oniks, marmer, dan fosil kayu."
+      },
+      "note": "Kami membuat semuanya sesuai pesanan. Kirim gambar atau foto. Kami akan jelaskan apa saja yang diperlukan."
+    },
+    "ordering": {
+      "title": "Cara memesan",
+      "steps": [
+        "Kirim gambar, foto, atau pilihan produk dari katalog kami.",
+        "Kami membalas dengan penawaran harga.",
+        "Anda membayar uang muka 50%, lalu kami mulai produksi.",
+        "Kami mengirimkan foto selama proses pembuatan.",
+        "Anda melunasi pembayaran sebelum pemuatan, lalu kami mengirimkan pesanan."
+      ],
+      "note": "Jika Anda pernah memesan dari kami, kita bisa membicarakan syarat pembayaran."
     },
     "cta": {
-      "title": "Kirim *gambar atau foto* Anda",
-      "desc": "Uang muka 50% dibayarkan saat memesan, lalu sisanya sebelum pemuatan kontainer. Ketentuan pembayaran dapat dinegosiasikan.",
-      "button": "Hubungi kami via WhatsApp"
+      "title": "Ceritakan apa yang *ingin Anda buat.*",
+      "description": "Kirim gambar, foto, atau cukup ukuran yang Anda butuhkan. Kami biasanya membalas pesan WhatsApp pada hari yang sama.",
+      "button": "Chat via WhatsApp",
+      "contact": "Atau <email>kirim email kepada kami</email>. Ikuti kegiatan bengkel kami di Instagram <instagram>@homepandawa</instagram>."
     },
     "footer": {
-      "about": "Bengkel keluarga di Kudus, Jawa Tengah. Kami membuat mebel jati daur ulang sesuai pesanan dan menyediakan wastafel batu alam.",
+      "about": "Keluarga kami mengelola bengkel di Kudus, Jawa Tengah. Perajin setempat membuat mebel Anda. Di sini kami mengerjakan finishing, mengemas mebel, lalu memuatnya ke kontainer.",
       "shipping": "Tujuan pengiriman",
       "countries": "Kami pernah mengirim ke Amerika Serikat, Spanyol, Inggris, Belgia, Belanda, Taiwan, Mauritius, dan India."
+    },
+    "sinks": {
+      "title": "Wastafel batu alam",
+      "description": "Perajin mitra kami di Tulungagung, Jawa Timur, membuat wastafel dari batu kali, oniks, dan marmer. Mereka memotong dan memoles setiap wastafel dengan tangan. Tak ada dua yang persis sama. Di Kudus, kami bisa membuat meja jati yang pas untuk wastafel Anda."
+    },
+    "captions": {
+      "product-sideboard": "Bufet dengan enam laci",
+      "product-drawers": "Bagian dalam laci",
+      "product-cabinet": "Lemari jati satu pintu",
+      "carved-panel": "Ukiran jati dari rumah lama",
+      "process-joinery": "Lubang sambungan rangka",
+      "sink-raw": "Batu kali sebelum dipahat.",
+      "sink-carving": "Memahat wastafel di Tulungagung.",
+      "process-warehouse": "Mebel siap dikemas di gudang kami di Kudus."
     }
   },
   "showcase": {

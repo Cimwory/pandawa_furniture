@@ -20,6 +20,16 @@ export default defineConfig({
   // next/image uses its default context when served by Vite.
   define: { 'process.env.__NEXT_IMAGE_OPTS': 'undefined' },
   plugins: [
+    {
+      name: 'pandawa-static-pages',
+      apply: 'serve',
+      async transformIndexHtml(html, { server, originalUrl }) {
+        const path = originalUrl?.split('?')[0].replace(/\/$/, '') || '/'
+        if (!server || (path !== '/' && path !== '/privacy')) return html
+        const { render } = await server.ssrLoadModule('/src/prerender.tsx')
+        return render(path, html)
+      },
+    },
     figmaAssetResolver(),
     // The React and Tailwind plugins are both required for Make, even if
     // Tailwind is not being actively used – do not remove them

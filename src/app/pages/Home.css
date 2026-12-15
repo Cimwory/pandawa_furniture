@@ -1,0 +1,171 @@
+.homepage,
+.homepage header,
+.homepage header .bg-cream,
+.homepage footer,
+.homepage main section {
+  background-color: var(--color-beige);
+  color: var(--color-espresso);
+}
+
+.homepage footer :is(p, a, li),
+.homepage .text-muted {
+  color: var(--color-espresso);
+}
+
+.homepage .eyebrow,
+.homepage .btn {
+  text-transform: none;
+}
+
+.homepage .eyebrow {
+  color: var(--color-forest);
+}
+
+.homepage .gold-rule {
+  background-color: var(--color-forest);
+}
+
+.homepage .inquiry-button {
+  color: var(--color-cream);
+  background-color: var(--color-forest);
+  border-color: var(--color-forest);
+  font-size: 1rem;
+  letter-spacing: normal;
+  padding-inline: 1rem;
+}
+
+.homepage .inquiry-button:hover {
+  background-color: var(--color-espresso);
+}
+
+.homepage .photo-caption {
+  font: italic 15px/1.4 Georgia, serif;
+  color: var(--color-espresso);
+}
+
+.homepage .drift-wall__inner {
+  background-color: var(--color-beige);
+}
+
+.homepage .drift-wall__inner .photo-caption {
+  font-size: 13px;
+}
+
+.homepage :is(header, a, button, .btn) {
+  transition: none;
+}
+
+.homepage .reveal {
+  transform: none;
+  transition-property: opacity;
+}
+
+.workshop-hero .hero-frame {
+  height: clamp(154px, calc(100svh - 530px), 360px);
+}
+
+@media (min-width: 1024px) {
+  .workshop-hero .hero-frame {
+    height: clamp(490px, 72svh, 780px);
+  }
+}
+
+@media (max-width: 639px) {
+  .workshop-hero .photo-caption {
+    font-size: 13px;
+    line-height: 1.2;
+  }
+}
+
+@media (max-width: 639px) and (max-height: 700px) {
+  .homepage > ul {
+    row-gap: 0;
+    padding-block: 4px;
+  }
+
+  .workshop-hero {
+    padding-top: 6px;
+  }
+
+  .workshop-hero .hero-frame {
+    height: clamp(116px, calc(100svh - 450px), 165px);
+  }
+
+  .workshop-hero .hero-copy {
+    padding-top: 8px;
+  }
+
+  .workshop-hero h1 {
+    margin-bottom: 8px;
+    font-size: clamp(24px, 7.3vw, 30px);
+  }
+
+  .workshop-hero h1 + p {
+    margin-bottom: 12px;
+    font-size: 14px;
+    line-height: 1.25;
+  }
+
+  .workshop-hero .inquiry-button {
+    min-height: 44px;
+    font-size: 15px;
+  }
+}
+
+@media (orientation: landscape) and (max-height: 540px) and (max-width: 1023px) {
+  .homepage > ul {
+    font-size: 11px;
+    line-height: 14px;
+    padding-block: 2px;
+    row-gap: 0;
+  }
+
+  .homepage header > div:first-child {
+    height: 48px;
+  }
+
+  .workshop-hero {
+    grid-template-columns: 3fr 2fr;
+    gap: 16px;
+    padding: 8px 16px 16px;
+  }
+
+  .workshop-hero figure {
+    order: 0;
+  }
+
+  .workshop-hero .hero-frame {
+    height: clamp(150px, 51svh, 280px);
+  }
+
+  .workshop-hero .hero-copy {
+    padding: 0;
+  }
+
+  .workshop-hero .eyebrow {
+    font-size: 10px;
+    letter-spacing: 0.04em;
+    margin-bottom: 4px;
+  }
+
+  .workshop-hero h1 {
+    font-size: clamp(22px, 3.5vw, 30px);
+    margin-bottom: 6px;
+  }
+
+  .workshop-hero h1 + p {
+    font-size: 14px;
+    line-height: 1.25;
+    margin-bottom: 8px;
+  }
+
+  .workshop-hero .photo-caption {
+    font-size: 12px;
+    line-height: 1.2;
+  }
+
+  .workshop-hero .inquiry-button {
+    min-height: 42px;
+    font-size: 14px;
+  }
+}

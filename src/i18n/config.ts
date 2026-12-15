@@ -3,7 +3,14 @@ import { initReactI18next } from 'react-i18next';
 import enTranslations from './locales/en/translation.json';
 import idTranslations from './locales/id/translation.json';
 
-const savedLang = typeof window !== 'undefined' ? localStorage.getItem('pandawa_language') || 'id' : 'id';
+export function savedLanguage() {
+  try {
+    const language = window.localStorage.getItem('pandawa_language');
+    if (language === 'id' || language === 'en') return language;
+  } catch {
+    // Storage may be disabled.
+  }
+}
 
 i18n
   .use(initReactI18next)
@@ -16,7 +23,8 @@ i18n
         translation: idTranslations,
       },
     },
-    lng: savedLang,
+    lng: typeof document === 'undefined' || document.getElementById('root')?.dataset.page
+      ? 'en' : savedLanguage() || 'id',
     fallbackLng: 'id',
     interpolation: {
       escapeValue: false, // react already safes from xss

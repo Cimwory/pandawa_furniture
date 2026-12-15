@@ -1,3 +1,4 @@
+import { whatsappLink } from '../whatsapp';
 import { useState, useMemo, useEffect } from 'react';
 import { Link, useSearchParams } from 'react-router';
 import { ChevronDown, MessageCircle } from 'lucide-react';
@@ -274,9 +275,7 @@ export function Products() {
 
       {/* Floating WhatsApp button */}
       <a
-        href="https://wa.me/6285168628421"
-        target="_blank"
-        rel="noopener noreferrer"
+        {...whatsappLink}
         className="fixed bottom-6 right-6 z-40 w-14 h-14 rounded-[6px] bg-espresso text-cream border border-camel flex items-center justify-center hover:bg-forest transition-colors duration-200"
         aria-label="Chat with Pandawa Furniture on WhatsApp"
       >

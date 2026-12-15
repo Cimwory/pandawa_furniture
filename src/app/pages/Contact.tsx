@@ -1,3 +1,4 @@
+import { whatsappLink } from '../whatsapp';
 import { useTranslation } from 'react-i18next';
 import { MessageCircle, Mail } from 'lucide-react';
 import contactHeroImg from '../assets/contact-hero.jpeg';
@@ -41,32 +42,17 @@ export function Contact() {
                 <dt className="font-semibold text-espresso">Zidane</dt>
                 <dd>
                   <a
-                    href="https://wa.me/6285168628421"
-                    target="_blank"
-                    rel="noopener noreferrer"
+                    {...whatsappLink}
                     className="text-espresso border-b border-camel hover:border-espresso transition-colors"
                   >
                     +62 851-6862-8421
                   </a>
                 </dd>
               </div>
-              <div className="flex items-center justify-between py-3 border-b border-espresso/15">
-                <dt className="font-semibold text-espresso">Alex</dt>
-                <dd>
-                  <a
-                    href="https://wa.me/6281325892625"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-espresso border-b border-camel hover:border-espresso transition-colors"
-                  >
-                    +62 813-2589-2625
-                  </a>
-                </dd>
-              </div>
             </dl>
 
             <div>
-              <a href="https://wa.me/6285168628421" target="_blank" rel="noopener noreferrer" className="btn">
+              <a {...whatsappLink} className="btn">
                 <MessageCircle size={16} strokeWidth={1.6} />
                 {t('contact.methods.wa.button')}
               </a>
@@ -119,14 +105,8 @@ export function Contact() {
             <span className="gold-rule mx-auto mb-5" aria-hidden="true" />
             <p className="text-espresso">
               <span className="font-semibold">Zidane</span>{' '}
-              <a href="https://wa.me/6285168628421" className="hover:underline">
+              <a {...whatsappLink} className="hover:underline">
                 +62 851-6862-8421
-              </a>
-            </p>
-            <p className="text-espresso">
-              <span className="font-semibold">Alex</span>{' '}
-              <a href="https://wa.me/6281325892625" className="hover:underline">
-                +62 813-2589-2625
               </a>
             </p>
           </Reveal>
@@ -149,7 +129,7 @@ export function Contact() {
       <section className="frame-inset bg-forest text-cream py-section-gap-mobile md:py-section-gap-desktop px-10">
         <SectionHeader tone="dark" title={t('contact.cta.title')} desc={t('contact.cta.desc')} />
         <Reveal className="mt-10 text-center">
-          <a href="https://wa.me/6285168628421" target="_blank" rel="noopener noreferrer" className="btn btn-light">
+          <a {...whatsappLink} className="btn btn-light">
             {t('contact.cta.button')} <span aria-hidden="true">→</span>
           </a>
         </Reveal>

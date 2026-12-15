@@ -12,11 +12,12 @@ export function Navigation() {
   const [scrolled, setScrolled] = useState(false);
   const { t, i18n } = useTranslation();
 
+  const navKey = location.pathname === '/' ? 'home.nav' : 'nav';
   const links = [
     { path: '/', label: t('nav.home') },
-    { path: '/about', label: t('nav.about') },
+    { path: '/about', label: t(`${navKey}.about`) },
     { path: '/products', label: t('nav.products') },
-    { path: '/production', label: t('nav.production') },
+    { path: '/production', label: t(`${navKey}.production`) },
     { path: '/contact', label: t('nav.contact') },
   ];
 
@@ -113,7 +114,7 @@ export function Navigation() {
         <div className="hidden lg:flex items-center gap-6">
           <LangToggle />
           <Link to="/contact" className={`btn !min-h-[42px] !px-5 ${overHero ? 'btn-light' : ''}`}>
-            {t('nav.consultation')}
+            {t(`${navKey}.consultation`)}
           </Link>
         </div>
 
@@ -152,7 +153,7 @@ export function Navigation() {
             ))}
           </ul>
           <Link to="/contact" className="btn w-full mt-6">
-            {t('nav.mobileConsultation')}
+            {t(`${navKey}.mobileConsultation`)}
           </Link>
         </div>
       )}

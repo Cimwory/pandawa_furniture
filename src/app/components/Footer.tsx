@@ -1,5 +1,6 @@
+import { whatsappLink } from '../whatsapp';
 import { useTranslation } from 'react-i18next';
-import { useLocation } from 'react-router';
+import { Link, useLocation } from 'react-router';
 import { InstagramLink } from './InstagramLink';
 
 export function Footer() {
@@ -35,35 +36,21 @@ export function Footer() {
             <ul className="space-y-2 text-[15px]">
               <li>
                 <a
-                  href="https://wa.me/6285168628421"
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  {...whatsappLink}
                   className="text-cream/85 hover:text-cream border-b border-transparent hover:border-camel transition-colors"
                 >
                   WhatsApp +62 851-6862-8421 {!isHome && <span className="font-semibold text-cream">Zidane</span>}
                 </a>
               </li>
               {!isHome && (
-                <>
-                  <li>
-                    <a
-                      href="https://wa.me/6281325892625"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-cream/85 hover:text-cream border-b border-transparent hover:border-camel transition-colors"
-                    >
-                      WhatsApp +62 813-2589-2625 <span className="font-semibold text-cream">Alex</span>
-                    </a>
-                  </li>
-                  <li>
-                    <a
-                      href="mailto:Yusavitocompanies@gmail.com"
-                      className="text-cream/85 hover:text-cream border-b border-transparent hover:border-camel transition-colors break-all"
-                    >
-                      Yusavitocompanies@gmail.com
-                    </a>
-                  </li>
-                </>
+                <li>
+                  <a
+                    href="mailto:Yusavitocompanies@gmail.com"
+                    className="text-cream/85 hover:text-cream border-b border-transparent hover:border-camel transition-colors break-all"
+                  >
+                    Yusavitocompanies@gmail.com
+                  </a>
+                </li>
               )}
               <li className="text-cream/85 hover:text-cream">
                 <InstagramLink />
@@ -89,7 +76,12 @@ export function Footer() {
         </div>
 
         <div className="mt-16 pt-8 border-t border-camel/30 text-center">
-          <p className="eyebrow !tracking-[0.14em] text-cream/70">{t('footer.bottom')}</p>
+          <Link className="inline-block mb-4 text-sm underline underline-offset-4" to="/privacy">
+            {t('privacy.title')}
+          </Link>
+          <p className="eyebrow !tracking-[0.14em] text-cream/70">
+            {isHome ? 'Pandawa Furniture, Kudus, Indonesia, 2026.' : t('footer.bottom')}
+          </p>
         </div>
       </div>
     </footer>

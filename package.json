@@ -4,7 +4,9 @@
   "version": "0.0.1",
   "type": "module",
   "scripts": {
-    "build": "vite build",
+    "prebuild": "node scripts/photos.mjs",
+    "build": "vite build && node scripts/prerender.mjs",
+    "predev": "node scripts/photos.mjs",
     "dev": "vite --host",
     "preview": "vite preview"
   },
@@ -72,6 +74,7 @@
     "@tailwindcss/vite": "4.1.12",
     "@types/react-dom": "^19.2.7",
     "@vitejs/plugin-react": "4.7.0",
+    "sharp": "0.35.6",
     "tailwindcss": "4.1.12",
     "vite": "6.3.5"
   },

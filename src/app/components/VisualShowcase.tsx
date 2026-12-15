@@ -1,4 +1,4 @@
-import DriftWall from './DriftWall';
+import DriftWall, { type DriftWallItem } from './DriftWall';
 import './DriftWall.css';
 
 
@@ -61,18 +61,27 @@ import { SectionHeader } from './catalogue';
  * columns at different depths and speeds, soft faded edges, pointer parallax),
  * set on cream with the catalogue header.
  */
-export function VisualShowcase({ title }: { title?: string }) {
+export function VisualShowcase({ title, eyebrow, description, items = showcaseImages, reducedFallback, dim }: {
+  title?: string;
+  eyebrow?: string;
+  description?: string;
+  items?: DriftWallItem[];
+  reducedFallback?: React.ReactNode;
+  dim?: number;
+}) {
   const { t } = useTranslation();
   const displayTitle = title || t('showcase.title');
 
   return (
     <section className="w-full relative bg-cream py-section-gap-mobile md:py-section-gap-desktop overflow-hidden border-y border-camel/40">
       <div className="relative z-10 px-6 lg:px-10 mb-12 md:mb-16">
-        <SectionHeader eyebrow={t('showcase.eyebrow')} title={displayTitle} />
+        <SectionHeader eyebrow={eyebrow ?? t('showcase.eyebrow')} title={displayTitle} desc={description} />
       </div>
-      <div className="w-full h-[600px] md:h-[800px] relative">
+      <div className={`gallery-frame w-full h-[600px] md:h-[800px] relative ${reducedFallback ? 'motion-reduce:!h-auto' : ''}`}>
         <DriftWall
-          items={showcaseImages}
+          items={items}
+          dim={dim}
+          reducedFallback={reducedFallback}
           direction="up"
           speed={0.7}
           columns={7}

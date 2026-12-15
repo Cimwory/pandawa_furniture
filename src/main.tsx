@@ -1,8 +1,11 @@
+import { createRoot, hydrateRoot } from 'react-dom/client';
+import App from './app/App';
+import './styles/index.css';
 
-  import { createRoot } from "react-dom/client";
-  import App from "./app/App.tsx";
-  import "./styles/index.css";
-  import "./i18n/config";
-
-  createRoot(document.getElementById("root")!).render(<App />);
-  
+const root = document.getElementById('root')!;
+const path = location.pathname.replace(/\/$/, '') || '/';
+if (root.dataset.page === path) {
+  hydrateRoot(root, <App />);
+} else {
+  createRoot(root).render(<App />);
+}

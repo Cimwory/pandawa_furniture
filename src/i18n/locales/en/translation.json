@@ -50,7 +50,67 @@
     "warehouseTitle": "Warehouse",
     "bottom": "© Pandawa Furniture, Kudus, Central Java, Indonesia"
   },
+  "privacy": {
+    "title": "Privacy policy",
+    "messages": {
+      "title": "When you contact us",
+      "text": "We use the details you send us to reply, prepare a quote and arrange your order. These can include your name, contact details, drawings, photos, measurements and delivery address."
+    },
+    "browser": {
+      "title": "Your language choice",
+      "text": "When you choose a language, we save that choice in your browser. You can remove it by clearing site data."
+    },
+    "services": {
+      "title": "Other services",
+      "text": "Our host receives your IP address and page requests to deliver the site. Your browser contacts Google Fonts to load the typeface. WhatsApp and Instagram handle your visits and messages under their own privacy policies. You can edit the suggested WhatsApp message before you send it."
+    },
+    "contact": {
+      "title": "Questions about your information",
+      "text": "To ask what information we have or request a correction or deletion, use the email address below."
+    }
+  },
   "home": {
+    "nav": {
+      "about": "About us",
+      "production": "Production and shipping",
+      "consultation": "Discuss your design",
+      "mobileConsultation": "Discuss your design"
+    },
+    "galleryTitle": "*Glimpse* of our art",
+    "galleryEyebrow": "From the workshop",
+    "galleryDescription": "Every piece here was made in our workshop.",
+    "process": {
+      "eyebrow": "From old teak to your container",
+      "heading": "We show you *the whole job.*",
+      "houses": {
+        "title": "Old houses",
+        "caption": "Teak boards from old Javanese houses, nails and paint still on."
+      },
+      "sorting": {
+        "title": "Sorting",
+        "caption": "We keep the good boards and the carved pieces worth saving."
+      },
+      "joinery": {
+        "title": "Joinery",
+        "caption": "Our craftsmen join the frames by hand."
+      },
+      "sanding": {
+        "title": "Sanding",
+        "caption": "We sand every surface before we apply the finish."
+      },
+      "unfinished": {
+        "title": "Before finishing",
+        "caption": "This is the cabinet before we oil it. You can ask for photos at this stage."
+      },
+      "loading": {
+        "title": "Loading",
+        "caption": "Our team wraps the furniture and loads the container in Kudus."
+      },
+      "arrival": {
+        "title": "Arrival",
+        "caption": "Here’s the furniture coming out of the container."
+      }
+    },
     "proof": {
       "workshop": "Family workshop in Kudus for 20 years",
       "shipping": "Shipped to 8 countries",
@@ -59,37 +119,62 @@
     "hero": {
       "eyebrow": "Recycled teak workshop, Kudus, Central Java",
       "title": "*Reclaimed teak* furniture, made to your drawings in Kudus.",
-      "desc": "Sideboards, dressers, cabinets and tables for importers, shops and interior designers. Built to order from old Javanese teak, finished and packed by our own team.",
+      "desc": "We make sideboards, dressers, cabinets and tables for importers, shops and interior designers. We use old teak from Java. Our team finishes and packs each order in Kudus.",
       "chat": "Send your design on WhatsApp",
       "process": "See how we work",
       "caption": "Taking apart an old house near Kudus. The boards go back to our workshop."
     },
-    "pillars": {
-      "badge": "About us",
-      "title": "Our family workshop in *Kudus*"
-    },
-    "values": {
-      "desc1": "Our family workshop has been in Kudus for about 20 years. We use teak recovered from old houses and buildings in Java.",
-      "title2": "Made to order",
-      "desc2": "Our network of local craftspeople builds each piece from your drawing or photo. Our team in Kudus handles finishing, packing and container loading.",
-      "title3": "Natural stone sinks",
-      "desc3": "We supply sinks made by our partner craftspeople in Tulungagung. Choose from river stone, onyx, marble or petrified wood."
-    },
     "collection": {
-      "badge": "Made to order",
-      "title": "*Recycled teak* furniture",
-      "viewAllBtn": "VIEW ALL PRODUCTS",
-      "desc": "We make sideboards, dressers, cabinets, tables, TV units and storage furniture."
+      "title": "What we make",
+      "sideboards": {
+        "title": "Sideboards and dressers",
+        "description": "Any length, any number of drawers."
+      },
+      "cabinets": {
+        "title": "Cabinets and storage",
+        "description": "Built to the size of your room."
+      },
+      "sinks": {
+        "title": "Stone sinks",
+        "description": "River stone, onyx, marble and petrified wood."
+      },
+      "note": "We make everything to order. Send a drawing or a photo and we’ll tell you what it takes."
+    },
+    "ordering": {
+      "title": "How ordering works",
+      "steps": [
+        "Send us a drawing or a photo, or pick a piece from our catalogue.",
+        "We reply with a quote.",
+        "You pay a 50% deposit and production starts.",
+        "We send you photos as we build your furniture.",
+        "You pay the balance before loading, then we ship."
+      ],
+      "note": "Terms are negotiable for repeat buyers."
     },
     "cta": {
-      "title": "Send us your *drawing or photo*",
-      "desc": "We ask for a 50% deposit when you order and the balance before container loading. Payment terms are negotiable.",
-      "button": "Message us on WhatsApp"
+      "title": "Tell us what you *need to build.*",
+      "description": "Send a drawing, a photo or just the size you need. We usually reply on WhatsApp the same day.",
+      "button": "Chat on WhatsApp",
+      "contact": "Or <email>email us</email>. Follow the workshop on Instagram <instagram>@homepandawa</instagram>."
     },
     "footer": {
-      "about": "A family workshop in Kudus, Central Java. We make recycled teak furniture to order and supply natural stone sinks.",
+      "about": "Our family runs a workshop in Kudus, Central Java. Local craftsmen build your furniture. We finish it, pack it and load the container here.",
       "shipping": "Where we’ve shipped",
       "countries": "We’ve shipped to the U.S., Spain, the U.K., Belgium, the Netherlands, Taiwan, Mauritius and India."
+    },
+    "sinks": {
+      "title": "Stone sinks",
+      "description": "Our partners in Tulungagung, East Java, make sinks from river stone, onyx and marble. They cut and polish each sink by hand. No two are exactly alike. We can build a teak vanity to fit your sink here in Kudus."
+    },
+    "captions": {
+      "product-sideboard": "A six-drawer sideboard",
+      "product-drawers": "Inside the drawer",
+      "product-cabinet": "A one-door teak cabinet",
+      "carved-panel": "Carved teak from an old house",
+      "process-joinery": "A mortise in the cabinet frame",
+      "sink-raw": "River stones before carving.",
+      "sink-carving": "Shaping a sink in Tulungagung.",
+      "process-warehouse": "Finished furniture waiting to be packed in Kudus."
     }
   },
   "showcase": {
