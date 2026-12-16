@@ -19,36 +19,12 @@
     "mobileTitle": "Navigasi Koleksi",
     "mobileSubtitle": "Kriya Jati Solid",
     "consultation": "Konsultasi Desain",
-    "mobileConsultation": "Konsultasi Desain & Pemesanan",
     "place": "Kudus, Indonesia"
   },
   "footer": {
-    "desc": "Keanggunan abadi kriya mebel kayu jati reklamasi dan jati pilihan dari pengrajin Kudus, Jawa Tengah.",
-    "quickLinks": {
-      "title": "Tautan Cepat"
-    },
-    "commitment": {
-      "title": "Komitmen Kami",
-      "item1": "Jati Reklamasi & Pilihan",
-      "item2": "Praktik Berkelanjutan",
-      "item3": "Dukungan Pengrajin Lokal",
-      "item4": "Finishing Ramah Lingkungan"
-    },
-    "connect": {
-      "title": "Hubungi & Kunjungi",
-      "whatsapp": "WhatsApp",
-      "email": "Email Kami",
-      "locationTitle": "Lokasi",
-      "locationDesc": "Jln. Lingkar Selatan Kudus–Jepara Km 3, Desa Pasuruhan Kidul, Kudus"
-    },
-    "copyright": "© 2026 Pandawa Furniture. Hak cipta dilindungi undang-undang.",
-    "about": {
-      "title": "Tentang",
-      "text": "Bengkel mebel keluarga di Kudus, Jawa Tengah.\nFurnitur jati reklamasi dan wastafel batu alam, dibuat untuk hunian di seluruh dunia."
-    },
-    "contactTitle": "Kontak",
-    "warehouseTitle": "Gudang",
-    "bottom": "© Pandawa Furniture, Kudus, Jawa Tengah, Indonesia"
+    "desc": "Kami memasok mebel jati daur ulang dan wastafel batu alam sesuai pesanan di Kudus, Jawa Tengah.",
+    "shipping": "Kami mengirim ke Amerika Serikat, Spanyol, Inggris, Belgia, Belanda, Taiwan, Mauritius, India, dan negara lainnya.",
+    "bottom": "Pandawa Furniture, Kudus, Indonesia, 2026"
   },
   "privacy": {
     "title": "Kebijakan privasi",
@@ -70,18 +46,9 @@
     }
   },
   "home": {
-    "nav": {
-      "about": "Tentang kami",
-      "production": "Produksi dan pengiriman",
-      "consultation": "Bahas desain Anda",
-      "mobileConsultation": "Bahas desain Anda"
-    },
-    "galleryTitle": "*Sekilas* karya kami",
-    "galleryEyebrow": "Dari bengkel kami",
     "galleryDescription": "Setiap karya di sini dibuat di bengkel kami.",
     "process": {
-      "eyebrow": "Dari jati tua hingga ke kontainer Anda",
-      "heading": "Kami tunjukkan *seluruh prosesnya.*",
+      "heading": "*Kami tunjukkan* seluruh prosesnya.",
       "houses": {
         "title": "Rumah lama",
         "caption": "Papan jati dari rumah lama di Jawa, masih dengan paku dan sisa cat."
@@ -117,12 +84,12 @@
       "drawing": "Sesuai gambar Anda"
     },
     "hero": {
-      "eyebrow": "Bengkel jati daur ulang, Kudus, Jawa Tengah",
       "title": "*Mebel jati daur ulang*, dibuat sesuai gambar Anda di Kudus.",
       "desc": "Kami membuat bufet, lemari laci, lemari, dan meja dari jati tua Jawa untuk importir, toko, dan desainer interior. Tim kami menangani finishing dan pengemasan di Kudus.",
       "chat": "Kirim desain Anda via WhatsApp",
       "process": "Lihat cara kami bekerja",
-      "caption": "Membongkar rumah lama di dekat Kudus. Papan-papannya kami bawa ke bengkel."
+      "previous": "Foto sebelumnya",
+      "next": "Foto berikutnya"
     },
     "collection": {
       "title": "Yang kami buat",
@@ -152,38 +119,21 @@
       "note": "Jika Anda pernah memesan dari kami, kita bisa membicarakan syarat pembayaran."
     },
     "cta": {
-      "title": "Ceritakan apa yang *ingin Anda buat.*",
+      "title": "*Ceritakan* apa yang ingin Anda buat.",
       "description": "Kirim gambar, foto, atau cukup ukuran yang Anda butuhkan. Kami biasanya membalas pesan WhatsApp pada hari yang sama.",
       "button": "Chat via WhatsApp",
       "contact": "Atau <email>kirim email kepada kami</email>. Ikuti kegiatan bengkel kami di Instagram <instagram>@homepandawa</instagram>."
     },
-    "footer": {
-      "about": "Keluarga kami mengelola bengkel di Kudus, Jawa Tengah. Perajin setempat membuat mebel Anda. Di sini kami mengerjakan finishing, mengemas mebel, lalu memuatnya ke kontainer.",
-      "shipping": "Tujuan pengiriman",
-      "countries": "Kami pernah mengirim ke Amerika Serikat, Spanyol, Inggris, Belgia, Belanda, Taiwan, Mauritius, dan India."
-    },
     "sinks": {
       "title": "Wastafel batu alam",
       "description": "Perajin mitra kami di Tulungagung, Jawa Timur, membuat wastafel dari batu kali, oniks, dan marmer. Mereka memotong dan memoles setiap wastafel dengan tangan. Tak ada dua yang persis sama. Di Kudus, kami bisa membuat meja jati yang pas untuk wastafel Anda."
-    },
-    "captions": {
-      "product-sideboard": "Bufet dengan enam laci",
-      "product-drawers": "Bagian dalam laci",
-      "product-cabinet": "Lemari jati satu pintu",
-      "carved-panel": "Ukiran jati dari rumah lama",
-      "process-joinery": "Lubang sambungan rangka",
-      "sink-raw": "Batu kali sebelum dipahat.",
-      "sink-carving": "Memahat wastafel di Tulungagung.",
-      "process-warehouse": "Mebel siap dikemas di gudang kami di Kudus."
     }
   },
   "showcase": {
-    "title": "*Sekilas* Karya Kriya Kami",
-    "eyebrow": "Dari Bengkel Kami"
+    "title": "*Sekilas* Karya Kriya Kami"
   },
   "about": {
     "hero": {
-      "badge": "Warisan kriya kayu dari Kudus",
       "headlinePart1": "Dua Dekade Merawat",
       "headlineHighlight": "Keindahan Abadi",
       "headlinePart2": "Kayu Jati Alami.",
@@ -204,8 +154,7 @@
       "artisanName": "Pak Alex, Owner Pandawa Furniture",
       "artisanExp": "Dua Dekade Kriya",
       "artisanBadge": "Dedikasi Kriya Kudus",
-      "artisanQuote": "\"Setiap bilah kayu memiliki jiwa dan alur seratnya sendiri. Tugas kami adalah merawatnya dengan sabar agar menjadi karya yang hidup di rumah Anda selama bergenerasi.\"",
-      "eyebrow": "Dua Dekade Kriya"
+      "artisanQuote": "\"Setiap bilah kayu memiliki jiwa dan alur seratnya sendiri. Tugas kami adalah merawatnya dengan sabar agar menjadi karya yang hidup di rumah Anda selama bergenerasi.\""
     },
     "stats": {
       "experience": "20+ Tahun Pengalaman Kriya",
@@ -216,7 +165,6 @@
       "eyebrow": "Sekilas Angka"
     },
     "foundation": {
-      "badge": "FILOSOFI & NILAI DASAR",
       "title": "*Fondasi* Kami",
       "desc": "Pandawa Furniture dibangun di atas tiga pilar utama yang mendefinisikan siapa kami dan apa yang kami ciptakan."
     },
@@ -374,8 +322,7 @@
           "title": "Pengiriman Global",
           "desc": "Kami mengirimkan produk kami ke seluruh dunia dengan penyedia logistik terpercaya untuk memastikan furnitur Anda tiba dengan aman. Kami telah melakukan pengiriman ke Amerika Serikat, Spanyol, Inggris, Belgia, Belanda, Taiwan, India, dan UEA. Setiap karya dikemas secara aman dengan peti kayu pelindung dan pelacakan lengkap."
         }
-      },
-      "eyebrow": "Dari Kayu Menjadi Pusaka"
+      }
     },
     "craft": {
       "title": "*Keahlian* di Setiap Detail",
@@ -390,7 +337,6 @@
       "desc": "Kami melayani pengiriman ke seluruh dunia, memastikan furnitur Anda tiba dalam kondisi sempurna."
     },
     "ordering": {
-      "eyebrow": "Cara Memesan",
       "title": "*Proses* Pemesanan",
       "desc": "Empat langkah jelas dari percakapan pertama hingga furnitur tiba di tempat Anda.",
       "s1": {
@@ -414,8 +360,7 @@
   "contact": {
     "hero": {
       "title": "*Hubungi* Kami",
-      "desc": "Mari diskusikan proyek furnitur khusus Anda. Kami siap mewujudkan visi Anda.",
-      "eyebrow": "Workshop dan gudang di Kudus"
+      "desc": "Mari diskusikan proyek furnitur khusus Anda. Kami siap mewujudkan visi Anda."
     },
     "methods": {
       "wa": {

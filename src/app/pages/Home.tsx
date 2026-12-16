@@ -1,5 +1,7 @@
 import { whatsappLink } from '../whatsapp';
 import './Home.css';
+import { useState } from 'react';
+import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { Trans, useTranslation } from 'react-i18next';
 import NextImage, { type ImageLoaderProps } from 'next/image.js';
 import { ImageConfigContext } from 'next/dist/shared/lib/image-config-context.shared-runtime.js';
@@ -21,6 +23,8 @@ const photoLoader = ({ src, width }: ImageLoaderProps) => {
 // The second value is the focal point for object-fit: cover.
 const photos = {
   'hero-workshop': ['A man stands among reclaimed teak boards inside an old Javanese house being dismantled.', '0% 45%'],
+  'hero-logs': ['Logs stacked outdoors with their round cut ends facing the camera.', '50% 42%'],
+  'hero-timber-stack': ['Close view of the grain and saw marks on the ends of stacked timber boards.', '50% 50%'],
   'oldwood-pile': ['Old teak boards, some still painted green, lean against a brick wall.', '70% 65%'],
   'carved-panel': ['Detail of a carved teak panel recovered from a demolished house in Java.', '50% 45%'],
   'process-joinery': ['A mortise joint above a slatted panel on an unfinished teak cabinet.', '45% 50%'],
@@ -63,9 +67,28 @@ function Photo({ name, sizes }: { name: PhotoName; sizes: string }) {
   );
 }
 
-function Caption({ name }: { name: PhotoName }) {
+const heroPhotos = ['hero-workshop', 'hero-logs', 'hero-timber-stack'] as const;
+
+function HeroPhotos() {
   const { t } = useTranslation();
-  return <span className="photo-caption block text-center pt-2">{t(`home.captions.${name}`)}</span>;
+  const [index, setIndex] = useState(0);
+  const name = heroPhotos[index];
+  const change = (step: number) => setIndex(current => (current + step + heroPhotos.length) % heroPhotos.length);
+  const control = 'absolute bottom-2 grid size-11 place-items-center rounded-[4px] border border-camel bg-forest/90 text-cream hover:bg-forest focus-visible:outline-2';
+
+  return (
+    <figure className="max-lg:order-first">
+      <div className="arch hero-frame relative" aria-live="polite">
+        <Photo name={name} sizes="(min-width: 1280px) 556px, (min-width: 1024px) calc(50vw - 68px), (orientation: landscape) and (max-height: 540px) 38vw, (min-width: 640px) calc(100vw - 80px), calc(100vw - 32px)" />
+        <button type="button" className={`${control} right-[60px] lg:right-auto lg:left-2`} onClick={() => change(-1)} aria-label={t('home.hero.previous')}>
+          <ChevronLeft size={20} aria-hidden="true" />
+        </button>
+        <button type="button" className={`${control} right-2`} onClick={() => change(1)} aria-label={t('home.hero.next')}>
+          <ChevronRight size={20} aria-hidden="true" />
+        </button>
+      </div>
+    </figure>
+  );
 }
 
 function PhotoRow({ names, layout, sizes, frame = 'aspect-[3/4]' }: {
@@ -81,7 +104,6 @@ function PhotoRow({ names, layout, sizes, frame = 'aspect-[3/4]' }: {
           <div className={`relative overflow-hidden ${frame}`}>
             <Photo name={name} sizes={sizes} />
           </div>
-          <figcaption><Caption name={name} /></figcaption>
         </figure>
       ))}
     </div>
@@ -95,12 +117,11 @@ const galleryNames: PhotoName[] = [
 // Cycle the five photos across seven columns so adjacent tiles vary in both directions.
 const galleryItems = Array.from({ length: 7 * 3 }, (_, index) => {
   const name = galleryNames[index % galleryNames.length];
-  return { image: `/photos/${name}.jpg`, title: photos[name][0], content: (
-    <>
-      <span className="relative block h-[calc(100%-32px)]"><Photo name={name} sizes="200px" /></span>
-      <Caption name={name} />
-    </>
-  ) };
+  return {
+    image: `/photos/${name}.jpg`,
+    title: photos[name][0],
+    content: <Photo name={name} sizes="200px" />,
+  };
 });
 
 const workshopSteps = [
@@ -117,9 +138,8 @@ function WorkshopProcess() {
   const { t } = useTranslation();
   return (
     <section id="how-we-work" aria-labelledby="process-heading"
-      className="scroll-mt-[73px] md:scroll-mt-[85px] border-y border-camel/50 py-14 lg:py-20">
+      className="scroll-mt-[73px] md:scroll-mt-[85px] bg-espresso text-cream py-section-gap-mobile md:py-section-gap-desktop">
       <div className="mx-auto max-w-4xl px-6 text-center mb-9 lg:mb-12">
-        <p className="eyebrow text-forest mb-4">{t('home.process.eyebrow')}</p>
         <h2 id="process-heading" className="text-balance text-[32px] md:text-[44px] leading-tight">
           <SplitTitle text={t('home.process.heading')} />
         </h2>
@@ -132,11 +152,11 @@ function WorkshopProcess() {
             <div className="relative aspect-[3/4]">
               <Photo name={photo} sizes="(min-width: 1680px) 212px, (min-width: 1024px) 13vw, (min-width: 382px) 275px, 72vw" />
             </div>
-            <span className="block mt-5 mb-2 text-forest text-3xl leading-none [font-family:Georgia,serif]" aria-hidden="true">
+            <span className="block mt-6 mb-3 text-camel text-[40px] font-light leading-none" aria-hidden="true">
               {String(index + 1).padStart(2, '0')}
             </span>
-            <h3 className="text-lg lg:text-base xl:text-lg font-medium">{t(`home.process.${key}.title`)}</h3>
-            <p className="mt-2 photo-caption">
+            <h3 className="text-[20px]"><SplitTitle text={t(`home.process.${key}.title`)} /></h3>
+            <p className="mt-3 text-[15px] text-cream/85">
               {t(`home.process.${key}.caption`)}
             </p>
           </li>
@@ -155,7 +175,7 @@ const productGroups = [
 function WhatWeMake() {
   const { t } = useTranslation();
   return (
-    <section className="py-14 lg:py-20">
+    <section className="bg-cream py-section-gap-mobile md:py-section-gap-desktop">
       <div className="max-w-7xl mx-auto px-6 lg:px-10 text-center">
         <SectionHeader title={t('home.collection.title')} className="mb-12" />
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-y-12 gap-x-6 xl:gap-x-10">
@@ -164,12 +184,12 @@ function WhatWeMake() {
               <div className="relative aspect-[3/4]">
                 <Photo name={photo} sizes="(min-width: 1280px) 373px, (min-width: 1024px) 30vw, (min-width: 432px) 384px, calc(100vw - 48px)" />
               </div>
-              <h3 className="mt-6 mb-2 text-2xl font-medium">{t(`home.collection.${key}.title`)}</h3>
-              <p className="photo-caption">{t(`home.collection.${key}.description`)}</p>
+              <h3 className="mt-6 mb-3 text-[24px]"><SplitTitle text={t(`home.collection.${key}.title`)} /></h3>
+              <p className="text-muted text-[15px]">{t(`home.collection.${key}.description`)}</p>
             </article>
           ))}
         </div>
-        <p className="mt-10 text-balance text-lg">{t('home.collection.note')}</p>
+        <p className="mt-12 text-balance text-base text-muted">{t('home.collection.note')}</p>
       </div>
     </section>
   );
@@ -181,42 +201,32 @@ export function Home() {
   const orderingSteps = t('home.ordering.steps', { returnObjects: true }) as string[];
   return (
     <ImageConfigContext.Provider value={imageConfig}>
-      <section className="workshop-hero mx-auto grid max-w-[1440px] px-4 pt-3 sm:px-10 lg:grid-cols-2 lg:items-center lg:gap-12 lg:py-12 xl:px-16">
-        <div className="hero-copy pt-4 pb-8 lg:py-8">
-          <p className="eyebrow text-forest mb-2 lg:mb-6 max-sm:text-[10px] max-sm:tracking-[0.06em]">
-            {t('home.hero.eyebrow')}
-          </p>
-          <h1 className="text-[clamp(25px,8vw,46px)] lg:text-[clamp(44px,4.2vw,68px)] leading-[1.05] tracking-[-0.025em] text-balance mb-3 lg:mb-6">
-            <SplitTitle text={t('home.hero.title')} italic />
-          </h1>
-          <p className="text-[15px] sm:text-lg leading-snug max-w-lg mb-5 lg:mb-8">{t('home.hero.desc')}</p>
-          <div className="flex flex-wrap items-center gap-x-6 gap-y-3 max-sm:flex-col">
-            <a {...whatsappLink}
-              className="btn inquiry-button max-sm:w-full">
-              {t('home.hero.chat')}
-            </a>
-            <a href="#how-we-work" className="font-medium text-forest underline underline-offset-4 hover:text-espresso">
-              {t('home.hero.process')}
-            </a>
+      <section className="frame-inset bg-forest text-cream max-lg:after:hidden">
+        <div className="workshop-hero mx-auto grid max-w-7xl px-4 pt-3 sm:px-10 lg:grid-cols-2 lg:items-center lg:gap-14 lg:py-16 xl:px-14">
+          <div className="hero-copy pt-4 pb-8 lg:py-8">
+            <h1 className="text-[clamp(25px,8vw,46px)] lg:text-[clamp(44px,4.2vw,68px)] leading-[1.05] tracking-[-0.025em] text-balance mb-3 lg:mb-6">
+              <SplitTitle text={t('home.hero.title')} />
+            </h1>
+            <span className="gold-rule mb-3 lg:my-7" aria-hidden="true" />
+            <p className="text-cream/90 text-[15px] sm:text-[17px] leading-snug max-w-lg mb-5 lg:mb-8">{t('home.hero.desc')}</p>
+            <div className="flex flex-wrap items-center gap-x-6 gap-y-3 max-sm:flex-col">
+              <a {...whatsappLink}
+                className="btn btn-light max-sm:w-full max-sm:px-2">
+                {t('home.hero.chat')}
+              </a>
+              <a href="#how-we-work" className="btn btn-outline-light max-sm:w-full">
+                {t('home.hero.process')}
+              </a>
+            </div>
           </div>
-        </div>
 
-        <figure className="max-lg:order-first">
-          <div className="arch hero-frame relative">
-            <Photo name="hero-workshop" sizes="(min-width: 1440px) 632px, (min-width: 1280px) calc(50vw - 88px), (min-width: 1024px) calc(50vw - 64px), (orientation: landscape) and (max-height: 540px) 38vw, (min-width: 640px) calc(100vw - 80px), calc(100vw - 32px)" />
-          </div>
-          <figcaption className="photo-caption pt-2 text-center">
-            {t('home.hero.caption')}
-          </figcaption>
-        </figure>
+          <HeroPhotos />
+        </div>
       </section>
 
       <VisualShowcase
-        title={t('home.galleryTitle')}
-        eyebrow={t('home.galleryEyebrow')}
         description={t('home.galleryDescription')}
         items={galleryItems}
-        dim={0.92}
         reducedFallback={
           <PhotoRow names={galleryNames} layout="max-w-7xl mx-auto px-6 grid-cols-2 md:grid-cols-5"
             sizes="(min-width: 1280px) 227px, (min-width: 768px) calc(20vw - 29px), calc(50vw - 30px)"
@@ -227,19 +237,20 @@ export function Home() {
       <WorkshopProcess />
       <WhatWeMake />
 
-      <section aria-labelledby="ordering-heading" className="border-y border-camel/50 px-6 py-14 lg:py-20">
+      <section aria-labelledby="ordering-heading" className="bg-beige px-6 py-16 md:py-20">
         <div className="max-w-2xl mx-auto">
           <h2 id="ordering-heading" className="text-[32px] md:text-[44px] leading-tight">
             <SplitTitle text={t('home.ordering.title')} />
           </h2>
-          <ol className="mt-7 list-decimal pl-6 space-y-3 text-base md:text-lg marker:text-forest">
+          <span className="gold-rule mt-6 mb-8" aria-hidden="true" />
+          <ol className="list-decimal pl-6 space-y-3 text-base md:text-lg">
             {orderingSteps.map(step => <li key={step} className="pl-2">{step}</li>)}
           </ol>
           <p className="mt-6 text-sm">{t('home.ordering.note')}</p>
         </div>
       </section>
 
-      <section className="py-14 lg:py-20">
+      <section className="bg-cream py-section-gap-mobile md:py-section-gap-desktop">
         <div className="max-w-7xl mx-auto px-6 lg:px-10 grid lg:grid-cols-[3fr_2fr] gap-10 lg:gap-16 items-center">
           <PhotoRow names={['sink-raw', 'sink-carving']} layout="grid-cols-2" frame="aspect-[2/3]"
             sizes="(min-width: 1280px) 329px, (min-width: 1024px) calc(30vw - 55px), (min-width: 768px) calc(50vw - 36px), calc(50vw - 30px)" />
@@ -247,28 +258,28 @@ export function Home() {
         </div>
       </section>
 
-      <section aria-labelledby="closing-heading" className="grid lg:grid-cols-2 items-center border-y border-camel/50 px-6 py-14 lg:py-20 lg:px-[max(3rem,calc(50vw-640px))] gap-10 lg:gap-16">
+      <section aria-labelledby="closing-heading" className="frame-inset bg-forest text-cream grid lg:grid-cols-2 items-center px-10 py-section-gap-mobile md:py-section-gap-desktop lg:px-[max(3.5rem,calc(50vw-560px))] gap-12 lg:gap-20">
         <figure className="mx-auto w-full max-w-xl">
           <div className="arch relative aspect-[4/5]">
             <Photo name="process-warehouse" sizes="(min-width: 1280px) 576px, (min-width: 1024px) calc(50vw - 80px), (min-width: 624px) 576px, calc(100vw - 48px)" />
           </div>
-          <figcaption><Caption name="process-warehouse" /></figcaption>
         </figure>
         <div className="self-center">
           <div className="max-w-lg">
-            <h2 id="closing-heading" className="text-[clamp(36px,4vw,60px)] leading-[1.08] text-balance">
+            <h2 id="closing-heading" className="text-[32px] md:text-[44px] leading-[1.1] text-balance">
               <SplitTitle text={t('home.cta.title')} />
             </h2>
-            <p className="mt-6 mb-8 text-lg leading-snug">{t('home.cta.description')}</p>
+            <span className="gold-rule mt-6 mb-8" aria-hidden="true" />
+            <p className="mb-8 text-cream/90">{t('home.cta.description')}</p>
             <a {...whatsappLink}
-              className="btn inquiry-button">
+              className="btn btn-light">
               {t('home.cta.button')}
             </a>
             <p className="mt-5 text-base leading-relaxed">
               <Trans i18nKey="home.cta.contact" components={{
-                email: <a href="mailto:Yusavitocompanies@gmail.com" className="underline underline-offset-4 hover:text-forest" />,
+                email: <a href="mailto:Yusavitocompanies@gmail.com" className="underline underline-offset-4 hover:text-camel" />,
                 instagram: <a href="https://www.instagram.com/homepandawa/" target="_blank" rel="noopener noreferrer"
-                  className="underline underline-offset-4 hover:text-forest" />,
+                  className="underline underline-offset-4 hover:text-camel" />,
               }} />
             </p>
           </div>

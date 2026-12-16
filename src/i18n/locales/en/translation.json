@@ -19,36 +19,12 @@
     "mobileTitle": "Collection Navigation",
     "mobileSubtitle": "Solid Teak Woodcraft",
     "consultation": "Design Consultation",
-    "mobileConsultation": "Design & Bespoke Order",
     "place": "Kudus, Indonesia"
   },
   "footer": {
-    "desc": "Timeless elegance from Indonesian reclaimed and selected teak.",
-    "quickLinks": {
-      "title": "Quick Links"
-    },
-    "commitment": {
-      "title": "Our Commitment",
-      "item1": "Reclaimed & Selected Teak",
-      "item2": "Sustainable Practices",
-      "item3": "Local Artisan Support",
-      "item4": "Eco-Friendly Finishes"
-    },
-    "connect": {
-      "title": "Connect & Visit",
-      "whatsapp": "WhatsApp",
-      "email": "Email Us",
-      "locationTitle": "Location",
-      "locationDesc": "Jln. Lingkar Selatan Kudus–Jepara Km 3, Desa Pasuruhan Kidul, Kudus"
-    },
-    "copyright": "© 2026 Pandawa Furniture. All rights reserved.",
-    "about": {
-      "title": "About",
-      "text": "A family furniture workshop in Kudus, Central Java.\nReclaimed teak furniture and natural stone sinks, crafted for homes around the world."
-    },
-    "contactTitle": "Contact",
-    "warehouseTitle": "Warehouse",
-    "bottom": "© Pandawa Furniture, Kudus, Central Java, Indonesia"
+    "desc": "Supplying reclaimed teak furniture and natural stone sinks, made to order in Kudus, Central Java.",
+    "shipping": "We ship to: U.S., Spain, U.K., Belgium, Netherlands, Taiwan, Mauritius, India, and more",
+    "bottom": "Pandawa Furniture, Kudus, Indonesia, 2026"
   },
   "privacy": {
     "title": "Privacy policy",
@@ -70,18 +46,9 @@
     }
   },
   "home": {
-    "nav": {
-      "about": "About us",
-      "production": "Production and shipping",
-      "consultation": "Discuss your design",
-      "mobileConsultation": "Discuss your design"
-    },
-    "galleryTitle": "*Glimpse* of our art",
-    "galleryEyebrow": "From the workshop",
     "galleryDescription": "Every piece here was made in our workshop.",
     "process": {
-      "eyebrow": "From old teak to your container",
-      "heading": "We show you *the whole job.*",
+      "heading": "*We show you* the whole job.",
       "houses": {
         "title": "Old houses",
         "caption": "Teak boards from old Javanese houses, nails and paint still on."
@@ -117,12 +84,12 @@
       "drawing": "Made to your drawing"
     },
     "hero": {
-      "eyebrow": "Recycled teak workshop, Kudus, Central Java",
       "title": "*Reclaimed teak* furniture, made to your drawings in Kudus.",
       "desc": "We make sideboards, dressers, cabinets and tables for importers, shops and interior designers. We use old teak from Java. Our team finishes and packs each order in Kudus.",
       "chat": "Send your design on WhatsApp",
       "process": "See how we work",
-      "caption": "Taking apart an old house near Kudus. The boards go back to our workshop."
+      "previous": "Previous photo",
+      "next": "Next photo"
     },
     "collection": {
       "title": "What we make",
@@ -152,38 +119,21 @@
       "note": "Terms are negotiable for repeat buyers."
     },
     "cta": {
-      "title": "Tell us what you *need to build.*",
+      "title": "*Tell us* what you need to build.",
       "description": "Send a drawing, a photo or just the size you need. We usually reply on WhatsApp the same day.",
       "button": "Chat on WhatsApp",
       "contact": "Or <email>email us</email>. Follow the workshop on Instagram <instagram>@homepandawa</instagram>."
     },
-    "footer": {
-      "about": "Our family runs a workshop in Kudus, Central Java. Local craftsmen build your furniture. We finish it, pack it and load the container here.",
-      "shipping": "Where we’ve shipped",
-      "countries": "We’ve shipped to the U.S., Spain, the U.K., Belgium, the Netherlands, Taiwan, Mauritius and India."
-    },
     "sinks": {
       "title": "Stone sinks",
       "description": "Our partners in Tulungagung, East Java, make sinks from river stone, onyx and marble. They cut and polish each sink by hand. No two are exactly alike. We can build a teak vanity to fit your sink here in Kudus."
-    },
-    "captions": {
-      "product-sideboard": "A six-drawer sideboard",
-      "product-drawers": "Inside the drawer",
-      "product-cabinet": "A one-door teak cabinet",
-      "carved-panel": "Carved teak from an old house",
-      "process-joinery": "A mortise in the cabinet frame",
-      "sink-raw": "River stones before carving.",
-      "sink-carving": "Shaping a sink in Tulungagung.",
-      "process-warehouse": "Finished furniture waiting to be packed in Kudus."
     }
   },
   "showcase": {
-    "title": "*Glimpse* of Our Art",
-    "eyebrow": "From the Workshop"
+    "title": "*Glimpse* of Our Art"
   },
   "about": {
     "hero": {
-      "badge": "Heritage woodcraft from Kudus",
       "headlinePart1": "Two Decades of Honoring",
       "headlineHighlight": "Timeless Beauty",
       "headlinePart2": "in Natural Teak.",
@@ -204,8 +154,7 @@
       "artisanName": "Mr. Alex, Owner of Pandawa Furniture",
       "artisanExp": "Two Decades of Craftsmanship",
       "artisanBadge": "Kudus Craft Dedication",
-      "artisanQuote": "\"Every grain of teak carries its own soul and character. Our calling is to patiently nurture it into a living heirloom that graces your home for generations.\"",
-      "eyebrow": "Two Decades of Craftsmanship"
+      "artisanQuote": "\"Every grain of teak carries its own soul and character. Our calling is to patiently nurture it into a living heirloom that graces your home for generations.\""
     },
     "stats": {
       "experience": "20+ Years of Craftsmanship",
@@ -216,7 +165,6 @@
       "eyebrow": "At a Glance"
     },
     "foundation": {
-      "badge": "PHILOSOPHY & CORE VALUES",
       "title": "*Our* Foundation",
       "desc": "Pandawa Furniture is built upon three main pillars that define who we are and what we create."
     },
@@ -374,8 +322,7 @@
           "title": "Global Shipping",
           "desc": "We deliver our products across the world with trusted logistic providers to ensure your furniture arrives safely, no matter where you are. We have shipped to the U.S., Spain, the U.K., Belgium, the Netherlands, Taiwan, India and the UAE. Each piece is carefully crated with protective materials and full tracking is provided."
         }
-      },
-      "eyebrow": "From Timber to Heirloom"
+      }
     },
     "craft": {
       "title": "*Craftsmanship* in Every Detail",
@@ -390,7 +337,6 @@
       "desc": "We ship worldwide, ensuring your furniture arrives in pristine condition."
     },
     "ordering": {
-      "eyebrow": "How to Order",
       "title": "*Ordering* Process",
       "desc": "Four clear steps from the first conversation to delivery at your door.",
       "s1": {
@@ -414,8 +360,7 @@
   "contact": {
     "hero": {
       "title": "*Get* in Touch",
-      "desc": "Let's discuss your custom furniture project. We're here to bring your vision to life.",
-      "eyebrow": "Workshop and warehouse in Kudus"
+      "desc": "Let's discuss your custom furniture project. We're here to bring your vision to life."
     },
     "methods": {
       "wa": {

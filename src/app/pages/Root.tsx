@@ -10,7 +10,7 @@ import { Footer } from '../components/Footer';
 function ProofBar() {
   const { t } = useTranslation();
   return (
-    <ul className="border-b border-camel/50 flex flex-wrap justify-center items-center gap-x-3 gap-y-1 px-2 py-1.5 text-center text-xs leading-4 lg:gap-x-10 lg:text-sm">
+    <ul className="proof-bar bg-forest text-cream flex flex-wrap justify-center items-center gap-x-3 gap-y-1 px-2 py-1.5 text-center text-xs leading-4 lg:gap-x-10 lg:text-sm">
       <li>{t('home.proof.workshop')}</li>
       <li>{t('home.proof.shipping')}</li>
       <li>{t('home.proof.drawing')}</li>
@@ -42,7 +42,7 @@ export function Root() {
   }, [pathname]);
   return (
     <div className={`min-h-screen flex flex-col ${pathname === '/' ? 'homepage' : ''}`}>
-      {pathname === '/' && <ProofBar />}
+      <ProofBar />
       <Navigation />
       <main className="flex-grow">
         <Outlet />

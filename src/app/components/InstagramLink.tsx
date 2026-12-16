@@ -9,7 +9,7 @@ export function InstagramLink() {
       className="inline-flex items-center gap-2 hover:underline underline-offset-4"
     >
       <Instagram size={17} strokeWidth={1.6} aria-hidden="true" />
-      <span className="sr-only">Instagram </span>@homepandawa
+      Instagram @homepandawa
     </a>
   );
 }

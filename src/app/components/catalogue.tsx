@@ -3,10 +3,9 @@ import { ElementType, ReactNode, useEffect, useRef, useState } from 'react';
 /**
  * Signature two-weight title.
  * Words wrapped in *asterisks* are Bold (700), the rest Light (300).
- * Without markers, the first word is Bold (skipping a leading "A", "An" or "The").
- * `italic` renders the bold words in Bold Italic (hero titles).
+ * Without markers, the first word is Bold.
  */
-export function SplitTitle({ text, italic = false }: { text: string; italic?: boolean }) {
+export function SplitTitle({ text }: { text: string }) {
   const hasMarkers = text.includes('*');
   const parts: { bold: boolean; value: string }[] = [];
 
@@ -20,23 +19,16 @@ export function SplitTitle({ text, italic = false }: { text: string; italic?: bo
       }
     });
   } else {
-    // Bold the first meaningful word: never a lone article such as "A" or "The".
-    const m = text.match(/^((?:(?:a|an|the)\s+)?)(\S+)([\s\S]*)$/i);
-    if (!m) {
-      parts.push({ bold: true, value: text });
-    } else {
-      const [, article, word, rest] = m;
-      if (article) parts.push({ bold: false, value: article });
-      parts.push({ bold: true, value: word });
-      if (rest) parts.push({ bold: false, value: rest });
-    }
+    const [word, ...rest] = text.trim().split(/\s+/);
+    parts.push({ bold: true, value: word });
+    if (rest.length) parts.push({ bold: false, value: ' ' + rest.join(' ') });
   }
 
   return (
     <>
       {parts.map((p, i) =>
         p.bold ? (
-          <span key={i} className={`font-bold ${italic ? 'italic' : ''}`}>
+          <span key={i} className="font-bold">
             {p.value}
           </span>
         ) : (
@@ -98,31 +90,26 @@ export function Reveal({
   );
 }
 
-/** Centred section header: eyebrow, two-weight title, gold rule, optional intro. */
+/** Centred section header: two-weight title, gold rule, optional intro. */
 export function SectionHeader({
-  eyebrow,
   title,
   desc,
   tone = 'light',
   as: Tag = 'h2',
   className = '',
 }: {
-  eyebrow?: string;
   title: string;
   desc?: string;
   tone?: 'light' | 'beige' | 'dark';
   as?: ElementType;
   className?: string;
 }) {
-  const eyebrowColor =
-    tone === 'dark' ? 'text-camel' : tone === 'beige' ? 'text-espresso' : 'text-muted';
   const titleColor = tone === 'dark' ? 'text-cream' : 'text-espresso';
   const descColor =
     tone === 'dark' ? 'text-cream/80' : tone === 'beige' ? 'text-espresso' : 'text-muted';
 
   return (
     <Reveal className={`text-center max-w-2xl mx-auto ${className}`}>
-      {eyebrow && <p className={`eyebrow mb-4 ${eyebrowColor}`}>{eyebrow}</p>}
       <Tag className={`text-[32px] md:text-[44px] leading-[1.1] ${titleColor}`}>
         <SplitTitle text={title} />
       </Tag>

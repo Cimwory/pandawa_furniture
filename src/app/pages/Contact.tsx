@@ -6,19 +6,17 @@ import { Reveal, SectionHeader, SplitTitle } from '../components/catalogue';
 import { InstagramLink } from '../components/InstagramLink';
 
 export function Contact() {
-  const { t, i18n } = useTranslation();
-  const isId = (i18n.resolvedLanguage || i18n.language)?.startsWith('id');
+  const { t } = useTranslation();
 
   return (
     <div>
       {/* Hero */}
       <section className="frame-inset relative w-full min-h-[min(72vh,700px)] flex items-center justify-center overflow-hidden text-cream">
         <img src={contactHeroImg} alt="" className="absolute inset-0 w-full h-full object-cover" />
-        <div className="absolute inset-0 bg-espresso/70" />
-        <Reveal className="relative z-10 text-center px-10 pt-32 pb-24 max-w-4xl mx-auto">
-          <p className="eyebrow text-camel mb-6">{t('contact.hero.eyebrow')}</p>
+        <div className="absolute inset-0 overlay-forest" />
+        <Reveal className="relative z-10 text-center px-10 py-24 max-w-4xl mx-auto">
           <h1 className="text-[clamp(44px,6vw,80px)] leading-[1.04] tracking-[-0.02em]">
-            <SplitTitle text={t('contact.hero.title')} italic />
+            <SplitTitle text={t('contact.hero.title')} />
           </h1>
           <span className="gold-rule mx-auto my-8" aria-hidden="true" />
           <p className="text-[17px] text-cream/90 max-w-2xl mx-auto">{t('contact.hero.desc')}</p>
@@ -30,7 +28,6 @@ export function Contact() {
         <div className="max-w-6xl mx-auto px-6 lg:px-10 grid grid-cols-1 md:grid-cols-2 gap-14 md:gap-0">
           {/* WhatsApp */}
           <Reveal className="md:pr-14 lg:pr-20 md:border-r border-camel/50 flex flex-col">
-            <p className="eyebrow text-muted mb-4">WhatsApp</p>
             <h2 className="text-[28px] md:text-[34px] leading-[1.15] text-espresso">
               <SplitTitle text={t('contact.methods.wa.title')} />
             </h2>
@@ -61,7 +58,6 @@ export function Contact() {
 
           {/* Email */}
           <Reveal delay={120} className="md:pl-14 lg:pl-20 flex flex-col">
-            <p className="eyebrow text-muted mb-4">Email</p>
             <h2 className="text-[28px] md:text-[34px] leading-[1.15] text-espresso">
               <SplitTitle text={t('contact.methods.email.title')} />
             </h2>
@@ -69,7 +65,6 @@ export function Contact() {
             <p className="text-muted mb-8 flex-grow">{t('contact.methods.email.desc')}</p>
 
             <div className="mb-10 border-t border-b border-espresso/15 py-3">
-              <p className="eyebrow text-muted mb-1">{isId ? 'Alamat Email Resmi' : 'Official Inquiries Email'}</p>
               <a
                 href="mailto:Yusavitocompanies@gmail.com"
                 className="text-espresso border-b border-camel hover:border-espresso transition-colors break-all"
@@ -92,7 +87,7 @@ export function Contact() {
       <section className="bg-beige py-section-gap-mobile md:py-24">
         <div className="max-w-7xl mx-auto px-6 lg:px-10 grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-12 text-center">
           <Reveal>
-            <h3 className="eyebrow text-espresso mb-4">{t('contact.info.location')}</h3>
+            <h3 className="text-[22px] mb-4"><SplitTitle text={t('contact.info.location')} /></h3>
             <span className="gold-rule mx-auto mb-5" aria-hidden="true" />
             <address className="not-italic text-espresso">
               Jln. Lingkar Selatan Kudus–Jepara Km 3,
@@ -101,7 +96,7 @@ export function Contact() {
             </address>
           </Reveal>
           <Reveal delay={100}>
-            <h3 className="eyebrow text-espresso mb-4">{t('contact.info.phone')}</h3>
+            <h3 className="text-[22px] mb-4"><SplitTitle text={t('contact.info.phone')} /></h3>
             <span className="gold-rule mx-auto mb-5" aria-hidden="true" />
             <p className="text-espresso">
               <span className="font-semibold">Zidane</span>{' '}
@@ -111,14 +106,14 @@ export function Contact() {
             </p>
           </Reveal>
           <Reveal delay={200}>
-            <h3 className="eyebrow text-espresso mb-4">{t('contact.info.email')}</h3>
+            <h3 className="text-[22px] mb-4"><SplitTitle text={t('contact.info.email')} /></h3>
             <span className="gold-rule mx-auto mb-5" aria-hidden="true" />
             <a href="mailto:Yusavitocompanies@gmail.com" className="text-espresso hover:underline break-all">
               Yusavitocompanies@gmail.com
             </a>
           </Reveal>
           <Reveal delay={300} className="text-espresso">
-            <h3 className="eyebrow mb-4">Instagram</h3>
+            <h3 className="text-[22px] mb-4"><SplitTitle text="Instagram" /></h3>
             <span className="gold-rule mx-auto mb-5" aria-hidden="true" />
             <InstagramLink />
           </Reveal>

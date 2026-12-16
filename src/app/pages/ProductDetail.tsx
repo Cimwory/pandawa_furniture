@@ -24,7 +24,7 @@ export function ProductDetail() {
 
   if (!product) {
     return (
-      <div className="pt-[140px] pb-24 min-h-[60vh] flex flex-col items-center justify-center bg-cream text-center px-6">
+      <div className="pt-24 pb-24 min-h-[60vh] flex flex-col items-center justify-center bg-cream text-center px-6">
         <h1 className="text-[36px] md:text-[44px] text-espresso mb-4">
           <SplitTitle text={isId ? 'Produk Tidak Ditemukan' : 'Product Not Found'} />
         </h1>
@@ -78,7 +78,7 @@ export function ProductDetail() {
 ];
 
   return (
-    <div className="pt-[72px] md:pt-[84px] min-h-screen bg-cream">
+    <div className="min-h-screen bg-cream">
       {/* Breadcrumb */}
       <div className="border-b border-camel/40">
         <nav
@@ -109,8 +109,8 @@ export function ProductDetail() {
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-12 lg:gap-20 items-start">
           {/* Image */}
-          <div className="arch relative aspect-[4/5] bg-white flex items-center justify-center p-8 border border-camel/40">
-            <img src={product.image} alt={product.name} className="w-full h-full object-contain" />
+          <div className="relative aspect-[4/5] bg-cream flex items-center justify-center p-8 border border-camel/40">
+            <img src={product.image} alt={product.name} className="w-full h-full object-contain mix-blend-multiply" />
             {product.badge && (
               <span className="absolute bottom-4 left-1/2 -translate-x-1/2 eyebrow !text-[10px] bg-cream text-espresso px-2 py-1">
                 {product.badge}
@@ -120,7 +120,6 @@ export function ProductDetail() {
 
           {/* Details */}
           <div className="flex flex-col">
-            <p className="eyebrow text-muted mb-3">{categoryLabel}</p>
             <h1 className="text-[36px] md:text-[48px] leading-[1.08] text-espresso">
               <SplitTitle text={product.name} />
             </h1>
@@ -171,7 +170,7 @@ export function ProductDetail() {
       {/* Floating WhatsApp button */}
       <a
         {...whatsappLink}
-        className="fixed bottom-6 right-6 z-40 w-14 h-14 rounded-[6px] bg-espresso text-cream border border-camel flex items-center justify-center hover:bg-forest transition-colors duration-200"
+        className="fixed bottom-6 right-6 z-40 w-14 h-14 rounded-[4px] bg-espresso text-cream border border-camel flex items-center justify-center hover:bg-forest transition-colors duration-200"
         aria-label="Chat on WhatsApp"
       >
         <MessageCircle size={24} strokeWidth={1.6} />

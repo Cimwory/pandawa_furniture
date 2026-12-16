@@ -1,3 +1,4 @@
+import { SplitTitle } from '../components/catalogue';
 import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 
@@ -9,11 +10,13 @@ export function Privacy() {
   }, []);
 
   return (
-    <article className="mx-auto max-w-3xl px-6 pt-32 pb-20 text-espresso">
-      <h1 className="text-4xl font-medium">{title}</h1>
+    <article className="mx-auto max-w-3xl px-6 py-20 text-espresso">
+      <h1 className="text-[40px] md:text-[56px] leading-[1.05]"><SplitTitle text={title} /></h1>
+      <span className="gold-rule mt-6 mb-10" aria-hidden="true" />
       {['messages', 'browser', 'services', 'contact'].map(key => (
         <section key={key} className="mt-9">
-          <h2 className="text-xl font-medium mb-2">{t(`privacy.${key}.title`)}</h2>
+          <h2 className="text-[24px] mb-3"><SplitTitle text={t(`privacy.${key}.title`)} /></h2>
+          <span className="gold-rule mb-5" aria-hidden="true" />
           <p>{t(`privacy.${key}.text`)}</p>
         </section>
       ))}

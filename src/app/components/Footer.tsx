@@ -1,87 +1,32 @@
 import { whatsappLink } from '../whatsapp';
 import { useTranslation } from 'react-i18next';
-import { Link, useLocation } from 'react-router';
+import { Link } from 'react-router';
 import { InstagramLink } from './InstagramLink';
 
 export function Footer() {
   const { t } = useTranslation();
-  const isHome = useLocation().pathname === '/';
-  const aboutLines = t(isHome ? 'home.footer.about' : 'footer.about.text').split('\n');
 
   return (
-    <footer className="frame-inset bg-espresso text-cream w-full">
-      <div className="max-w-7xl mx-auto px-10 md:px-16 pt-20 md:pt-24 pb-14">
-        {/* Wordmark */}
-        <div className="mb-14 text-center md:text-left">
-          <p className="text-[26px] leading-none">
-            <span className="font-bold">Pandawa</span> <span className="font-light">Furniture</span>
-          </p>
-          <span className="gold-rule mt-5 mx-auto md:mx-0" aria-hidden="true" />
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-12 md:gap-10 text-center md:text-left">
-          {/* About */}
+    <footer className="bg-forest text-cream border-t border-camel/45">
+      <div className="max-w-7xl mx-auto px-6 lg:px-10 py-12 lg:py-16">
+        <div className="grid gap-8 lg:grid-cols-3 lg:gap-14 text-center lg:text-left">
           <div>
-            <h2 className="eyebrow text-camel mb-4">{t('footer.about.title')}</h2>
-            {aboutLines.map((line, i) => (
-              <p key={i} className="text-cream/85 text-[15px] max-w-xs mx-auto md:mx-0">
-                {line}
-              </p>
-            ))}
+            <Link to="/" className="text-[26px] leading-none">
+              <span className="font-bold">Pandawa</span> <span className="font-light">Furniture</span>
+            </Link>
+            <span className="gold-rule my-5 mx-auto lg:mx-0" aria-hidden="true" />
+            <p>{t('footer.desc')}</p>
           </div>
-
-          {/* Contact */}
-          <div>
-            <h2 className="eyebrow text-camel mb-4">{t('footer.contactTitle')}</h2>
-            <ul className="space-y-2 text-[15px]">
-              <li>
-                <a
-                  {...whatsappLink}
-                  className="text-cream/85 hover:text-cream border-b border-transparent hover:border-camel transition-colors"
-                >
-                  WhatsApp +62 851-6862-8421 {!isHome && <span className="font-semibold text-cream">Zidane</span>}
-                </a>
-              </li>
-              {!isHome && (
-                <li>
-                  <a
-                    href="mailto:Yusavitocompanies@gmail.com"
-                    className="text-cream/85 hover:text-cream border-b border-transparent hover:border-camel transition-colors break-all"
-                  >
-                    Yusavitocompanies@gmail.com
-                  </a>
-                </li>
-              )}
-              <li className="text-cream/85 hover:text-cream">
-                <InstagramLink />
-              </li>
-            </ul>
-          </div>
-
-          {isHome ? (
-            <div>
-              <h2 className="eyebrow text-camel mb-4">{t('home.footer.shipping')}</h2>
-              <p className="text-cream/85 text-[15px] max-w-xs mx-auto md:mx-0">{t('home.footer.countries')}</p>
-            </div>
-          ) : (
-            <div>
-              <h2 className="eyebrow text-camel mb-4">{t('footer.warehouseTitle')}</h2>
-              <address className="not-italic text-cream/85 text-[15px] max-w-xs mx-auto md:mx-0">
-                Jln. Lingkar Selatan Kudus–Jepara Km 3,
-                <br />
-                Desa Pasuruhan Kidul, Kudus
-              </address>
-            </div>
-          )}
+          <ul className="space-y-2 lg:justify-self-center">
+            <li><a {...whatsappLink}>WhatsApp +62 851-6862-8421</a></li>
+            <li><a className="break-words" href="mailto:Yusavitocompanies@gmail.com">Yusavitocompanies@gmail.com</a></li>
+            <li><InstagramLink /></li>
+          </ul>
+          <p>{t('footer.shipping')}</p>
         </div>
-
-        <div className="mt-16 pt-8 border-t border-camel/30 text-center">
-          <Link className="inline-block mb-4 text-sm underline underline-offset-4" to="/privacy">
-            {t('privacy.title')}
-          </Link>
-          <p className="eyebrow !tracking-[0.14em] text-cream/70">
-            {isHome ? 'Pandawa Furniture, Kudus, Indonesia, 2026.' : t('footer.bottom')}
-          </p>
+        <div className="mt-10 pt-6 border-t border-camel/45 flex flex-col sm:flex-row-reverse justify-between items-center gap-3 text-sm text-center">
+          <Link className="underline underline-offset-4" to="/privacy">{t('privacy.title')}</Link>
+          <p>{t('footer.bottom')}</p>
         </div>
       </div>
     </footer>

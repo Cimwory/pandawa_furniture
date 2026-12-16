@@ -49,11 +49,10 @@ export function Production() {
       {/* Hero */}
       <section className="frame-inset relative w-full min-h-[min(78vh,760px)] flex items-center justify-center overflow-hidden text-cream">
         <ImageWithFallback src={productionHeroImg} alt="" className="absolute inset-0 w-full h-full object-cover" />
-        <div className="absolute inset-0 bg-espresso/70" />
-        <Reveal className="relative z-10 text-center px-10 pt-32 pb-24 max-w-4xl mx-auto">
-          <p className="eyebrow text-camel mb-6">{t('production.process.eyebrow')}</p>
+        <div className="absolute inset-0 overlay-espresso" />
+        <Reveal className="relative z-10 text-center px-10 py-24 max-w-4xl mx-auto">
           <h1 className="text-[clamp(44px,6vw,80px)] leading-[1.04] tracking-[-0.02em]">
-            <SplitTitle text={t('production.hero.title')} italic />
+            <SplitTitle text={t('production.hero.title')} />
           </h1>
           <span className="gold-rule mx-auto my-8" aria-hidden="true" />
           <p className="text-[17px] text-cream/90 max-w-2xl mx-auto">{t('production.hero.desc')}</p>
@@ -103,7 +102,7 @@ export function Production() {
             </ul>
           </Reveal>
           <Reveal delay={120} className="order-1 md:order-2">
-            <div className="arch aspect-[4/5] max-w-md mx-auto bg-cream">
+            <div className="overflow-hidden aspect-[4/5] max-w-md mx-auto bg-cream">
               <ImageWithFallback
                 src={image_08deb210930238d0b61573463464031a301d6be3}
                 alt="Artisan Craftsmanship Detail"
@@ -136,7 +135,7 @@ export function Production() {
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
             {shippingImages.map((img, i) => (
               <Reveal key={img.alt} delay={i * 90}>
-                <div className={`aspect-square overflow-hidden ${i % 2 === 1 ? 'arch' : ''}`}>
+                <div className="aspect-square overflow-hidden">
                   <ImageWithFallback src={img.src} alt={img.alt} className="w-full h-full object-cover" />
                 </div>
               </Reveal>
@@ -150,7 +149,6 @@ export function Production() {
         <div className="max-w-7xl mx-auto px-10 md:px-14">
           <SectionHeader
             tone="dark"
-            eyebrow={t('production.ordering.eyebrow')}
             title={t('production.ordering.title')}
             desc={t('production.ordering.desc')}
             className="mb-16 md:mb-20"

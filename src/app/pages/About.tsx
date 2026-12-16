@@ -12,7 +12,7 @@ export function About() {
     if (el) el.scrollIntoView({ behavior: 'smooth' });
   };
 
-  const heroTitle = `${t('about.hero.headlinePart1')} *${t('about.hero.headlineHighlight')}* ${t(
+  const heroTitle = `*${t('about.hero.headlinePart1')}* ${t('about.hero.headlineHighlight')} ${t(
     'about.hero.headlinePart2'
   )}`;
 
@@ -26,9 +26,8 @@ export function About() {
     <div>
       {/* Hero */}
       <section className="frame-inset bg-forest text-cream">
-        <div className="max-w-5xl mx-auto px-10 md:px-14 pt-40 pb-28 md:pt-48 md:pb-36 text-center">
+        <div className="max-w-5xl mx-auto px-10 md:px-14 py-24 md:py-32 text-center">
           <Reveal>
-            <p className="eyebrow text-camel mb-6">{t('about.hero.eyebrow')}</p>
             <h1 className="text-[clamp(40px,5vw,68px)] leading-[1.08] tracking-[-0.015em]">
               <SplitTitle text={heroTitle} />
             </h1>
@@ -37,7 +36,7 @@ export function About() {
               <button type="button" onClick={scrollToFoundation} className="btn btn-light">
                 {t('about.hero.btnPhilosophy')} <span aria-hidden="true">↓</span>
               </button>
-              <Link to="/production" className="btn btn-light">
+              <Link to="/production" className="btn btn-outline-light">
                 {t('about.hero.btnProcess')} <span aria-hidden="true">→</span>
               </Link>
             </div>
@@ -57,18 +56,16 @@ export function About() {
                   className="w-full h-full object-cover object-center"
                 />
               </div>
-              <figcaption className="eyebrow text-muted text-center mt-5">{t('about.hero.artisanName')}</figcaption>
             </figure>
           </Reveal>
 
           <Reveal delay={120} className="text-center md:text-left">
-            <p className="eyebrow text-muted mb-4">{t('about.hero.badge')}</p>
             <h2 className="text-[32px] md:text-[44px] leading-[1.1] text-espresso">
               <SplitTitle text={t('about.story.title')} />
             </h2>
             <span className="gold-rule mt-6 mb-8 mx-auto md:mx-0" aria-hidden="true" />
             <p className="text-espresso/90 mb-6">{t('about.hero.subtext')}</p>
-            <blockquote className="border-l border-camel pl-5 text-muted italic text-left">
+            <blockquote className="border-l border-camel pl-5 text-muted text-left">
               {t('about.hero.artisanQuote')}
             </blockquote>
           </Reveal>
@@ -97,7 +94,6 @@ export function About() {
         <div className="max-w-6xl mx-auto px-10 md:px-14">
           <SectionHeader
             tone="dark"
-            eyebrow={t('about.foundation.badge')}
             title={t('about.foundation.title')}
             desc={t('about.foundation.desc')}
             className="mb-16 md:mb-20"

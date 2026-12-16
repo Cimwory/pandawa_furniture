@@ -81,11 +81,6 @@ export function Products() {
     }
   };
 
-  const categoryLabel = (id: string) => {
-    const found = CATEGORIES.find((c) => c.id === id);
-    if (!found) return isId ? 'Produk' : 'Product';
-    return isId ? found.labelId : found.labelEn;
-  };
 
   // Plain text Category List
   const CategoryNavList = () => (
@@ -99,7 +94,7 @@ export function Products() {
                 type="button"
                 onClick={() => handleSelectCategory(cat.id)}
                 aria-current={isActive ? 'true' : undefined}
-                className={`text-left py-1.5 text-[15px] w-full transition-colors border-l-2 pl-3 ${
+                className={`text-left py-1.5 w-full transition-colors border-l-2 pl-3 ${
                   isActive
                     ? 'text-espresso font-semibold border-camel'
                     : 'text-muted border-transparent hover:text-espresso'
@@ -115,25 +110,10 @@ export function Products() {
   );
 
   return (
-    <div className="pt-[72px] md:pt-[84px] min-h-screen bg-cream">
+    <div className="min-h-screen bg-cream">
       {/* Page header */}
       <header className="border-b border-camel/40">
         <div className="max-w-7xl mx-auto px-6 lg:px-10 pt-14 pb-12 md:pt-20 md:pb-16 text-center">
-          <nav aria-label="Breadcrumb" className="eyebrow text-muted mb-6 flex items-center justify-center gap-2">
-            <Link to="/" className="hover:text-espresso transition-colors">
-              {isId ? 'Beranda' : 'Home'}
-            </Link>
-            <span aria-hidden="true">/</span>
-            <button type="button" onClick={() => handleSelectCategory('all')} className="eyebrow hover:text-espresso transition-colors">
-              {isId ? 'Produk' : 'Products'}
-            </button>
-            {activeCategory !== 'all' && (
-              <>
-                <span aria-hidden="true">/</span>
-                <span className="text-espresso">{activeTitle}</span>
-              </>
-            )}
-          </nav>
           <h1 className="text-[40px] md:text-[56px] leading-[1.05] text-espresso">
             <SplitTitle text={activeTitle} />
           </h1>
@@ -148,7 +128,7 @@ export function Products() {
             type="button"
             onClick={() => setMobileDrawerOpen(!mobileDrawerOpen)}
             aria-expanded={mobileDrawerOpen}
-            className="w-full flex items-center justify-between py-3 px-4 border border-camel rounded-[6px] text-espresso"
+            className="w-full flex items-center justify-between py-3 px-4 border border-camel rounded-[4px] text-espresso"
           >
             <span className="flex items-center gap-3">
               <span className="eyebrow text-muted">{isId ? 'Kategori' : 'Categories'}</span>
@@ -157,7 +137,7 @@ export function Products() {
             <ChevronDown size={16} className={`transition-transform duration-200 ${mobileDrawerOpen ? 'rotate-180' : ''}`} />
           </button>
           {mobileDrawerOpen && (
-            <div className="mt-2 p-4 border border-camel/50 rounded-[6px] bg-cream">
+            <div className="mt-2 p-4 border border-camel/50 rounded-[4px] bg-cream">
               <CategoryNavList />
             </div>
           )}
@@ -167,13 +147,14 @@ export function Products() {
           {/* Sidebar */}
           <aside className="hidden lg:block w-[22%] flex-shrink-0 pr-10 border-r border-camel/40">
             <div className="sticky top-32">
-              <h2 className="eyebrow text-muted mb-6">{isId ? 'Kategori' : 'Categories'}</h2>
+              <h2 className="text-[22px] mb-3"><SplitTitle text={isId ? 'Kategori' : 'Categories'} /></h2>
+              <span className="gold-rule mb-6" aria-hidden="true" />
               <CategoryNavList />
             </div>
           </aside>
 
           {/* Grid */}
-          <main className="flex-1 lg:pl-12">
+          <div className="flex-1 min-w-0 lg:pl-12">
             <div className="flex items-center justify-between pb-6 mb-10 border-b border-espresso/15 gap-4">
               <p className="text-[14px] text-muted">
                 {isId
@@ -191,7 +172,7 @@ export function Products() {
                     setSortBy(e.target.value as SortOption);
                     setCurrentPage(1);
                   }}
-                  className="text-[13px] text-espresso bg-transparent border border-camel rounded-[6px] px-3 py-2 focus:outline-none cursor-pointer"
+                  className="text-[13px] text-espresso bg-transparent border border-camel rounded-[4px] px-3 py-2 focus:outline-none cursor-pointer"
                 >
                   <option value="newest">{isId ? 'Urutkan terbaru' : 'Sort by newest'}</option>
                   <option value="name-az">{isId ? 'Nama, A sampai Z' : 'Name, A to Z'}</option>
@@ -216,11 +197,11 @@ export function Products() {
                         </span>
                       )}
                     </div>
-                    <p className="eyebrow text-muted !text-[11px] mb-1.5">{categoryLabel(product.category)}</p>
                     <h2 className="text-[17px] md:text-[20px] leading-snug text-espresso mb-3">
                       <SplitTitle text={product.name} />
                     </h2>
-                    <span className="text-link !text-[11px] md:!text-[12px]">
+                    <span className="gold-rule mb-3" aria-hidden="true" />
+                    <span className="text-link">
                       {isId ? 'Tanyakan' : 'Inquire'} <span aria-hidden="true">→</span>
                     </span>
                   </Link>
@@ -235,7 +216,7 @@ export function Products() {
             )}
 
             {totalPages > 1 && (
-              <nav aria-label="Pagination" className="flex items-center justify-center gap-2 mt-16 pt-8 border-t border-espresso/15">
+              <nav aria-label="Pagination" className="flex items-center justify-center flex-wrap gap-2 mt-16 pt-8 border-t border-espresso/15">
                 <button
                   type="button"
                   onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
@@ -250,7 +231,7 @@ export function Products() {
                     type="button"
                     onClick={() => setCurrentPage(page)}
                     aria-current={currentPage === page ? 'page' : undefined}
-                    className={`w-9 h-9 rounded-[6px] text-[13px] border transition-colors ${
+                    className={`w-9 h-9 rounded-[4px] border transition-colors ${
                       currentPage === page
                         ? 'bg-espresso text-cream border-espresso'
                         : 'text-espresso border-camel/60 hover:bg-camel'
@@ -269,14 +250,14 @@ export function Products() {
                 </button>
               </nav>
             )}
-          </main>
+          </div>
         </div>
       </div>
 
       {/* Floating WhatsApp button */}
       <a
         {...whatsappLink}
-        className="fixed bottom-6 right-6 z-40 w-14 h-14 rounded-[6px] bg-espresso text-cream border border-camel flex items-center justify-center hover:bg-forest transition-colors duration-200"
+        className="fixed bottom-6 right-6 z-40 w-14 h-14 rounded-[4px] bg-espresso text-cream border border-camel flex items-center justify-center hover:bg-forest transition-colors duration-200"
         aria-label="Chat with Pandawa Furniture on WhatsApp"
       >
         <MessageCircle size={24} strokeWidth={1.6} />
