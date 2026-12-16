@@ -17,6 +17,7 @@ function figmaAssetResolver() {
 }
 
 export default defineConfig({
+  build: { manifest: true },
   // next/image uses its default context when served by Vite.
   define: { 'process.env.__NEXT_IMAGE_OPTS': 'undefined' },
   plugins: [

@@ -100,7 +100,7 @@ const DriftWall = ({
   const [activeId, setActiveId] = useState<string | null>(null);
   const activeIdRef = useRef<string | null>(null);
   // Render the static gallery until the browser can check the motion preference.
-  const [reduced, setReduced] = useState(() => reducedFallback != null || prefersReducedMotion());
+  const [reduced, setReduced] = useState(true);
   const showFallback = reduced && reducedFallback != null;
 
   useEffect(() => {
@@ -271,7 +271,7 @@ const DriftWall = ({
   const renderTile = (item: DriftWallItem, id: string, colIndex: number) => {
     const inner = (
       <span className="drift-wall__inner">
-        {item.content ?? <img src={item.image} alt={item.title ?? ''} decoding="async" draggable={false} />}
+        {item.content ?? <img src={item.image} alt={item.title ?? ''} loading="lazy" decoding="async" draggable={false} />}
         <span className="drift-wall__overlay" aria-hidden="true" />
       </span>
     );

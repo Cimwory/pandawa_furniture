@@ -1,4 +1,4 @@
-import DriftWall, { type DriftWallItem } from './DriftWall';
+import DriftWall from './DriftWall';
 import './DriftWall.css';
 
 
@@ -28,29 +28,29 @@ import img22 from '../../assets/water sink/abbc1bbd-c466-4ce6-8d15-6de8fedae365.
 import img23 from '../../assets/water sink/f074e6f2-a389-4b73-8f0e-dfe8252a78ae.jpg';
 
 export const showcaseImages = [
-  { image: img1, alt: 'Cabinet 1' },
-  { image: img2, alt: 'Cabinet 2' },
-  { image: img3, alt: 'Cabinet 3' },
-  { image: img4, alt: 'Cabinet 4' },
-  { image: img5, alt: 'Chair 5' },
-  { image: img6, alt: 'Chair 6' },
-  { image: img7, alt: 'Chair 7' },
-  { image: img8, alt: 'Chair 8' },
-  { image: img9, alt: 'Chair 9' },
-  { image: img10, alt: 'Chair 10' },
-  { image: img11, alt: 'Chair 11' },
-  { image: img12, alt: 'Dressoir 12' },
-  { image: img13, alt: 'Dressoir 13' },
-  { image: img14, alt: 'Dressoir 14' },
-  { image: img15, alt: 'Dressoir 15' },
-  { image: img16, alt: 'Dressoir 16' },
-  { image: img17, alt: 'Dressoir 17' },
-  { image: img18, alt: 'Water sink 18' },
-  { image: img19, alt: 'Water sink 19' },
-  { image: img20, alt: 'Water sink 20' },
-  { image: img21, alt: 'Water sink 21' },
-  { image: img22, alt: 'Water sink 22' },
-  { image: img23, alt: 'Water sink 23' },
+  { image: img1, title: 'Cabinet 1' },
+  { image: img2, title: 'Cabinet 2' },
+  { image: img3, title: 'Cabinet 3' },
+  { image: img4, title: 'Cabinet 4' },
+  { image: img5, title: 'Chair 5' },
+  { image: img6, title: 'Chair 6' },
+  { image: img7, title: 'Chair 7' },
+  { image: img8, title: 'Chair 8' },
+  { image: img9, title: 'Chair 9' },
+  { image: img10, title: 'Chair 10' },
+  { image: img11, title: 'Chair 11' },
+  { image: img12, title: 'Dressoir 12' },
+  { image: img13, title: 'Dressoir 13' },
+  { image: img14, title: 'Dressoir 14' },
+  { image: img15, title: 'Dressoir 15' },
+  { image: img16, title: 'Dressoir 16' },
+  { image: img17, title: 'Dressoir 17' },
+  { image: img18, title: 'Water sink 18' },
+  { image: img19, title: 'Water sink 19' },
+  { image: img20, title: 'Water sink 20' },
+  { image: img21, title: 'Water sink 21' },
+  { image: img22, title: 'Water sink 22' },
+  { image: img23, title: 'Water sink 23' },
 ];
 
 import { useTranslation } from 'react-i18next';
@@ -61,24 +61,17 @@ import { SectionHeader } from './catalogue';
  * columns at different depths and speeds, soft faded edges, pointer parallax),
  * set on cream with the catalogue header.
  */
-export function VisualShowcase({ title, description, items = showcaseImages, reducedFallback }: {
-  title?: string;
-  description?: string;
-  items?: DriftWallItem[];
-  reducedFallback?: React.ReactNode;
-}) {
+export function VisualShowcase() {
   const { t } = useTranslation();
-  const displayTitle = title || t('showcase.title');
 
   return (
     <section className="w-full relative bg-cream py-section-gap-mobile md:py-section-gap-desktop overflow-hidden border-y border-camel/40">
       <div className="relative z-10 px-6 lg:px-10 mb-12 md:mb-16">
-        <SectionHeader title={displayTitle} desc={description} />
+        <SectionHeader title={t('showcase.title')} />
       </div>
-      <div className={`gallery-frame w-full h-[600px] md:h-[800px] relative ${reducedFallback ? 'motion-reduce:!h-auto' : ''}`}>
+      <div className="gallery-frame w-full h-[600px] md:h-[800px] relative">
         <DriftWall
-          items={items}
-          reducedFallback={reducedFallback}
+          items={showcaseImages}
           direction="up"
           speed={0.7}
           columns={7}

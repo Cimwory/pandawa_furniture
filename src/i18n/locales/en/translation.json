@@ -46,116 +46,47 @@
     }
   },
   "home": {
-    "galleryDescription": "Every piece here was made in our workshop.",
-    "process": {
-      "heading": "*We show you* the whole job.",
-      "houses": {
-        "title": "Old houses",
-        "caption": "Teak boards from old Javanese houses, nails and paint still on."
-      },
-      "sorting": {
-        "title": "Sorting",
-        "caption": "We keep the good boards and the carved pieces worth saving."
-      },
-      "joinery": {
-        "title": "Joinery",
-        "caption": "Our craftsmen join the frames by hand."
-      },
-      "sanding": {
-        "title": "Sanding",
-        "caption": "We sand every surface before we apply the finish."
-      },
-      "unfinished": {
-        "title": "Before finishing",
-        "caption": "This is the cabinet before we oil it. You can ask for photos at this stage."
-      },
-      "loading": {
-        "title": "Loading",
-        "caption": "Our team wraps the furniture and loads the container in Kudus."
-      },
-      "arrival": {
-        "title": "Arrival",
-        "caption": "Here’s the furniture coming out of the container."
-      }
+    "shipping": {
+      "title": "*Shipped* around the world",
+      "destinations": [
+        "U.S.",
+        "U.K.",
+        "Spain",
+        "Netherlands",
+        "Belgium",
+        "Taiwan",
+        "Mauritius",
+        "India",
+        "And more"
+      ]
     },
     "proof": {
-      "workshop": "Family workshop in Kudus for 20 years",
-      "shipping": "Shipped to 8 countries",
+      "dedication": "20 years dedicated",
+      "quality": "Export quality",
       "drawing": "Made to your drawing"
     },
     "hero": {
-      "title": "*Reclaimed teak* furniture, made to your drawings in Kudus.",
-      "desc": "We make sideboards, dressers, cabinets and tables for importers, shops and interior designers. We use old teak from Java. Our team finishes and packs each order in Kudus.",
+      "title": "*Consult your teak furniture design* for your business or home with Pandawa Furniture.",
+      "desc": "We supply furniture for stores and businesses, especially in recycled teak and natural stone sinks. We can also make pieces for your bedroom, living room, indoor, outdoor or even your office.",
       "chat": "Send your design on WhatsApp",
-      "process": "See how we work",
-      "previous": "Previous photo",
-      "next": "Next photo"
-    },
-    "collection": {
-      "title": "What we make",
-      "sideboards": {
-        "title": "Sideboards and dressers",
-        "description": "Any length, any number of drawers."
-      },
-      "cabinets": {
-        "title": "Cabinets and storage",
-        "description": "Built to the size of your room."
-      },
-      "sinks": {
-        "title": "Stone sinks",
-        "description": "River stone, onyx, marble and petrified wood."
-      },
-      "note": "We make everything to order. Send a drawing or a photo and we’ll tell you what it takes."
-    },
-    "ordering": {
-      "title": "How ordering works",
-      "steps": [
-        "Send us a drawing or a photo, or pick a piece from our catalogue.",
-        "We reply with a quote.",
-        "You pay a 50% deposit and production starts.",
-        "We send you photos as we build your furniture.",
-        "You pay the balance before loading, then we ship."
-      ],
-      "note": "Terms are negotiable for repeat buyers."
+      "years": "20+ years",
+      "dedicated": "Dedicated",
+      "countries": "Countries shipped"
     },
     "cta": {
       "title": "*Tell us* what you need to build.",
       "description": "Send a drawing, a photo or just the size you need. We usually reply on WhatsApp the same day.",
       "button": "Chat on WhatsApp",
-      "contact": "Or <email>email us</email>. Follow the workshop on Instagram <instagram>@homepandawa</instagram>."
+      "email": "Email us"
     },
     "sinks": {
-      "title": "Stone sinks",
-      "description": "Our partners in Tulungagung, East Java, make sinks from river stone, onyx and marble. They cut and polish each sink by hand. No two are exactly alike. We can build a teak vanity to fit your sink here in Kudus."
+      "title": "Stone sinks"
     }
   },
   "showcase": {
     "title": "*Glimpse* of Our Art"
   },
   "about": {
-    "hero": {
-      "headlinePart1": "Two Decades of Honoring",
-      "headlineHighlight": "Timeless Beauty",
-      "headlinePart2": "in Natural Teak.",
-      "subtext": "Rooted in the legendary woodcarving and furniture heartland of Kudus, Pandawa Furniture carries forward generations of artisan woodworking mastery. Every dining table, slatted credenza, and lounge chair is handcrafted from choice teak timber, assembled through traditional mortise and tenon joints without nails, and perfected with natural botanical oils.",
-      "pillars": {
-        "woodSource": "WOOD TYPE",
-        "woodSourceVal": "Perhutani Teak",
-        "woodSourceSub": "Responsible Forestry",
-        "construction": "CONSTRUCTION",
-        "constructionVal": "Mortise & Tenon",
-        "constructionSub": "Timeless Strength",
-        "finishing": "FINISHING",
-        "finishingVal": "Botanical Oils",
-        "finishingSub": "Safe & Natural"
-      },
-      "btnPhilosophy": "Explore Our Philosophy",
-      "btnProcess": "Crafting Process",
-      "artisanName": "Mr. Alex, Owner of Pandawa Furniture",
-      "artisanExp": "Two Decades of Craftsmanship",
-      "artisanBadge": "Kudus Craft Dedication",
-      "artisanQuote": "\"Every grain of teak carries its own soul and character. Our calling is to patiently nurture it into a living heirloom that graces your home for generations.\""
-    },
     "stats": {
       "experience": "20+ Years of Craftsmanship",
       "wood": "90% Export",
@@ -184,7 +115,10 @@
       "quote": "Our mission is to bridge the gap between ancient Indonesian woodworking <span class=\"font-semibold text-camel\">heritage</span> and <span class=\"font-semibold text-camel\">modern</span>, conscious living. We craft heirloom pieces not just for today, but for generations, ensuring every cut <span class=\"font-semibold text-camel\">respects the earth</span>."
     },
     "story": {
-      "title": "*Pandawa* Story"
+      "title": "*Pandawa* Story",
+      "owner": "Mr. Alex, Owner of Pandawa Furniture",
+      "text": "Rooted in the woodcarving and furniture heartland of Kudus, Pandawa Furniture carries forward generations of woodworking. Every dining table, slatted credenza and lounge chair is made by hand from choice teak timber and finished with natural oils.",
+      "quote": "\"Every grain of teak carries its own character. Our job is to turn it into a piece your home can keep for a long time.\""
     }
   },
   "products": {
@@ -218,10 +152,10 @@
       "teakGrade": "TEAK GRADE",
       "heartwoodA": "HEARTWOOD A",
       "joineryMethod": "JOINERY METHOD",
-      "zeroNail": "ZERO-NAIL",
       "polishAgent": "POLISH AGENT",
       "organicBeeswax": "ORGANIC BEESWAX",
-      "customOrderSpec": "CUSTOM ORDER SPEC →"
+      "customOrderSpec": "CUSTOM ORDER SPEC →",
+      "joineryType": "Mortise & Tenon"
     },
     "card": {
       "badge": "Pandawa Craft",

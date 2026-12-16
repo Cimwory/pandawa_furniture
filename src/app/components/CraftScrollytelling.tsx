@@ -63,21 +63,19 @@ const CHAPTERS: Chapter[] = [
     tag: 'STRUCTURAL JOINERY',
     titleEn: 'Mortise & Tenon Architectural Joinery',
     titleId: 'Konstruksi Purus & Lubang Tradisional',
-    descEn: 'Pure zero-nail architectural joinery. Master artisans hand-chisel interlocking tenons with sub-millimeter tolerances, allowing natural wood expansion while maintaining unbreakable load integrity.',
-    descId: 'Struktur murni tanpa paku besi. Pengrajin ahli memahat sambungan purus & lubang dengan toleransi sub-milimeter, memberi ruang muai-susut alami dengan kekuatan beban kokoh.',
+    descEn: 'Our craftsmen cut the tenon to fit the mortise and join the frame by hand.',
+    descId: 'Perajin kami membentuk purus agar pas dengan lubangnya, lalu merakit rangka dengan tangan.',
     accent: '#4A5E3D', // Deep Olive
     accentRgb: '74, 94, 61',
     image: joineryImg,
     specs: [
       { labelEn: 'INTERLOCK METHOD', labelId: 'METODE SAMBUNGAN', val: 'MORTISE & TENON' },
-      { labelEn: 'NAIL DEPENDENCY', labelId: 'KETERGANTUNGAN PAKU', val: '0% (ALL WOOD DOWEL)' },
       { labelEn: 'STRUCTURAL TOLERANCE', labelId: 'TOLERANSI STRUKTUR', val: '< 0.35 MM' }
     ],
     codeSnippet: {
       phase: 'architectural_joinery',
       technique: 'traditional_purus_lubang',
       tolerance: '< 0.35mm precision',
-      sustainability: 'zero_metal_hardware',
       durability: 'seismic_shock_resistant'
     }
   },

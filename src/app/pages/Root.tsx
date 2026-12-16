@@ -10,9 +10,9 @@ import { Footer } from '../components/Footer';
 function ProofBar() {
   const { t } = useTranslation();
   return (
-    <ul className="proof-bar bg-forest text-cream flex flex-wrap justify-center items-center gap-x-3 gap-y-1 px-2 py-1.5 text-center text-xs leading-4 lg:gap-x-10 lg:text-sm">
-      <li>{t('home.proof.workshop')}</li>
-      <li>{t('home.proof.shipping')}</li>
+    <ul className="proof-bar bg-forest text-cream grid grid-cols-[auto_auto] md:flex justify-center items-center gap-x-3 sm:gap-x-6 lg:gap-x-10 gap-y-1 px-2 py-1.5 text-center font-sans text-[11px] uppercase leading-4">
+      <li>{t('home.proof.dedication')}</li>
+      <li>{t('home.proof.quality')}</li>
       <li>{t('home.proof.drawing')}</li>
       <li>
         <a {...whatsappLink}

@@ -1,4 +1,4 @@
-import { Link } from 'react-router';
+import { Photo } from '../components/WorkshopPhoto';
 import { useTranslation } from 'react-i18next';
 import artisanImg from '../assets/d455cb17ae1190210b91ca432cd6a6d574f3963a.png';
 import { VisualShowcase } from '../components/VisualShowcase';
@@ -6,15 +6,6 @@ import { Reveal, SectionHeader, SplitTitle } from '../components/catalogue';
 
 export function About() {
   const { t } = useTranslation();
-
-  const scrollToFoundation = () => {
-    const el = document.getElementById('foundation-section');
-    if (el) el.scrollIntoView({ behavior: 'smooth' });
-  };
-
-  const heroTitle = `*${t('about.hero.headlinePart1')}* ${t('about.hero.headlineHighlight')} ${t(
-    'about.hero.headlinePart2'
-  )}`;
 
   const pillars = [1, 2, 3].map((n) => ({
     n: `0${n}`,
@@ -24,51 +15,26 @@ export function About() {
 
   return (
     <div>
-      {/* Hero */}
-      <section className="frame-inset bg-forest text-cream">
-        <div className="max-w-5xl mx-auto px-10 md:px-14 py-24 md:py-32 text-center">
-          <Reveal>
-            <h1 className="text-[clamp(40px,5vw,68px)] leading-[1.08] tracking-[-0.015em]">
-              <SplitTitle text={heroTitle} />
-            </h1>
-            <span className="gold-rule mx-auto mt-8 mb-10" aria-hidden="true" />
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <button type="button" onClick={scrollToFoundation} className="btn btn-light">
-                {t('about.hero.btnPhilosophy')} <span aria-hidden="true">↓</span>
-              </button>
-              <Link to="/production" className="btn btn-outline-light">
-                {t('about.hero.btnProcess')} <span aria-hidden="true">→</span>
-              </Link>
+      <section aria-labelledby="story-heading" className="frame-inset bg-forest text-cream">
+        <Photo name="oldwood-pile" sizes="100vw" eager />
+        <div className="absolute inset-0 overlay-forest" />
+        <div className="relative max-w-6xl mx-auto px-10 lg:px-14 py-16 lg:py-24 grid md:grid-cols-2 gap-10 lg:gap-20 items-center">
+          <figure className="w-full max-w-md mx-auto">
+            <div className="arch aspect-[4/5]">
+              <img src={artisanImg} alt="Mr. Alex, owner of Pandawa Furniture" className="w-full h-full object-cover" />
             </div>
-          </Reveal>
-        </div>
-      </section>
-
-      {/* Story */}
-      <section className="bg-cream py-section-gap-mobile md:py-section-gap-desktop">
-        <div className="max-w-6xl mx-auto px-6 lg:px-10 grid grid-cols-1 md:grid-cols-2 gap-14 lg:gap-24 items-center">
-          <Reveal>
-            <figure className="max-w-md mx-auto">
-              <div className="arch aspect-[4/5] bg-beige">
-                <img
-                  src={artisanImg}
-                  alt="Pak Alex / Mr. Alex - Owner of Pandawa Furniture Workshop"
-                  className="w-full h-full object-cover object-center"
-                />
-              </div>
-            </figure>
-          </Reveal>
-
-          <Reveal delay={120} className="text-center md:text-left">
-            <h2 className="text-[32px] md:text-[44px] leading-[1.1] text-espresso">
+            <figcaption className="eyebrow text-center mt-5">{t('about.story.owner')}</figcaption>
+          </figure>
+          <div className="max-w-lg mx-auto">
+            <h1 id="story-heading" className="text-[clamp(36px,4.5vw,60px)] leading-[1.08]">
               <SplitTitle text={t('about.story.title')} />
-            </h2>
-            <span className="gold-rule mt-6 mb-8 mx-auto md:mx-0" aria-hidden="true" />
-            <p className="text-espresso/90 mb-6">{t('about.hero.subtext')}</p>
-            <blockquote className="border-l border-camel pl-5 text-muted text-left">
-              {t('about.hero.artisanQuote')}
+            </h1>
+            <span className="gold-rule mt-6 mb-8" aria-hidden="true" />
+            <p className="mb-7">{t('about.story.text')}</p>
+            <blockquote className="border-l border-camel pl-5 font-light text-xl lg:text-2xl leading-snug">
+              {t('about.story.quote')}
             </blockquote>
-          </Reveal>
+          </div>
         </div>
       </section>
 

@@ -12,10 +12,16 @@ const server = await createServer({
 try {
   const { render } = await server.ssrLoadModule('/src/prerender.tsx');
   const shell = await readFile('dist/index.html', 'utf8');
+  const manifest = JSON.parse(await readFile('dist/.vite/manifest.json', 'utf8'));
   await writeFile('dist/app.html', shell);
   await mkdir('dist/privacy', { recursive: true });
   for (const path of ['/', '/privacy']) {
-    const html = render(path, shell);
+    // Vite's development SSR loader returns source paths for imported gallery photos.
+    const html = render(path, shell).replace(/src="\/(src\/assets\/[^"]+)"/g, (_, src) => {
+      const asset = manifest[decodeURIComponent(src)];
+      assert.ok(asset, `Missing production asset for ${src}`);
+      return `src="/${asset.file}"`;
+    });
     assert.equal(html.match(/<h1\b/g)?.length, 1, `Expected one H1 on ${path}`);
     assert.match(html, /<a [^>]*href="\/privacy"/);
     const links = html.match(/<a [^>]*href="https:\/\/wa\.me\/[^>]+>/g) ?? [];
