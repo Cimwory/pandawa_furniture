@@ -43,9 +43,7 @@ function WorkshopHero() {
   );
 }
 
-const sinkPhotos: PhotoName[] = ['sink-raw', 'sink-carving', 'sink-yard'];
-const hasDetail = '/public/photos/sink-detail.jpg' in import.meta.glob('/public/photos/sink-*.jpg', { query: '?url' });
-if (hasDetail) sinkPhotos.push('sink-detail');
+const sinkPhotos: PhotoName[] = ['sink-raw', 'sink-carving', 'sink-yard', 'sink-detail'];
 
 function StoneSinks() {
   const { t } = useTranslation();
@@ -53,12 +51,10 @@ function StoneSinks() {
     <section className="bg-beige py-section-gap-mobile md:py-section-gap-desktop">
       <div className="max-w-7xl mx-auto px-6 lg:px-10">
         <SectionHeader title={t('home.sinks.title')} className="mb-12" />
-        <div className={`grid grid-cols-2 gap-3 md:gap-6 ${hasDetail ? 'md:grid-cols-4' : 'md:grid-cols-3'}`}>
+        <div className="grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-6">
           {sinkPhotos.map(name => (
             <div key={name} className="relative aspect-[3/4]">
-              <Photo name={name} sizes={hasDetail
-                ? '(min-width: 1280px) 282px, (min-width: 768px) calc(25vw - 30px), calc(50vw - 30px)'
-                : '(min-width: 1280px) 384px, (min-width: 768px) calc(33.33vw - 32px), calc(50vw - 30px)'} />
+              <Photo name={name} sizes="(min-width: 1280px) 282px, (min-width: 1024px) calc(25vw - 38px), (min-width: 768px) calc(25vw - 30px), calc(50vw - 30px)" />
             </div>
           ))}
         </div>

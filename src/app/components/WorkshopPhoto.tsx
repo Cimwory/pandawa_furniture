@@ -26,7 +26,7 @@ const photos = {
   'sink-raw': ['A pile of raw river stones before carving.', '50% 52%'],
   'sink-carving': ['A stone craftsman shapes a rectangular sink by hand in Tulungagung.', '48% 54%'],
   'sink-yard': ['Rows of finished natural stone sinks in the stone yard.', '50% 60%'],
-  'sink-detail': ['Close-up of a natural stone sink.', '50% 50%'],
+  'sink-detail': ['A round cream stone sink with a polished rim and a rough, gold-veined exterior.', '50% 65%'],
 } as const;
 
 export type PhotoName = keyof typeof photos;
