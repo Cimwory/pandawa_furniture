@@ -23,13 +23,6 @@ interface Chapter {
     labelId: string;
     val: string;
   }[];
-  codeSnippet: {
-    phase: string;
-    technique: string;
-    tolerance: string;
-    sustainability: string;
-    durability: string;
-  };
 }
 
 const CHAPTERS: Chapter[] = [
@@ -39,23 +32,14 @@ const CHAPTERS: Chapter[] = [
     tag: 'SOURCE SELECTION',
     titleEn: 'Aged Teak Timber Selection',
     titleId: 'Seleksi Kayu Jati Tua Berkualitas',
-    descEn: 'Only reclaimed heartwood teak aged 30+ years is ethically harvested. Kiln-dried to an exact 10-12% equilibrium moisture content to guarantee generational dimensional stability.',
-    descId: 'Hanya kayu jati tua berusia 30+ tahun yang dipilih secara etis. Dikeringkan oven hingga kadar air presisi 10-12% guna menjamin stabilitas dimensi antargenerasi.',
+    descEn: 'We select teak boards from old houses and buildings in Java.',
+    descId: 'Kami memilih papan jati dari rumah dan bangunan lama di Jawa.',
     accent: '#BE733D', // Terracotta
     accentRgb: '190, 115, 61',
     image: timberImg,
     specs: [
-      { labelEn: 'MOISTURE RATIO', labelId: 'KADAR AIR', val: '10.8% KILN-DRIED' },
-      { labelEn: 'TIMBER ORIGIN', labelId: 'ASAL KAYU', val: 'CENTRAL JAVA TEAK' },
-      { labelEn: 'HEARTWOOD PURITY', labelId: 'KEMURNIAN KAYU', val: 'GRADE-A SOLID' }
-    ],
-    codeSnippet: {
-      phase: 'timber_selection',
-      technique: 'kiln_dried_equilibrium',
-      tolerance: '±0.5% moisture',
-      sustainability: 'verified_reclaimed_teak',
-      durability: 'enduring_patina'
-    }
+      { labelEn: 'TIMBER ORIGIN', labelId: 'ASAL KAYU', val: 'JAVA' },
+    ]
   },
   {
     id: 'joinery',
@@ -70,14 +54,7 @@ const CHAPTERS: Chapter[] = [
     image: joineryImg,
     specs: [
       { labelEn: 'INTERLOCK METHOD', labelId: 'METODE SAMBUNGAN', val: 'MORTISE & TENON' },
-      { labelEn: 'STRUCTURAL TOLERANCE', labelId: 'TOLERANSI STRUKTUR', val: '< 0.35 MM' }
-    ],
-    codeSnippet: {
-      phase: 'architectural_joinery',
-      technique: 'traditional_purus_lubang',
-      tolerance: '< 0.35mm precision',
-      durability: 'seismic_shock_resistant'
-    }
+    ]
   },
   {
     id: 'carving',
@@ -85,47 +62,29 @@ const CHAPTERS: Chapter[] = [
     tag: 'ARTISANAL SCULPTING',
     titleEn: 'Master Hand-Carving & Contouring',
     titleId: 'Pahat Seni Tangan Pengrajin Kudus',
-    descEn: 'Sculptural organic ergonomics carved entirely by hand. Kudus artisans with generations of lineage bring warmth and fluid curves to every surface, transforming rigid timber into living art.',
-    descId: 'Ergonomi organik skulptural yang dipahat sepenuhnya dengan tangan. Pengrajin Kudus turun-temurun menghadirkan kehangatan lekuk dinamis, mengubah balok kaku menjadi mahakarya.',
+    descEn: 'Local craftsmen carve the wood by hand.',
+    descId: 'Perajin setempat mengukir kayu dengan tangan.',
     accent: '#483124', // Cocoa Brown
     accentRgb: '72, 49, 36',
     image: carvingImg,
     specs: [
-      { labelEn: 'CARVING HERITAGE', labelId: 'WARISAN PAHAT', val: 'KUDUS ARTISAN GUILD' },
       { labelEn: 'SURFACE DETAIL', labelId: 'DETAIL PERMUKAAN', val: 'ORGANIC TACTILE RELIEF' },
-      { labelEn: 'EXECUTION TIME', labelId: 'WAKTU PENGERJAAN', val: '48+ HOURS / PIECE' }
-    ],
-    codeSnippet: {
-      phase: 'artisanal_carving',
-      technique: 'hand_chiseled_relief',
-      tolerance: 'human_tactile_mastery',
-      sustainability: 'heritage_preservation',
-      durability: 'timeless_aesthetic'
-    }
+    ]
   },
   {
     id: 'finish',
     number: '04',
-    tag: 'HEIRLOOM FINISHING',
-    titleEn: 'Organic Natural Oil & Beeswax Polish',
-    titleId: 'Finishing Minyak Alami & Lilin Lebah',
-    descEn: 'Non-toxic, hand-rubbed botanical oils permeate deep into the wood pores. Sealed with organic beeswax to enhance natural golden-brown chatoyancy while remaining breathable and silky to touch.',
-    descId: 'Minyak nabati alami tanpa zat kimia diusapkan manual meresap ke dalam pori kayu. Dilapisi lilin lebah organik untuk menonjolkan kilau urat jati alami yang bernapas dan halus.',
+    tag: 'FINISHING',
+    titleEn: 'Natural oil finish',
+    titleId: 'Finishing minyak alami',
+    descEn: 'We sand the teak before applying natural oil to bring out the grain.',
+    descId: 'Kami mengamplas jati lalu mengoleskan minyak alami agar serat kayu terlihat jelas.',
     accent: '#BE733D', // Terracotta Gold
     accentRgb: '190, 115, 61',
     image: finishImg,
     specs: [
-      { labelEn: 'FINISHING AGENT', labelId: 'BAHAN FINISHING', val: 'PURE NATURAL TEAK OIL' },
-      { labelEn: 'VOC EMISSION', labelId: 'EMISI KIMIA (VOC)', val: '0.00% NON-TOXIC' },
-      { labelEn: 'SURFACE FEEL', labelId: 'SENTUHAN TEKSTUR', val: 'MATTE SATIN SILK' }
-    ],
-    codeSnippet: {
-      phase: 'heirloom_finishing',
-      technique: 'hand_buffed_beeswax',
-      tolerance: 'food_safe_contact',
-      sustainability: 'bio_degradable_botanical',
-      durability: 'self_healing_patina'
-    }
+      { labelEn: 'FINISHING AGENT', labelId: 'BAHAN FINISHING', val: 'NATURAL OIL' },
+    ]
   }
 ];
 
@@ -204,7 +163,7 @@ export function CraftScrollytelling() {
               style={{ backgroundColor: currentChapter.accent }}
             />
             <span className="font-mono text-xs md:text-sm tracking-widest text-[#FDFBF6]/70 uppercase">
-              {isId ? 'PROSES KRIYA JATI' : 'ARTISANAL CRAFT JOURNEY'}
+              {isId ? 'PROSES KRIYA JATI' : 'HOW WE MAKE FURNITURE'}
             </span>
             <span className="hidden sm:inline text-xs text-[#FDFBF6]/30 font-mono">/</span>
             <span className="hidden sm:inline font-mono text-xs text-[#FDFBF6]/50">
@@ -337,7 +296,7 @@ export function CraftScrollytelling() {
                   <span className="text-brand-terracotta font-bold text-xs mt-0.5">•</span>
                   <div>
                     <span className="text-[#FDFBF6]/50 block text-[10px] uppercase font-medium">Karakter Kayu</span>
-                    <span className="text-white font-medium">Jati Pilihan Perhutani, Kadar Air Terjaga</span>
+                    <span className="text-white font-medium">Jati pilihan dari Jawa</span>
                   </div>
                 </div>
 
@@ -361,8 +320,8 @@ export function CraftScrollytelling() {
               <span className="material-symbols-outlined text-amber-400 text-sm mt-0.5">spa</span>
               <p className="text-[11px]">
                 {isId
-                  ? 'Gulir ke bawah perlahan untuk melihat transformasi balok kayu jati menjadi furniture mahakarya.'
-                  : 'Scroll smoothly to observe the transformation of raw teak into heirloom craftsmanship.'}
+                  ? 'Gulir untuk melihat cara kami membuat furnitur jati.'
+                  : 'Scroll to see how we make teak furniture.'}
               </p>
             </div>
           </div>

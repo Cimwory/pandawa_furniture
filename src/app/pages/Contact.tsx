@@ -1,3 +1,4 @@
+import { AssetPhoto } from '../components/WorkshopPhoto';
 import { whatsappLink } from '../whatsapp';
 import { useTranslation } from 'react-i18next';
 import { MessageCircle, Mail } from 'lucide-react';
@@ -12,7 +13,7 @@ export function Contact() {
     <div>
       {/* Hero */}
       <section className="frame-inset relative w-full min-h-[min(72vh,700px)] flex items-center justify-center overflow-hidden text-cream">
-        <img src={contactHeroImg} alt="" className="absolute inset-0 w-full h-full object-cover" />
+        <AssetPhoto src={contactHeroImg} alt="" sizes="100vw" eager />
         <div className="absolute inset-0 overlay-forest" />
         <Reveal className="relative z-10 text-center px-10 py-24 max-w-4xl mx-auto">
           <h1 className="text-[clamp(44px,6vw,80px)] leading-[1.04] tracking-[-0.02em]">
@@ -90,7 +91,7 @@ export function Contact() {
             <h3 className="text-[22px] mb-4"><SplitTitle text={t('contact.info.location')} /></h3>
             <span className="gold-rule mx-auto mb-5" aria-hidden="true" />
             <address className="not-italic text-espresso">
-              Jln. Lingkar Selatan Kudus–Jepara Km 3,
+              Jln. Lingkar Selatan Kudus-Jepara Km 3,
               <br />
               Desa Pasuruhan Kidul, Kudus
             </address>

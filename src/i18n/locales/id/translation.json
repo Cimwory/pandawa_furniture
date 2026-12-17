@@ -88,12 +88,12 @@
   },
   "about": {
     "stats": {
-      "experience": "20+ Tahun Pengalaman Kriya",
-      "wood": "90% Ekspor",
+      "experience": "Tahun membuat furnitur",
       "shipped": "Karya Mebel Terkirim",
       "artisans": "Pengrajin Ahli Kudus",
-      "furniture": "Empu Kriya Berpengalaman",
-      "eyebrow": "Sekilas Angka"
+      "furniture": "Furnitur jati buatan tangan",
+      "eyebrow": "Sekilas Angka",
+      "countries": "Negara tujuan pengiriman"
     },
     "foundation": {
       "title": "*Fondasi* Kami",
@@ -105,14 +105,14 @@
     },
     "pillar2": {
       "title": "Kayu Jati Reklamasi & Pilihan",
-      "desc": "Kami berkomitmen pada keberlanjutan dengan menggunakan kayu jati daur ulang dan jati pilihan berkualitas, menjaga kelestarian alam dan menjunjung kriya kayu yang bertanggung jawab."
+      "desc": "Kami memakai jati pilihan dan papan jati dari rumah dan bangunan lama di Jawa."
     },
     "pillar3": {
       "title": "Keistimewaan Kayu Jati Alami",
-      "desc": "Kayu jati daur ulang dan jati tua memiliki tekstur unik dan daya tahan yang luar biasa. Jejak sejarah dan cuaca membuat setiap karya menjadi lebih kokoh, indah, dan benar-benar unik."
+      "desc": "Papan jati tua menyimpan bekas pemakaian. Warna dan pola seratnya berbeda pada setiap papan."
     },
     "mission": {
-      "quote": "Misi kami adalah menjembatani <span class=\"font-semibold text-camel\">warisan</span> seni kriya kayu nusantara dengan gaya hidup sadar lingkungan yang <span class=\"font-semibold text-camel\">modern</span>. Kami menciptakan furnitur pusaka yang abadi lintas generasi, memastikan setiap potongan kayu senantiasa <span class=\"font-semibold text-camel\">menghormati bumi</span>."
+      "quote": "Kami memanfaatkan kembali jati tua. Papan dari rumah dan bangunan lama di Jawa kami jadikan meja, bufet, dan lemari untuk rumah atau usaha Anda."
     },
     "story": {
       "title": "*Kisah* Pandawa",
@@ -130,7 +130,7 @@
     "notice": {
       "engBadge": "LAYANAN KUSTOM TERSEDIA",
       "title": "Kami Spesialis Desain Sesuai Pesanan",
-      "desc1": "Katalog di bawah ini mewakili pilihan kurasi dari kemampuan dan kategori furnitur kami. Namun, hasrat sejati kami terletak pada pembuatan <strong>karya khusus sesuai pesanan</strong> yang disesuaikan secara khusus dengan visi, ruang, dan gaya hidup Anda.",
+      "desc1": "Katalog ini berisi contoh furnitur kami. Kami juga bisa membuat furnitur sesuai gambar dan ukuran Anda.",
       "desc2": "Kami mengundang Anda untuk <strong>mendiskusikan kebutuhan spesifik Anda bersama kami</strong> guna menciptakan karya yang benar-benar unik yang mencerminkan gaya pribadi Anda dan menghargai tradisi pengrajin kayu Indonesia.",
       "button": "Mulai Desain Khusus Anda"
     },
@@ -153,9 +153,9 @@
       "heartwoodA": "JATI EMAS GRADE A",
       "joineryMethod": "METODE SAMBUNGAN",
       "polishAgent": "FINISHING ALAMI",
-      "organicBeeswax": "LILIN LEBAH ALAMI",
       "customOrderSpec": "PESANAN KUSTOM →",
-      "joineryType": "Purus & Lubang"
+      "joineryType": "Purus & Lubang",
+      "finishType": "Minyak alami"
     },
     "card": {
       "badge": "Karya Pandawa",
@@ -181,7 +181,7 @@
       "desc": "Di Pandawa Furniture, kami tidak sekadar membuat furnitur; kami melestarikan sejarah dan alam melalui setiap karya yang kami ciptakan. Inilah alasan mengapa kami adalah mitra terpercaya untuk kebutuhan interior Anda:",
       "reason1": {
         "title": "Dua Dekade Keahlian",
-        "desc": "Dengan dua dekade pengalaman khusus, kami mengolah kayu jati reklamasi dan jati pilihan menjadi karya bernilai tinggi."
+        "desc": "Keluarga kami sudah sekitar 20 tahun membuat furnitur jati."
       },
       "reason2": {
         "title": "Standar Kualitas Global",
@@ -193,7 +193,7 @@
       },
       "reason4": {
         "title": "Memberdayakan Pengrajin Lokal",
-        "desc": "Setiap karya dibuat dengan tangan oleh pengrajin lokal Kudus yang keterampilannya diwariskan lintas generasi dengan dedikasi penuh."
+        "desc": "Perajin setempat membuat setiap perabot dengan tangan. Mereka memotong sambungan, merakit bagian-bagiannya, lalu mengamplas kayu."
       }
     },
     "proof": {
@@ -215,7 +215,7 @@
       },
       "p3": {
         "name": "Wastafel Batu Air",
-        "desc": "Keanggunan ukiran tangan untuk tempat perlindungan Anda"
+        "desc": "Wastafel batu alam yang dipahat dengan tangan"
       },
       "p4": {
         "name": "Meja Kopi Minimalis",
@@ -223,38 +223,45 @@
       },
       "p5": {
         "name": "Dressoir Vintage",
-        "desc": "Solusi elegan untuk hunian tertata"
+        "desc": "Bufet untuk menyimpan peralatan makan dan taplak meja"
       },
       "p6": {
         "name": "Lemari Pakaian Kamar Tidur",
-        "desc": "Beristirahat dalam keanggunan yang berkelanjutan"
+        "desc": "Lemari pakaian sesuai ukuran kamar tidur Anda"
       }
+    },
+    "descriptions": {
+      "chr-03": "Bangku bundar dari jati solid dengan kaki bubut.",
+      "snk-01": "Wastafel oval yang dipahat dengan tangan dari satu batu kali.",
+      "snk-02": "Wastafel meja yang dipahat dari granit alam.",
+      "snk-03": "Wastafel batu alam yang dipahat dengan tangan.",
+      "snk-05": "Wastafel batu kali berwarna krem hangat."
     }
   },
   "production": {
     "hero": {
       "title": "Produksi & Pengiriman",
-      "desc": "Dari kayu jati reklamasi hingga ke hunian Anda. Perjalanan transparan dari keahlian tangan, keberlanjutan, dan perhatian mutu."
+      "desc": "Kami membuat furnitur sesuai gambar Anda. Proses finishing, pengemasan, dan pemuatan ke kontainer dilakukan di Kudus."
     },
     "process": {
       "title": "*Proses* Transparan Kami",
-      "desc": "Kami percaya pada transparansi penuh. Berikut ini adalah persis bagaimana furnitur Anda dibuat dari kayu daur ulang menjadi mahakarya yang telah selesai.",
+      "desc": "Lihat bagaimana papan jati dari rumah lama di Jawa menjadi furnitur yang siap dikirim.",
       "steps": {
         "s1": {
           "title": "Sumber Jati Daur Ulang",
-          "desc": "Kami secara hati-hati mencari kayu jati yang direklamasi dari bangunan lama, jembatan, dan struktur di seluruh Indonesia. Setiap potongan kayu diperiksa kualitas dan karakternya, memastikan standar mutu tinggi sambil menghormati jejak sejarahnya."
+          "desc": "Kami memilah papan jati dari rumah dan bangunan lama di Jawa dan memilih papan yang masih bisa dipakai."
         },
         "s2": {
           "title": "Pengerjaan Pengrajin",
-          "desc": "Pengrajin terampil kami menggunakan teknik tradisional yang diwariskan dari generasi ke generasi. Setiap sambungan, kurva, dan permukaan dibentuk dengan cermat dengan tangan, menghidupkan desain abadi sambil melestarikan keahlian yang telah lama ada."
+          "desc": "Perajin setempat membuat sambungan, merakit rangka, dan mengamplas setiap permukaan dengan tangan."
         },
         "s3": {
           "title": "Pengemasan Berkualitas",
-          "desc": "Setiap karya dilindungi dengan standar pengemasan ekspor berlapis, dilengkapi bantalan busa tebal, pelindung sudut khusus, dan peti kayu kokoh untuk menjamin furnitur tiba dalam kondisi sempurna."
+          "desc": "Kami membungkus setiap perabot di gudang kami di Kudus sebelum memuatnya ke dalam kontainer."
         },
         "s4": {
           "title": "Pengiriman Global",
-          "desc": "Kami mengirimkan produk kami ke seluruh dunia dengan penyedia logistik terpercaya untuk memastikan furnitur Anda tiba dengan aman. Kami telah melakukan pengiriman ke Amerika Serikat, Spanyol, Inggris, Belgia, Belanda, Taiwan, India, dan UEA. Setiap karya dikemas secara aman dengan peti kayu pelindung dan pelacakan lengkap."
+          "desc": "Kami pernah mengirim ke Amerika Serikat, Spanyol, Inggris, Belgia, Belanda, Taiwan, Mauritius, dan India."
         }
       }
     },
@@ -268,7 +275,7 @@
     },
     "shipping": {
       "title": "*Pengiriman* Global",
-      "desc": "Kami melayani pengiriman ke seluruh dunia, memastikan furnitur Anda tiba dalam kondisi sempurna."
+      "desc": "Beri tahu kami tujuan pengiriman agar kita bisa membahas pengangkutannya."
     },
     "ordering": {
       "title": "*Proses* Pemesanan",
@@ -283,11 +290,11 @@
       },
       "s3": {
         "title": "Produksi",
-        "desc": "Pengrajin terampil kami menggunakan teknik tradisional yang diwariskan dari generasi ke generasi. Setiap sambungan, kurva, dan permukaan dibentuk dengan cermat dengan tangan, menghidupkan desain abadi sambil melestarikan keahlian yang telah lama ada."
+        "desc": "Kami mengirim foto selama proses pembuatan. Anda bisa meminta foto sebelum tahap finishing."
       },
       "s4": {
         "title": "Pengiriman",
-        "desc": "Setiap karya dilindungi dengan standar pengemasan ekspor berlapis, dilengkapi bantalan busa tebal, pelindung sudut khusus, dan peti kayu kokoh untuk menjamin furnitur tiba dalam kondisi sempurna."
+        "desc": "Setelah pembayaran lunas, kami memuat furnitur yang sudah dikemas ke dalam kontainer di Kudus dan mengirim pesanan Anda."
       }
     }
   },
@@ -314,8 +321,8 @@
       "email": "Email"
     },
     "cta": {
-      "title": "*Siap* Mewujudkan Karya Pusaka Anda?",
-      "desc": "Setiap karya menyimpan cerita berharga. Mari wujudkan visi Anda bersama presisi kriya kayu jati yang berkelanjutan.",
+      "title": "*Apa* yang ingin Anda buat?",
+      "desc": "Kirim foto atau gambar beserta ukuran yang Anda butuhkan.",
       "button": "Mulai Konsultasi Proyek"
     }
   },

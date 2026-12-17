@@ -32,10 +32,10 @@ function WorkshopHero() {
         </div>
         <div className="hero-timber relative">
           <div className="arch absolute inset-0">
-            <Photo name="hero-timber-stack" sizes="(min-width: 1280px) 466px, (min-width: 768px) 36vw, (min-width: 540px) 360px, 66vw" />
+            <Photo name="hero-timber-stack" sizes="(min-width: 1280px) 466px, (orientation: landscape) and (max-height: 540px) and (min-width: 560px) 25vw, (min-width: 768px) 36vw, (orientation: landscape) and (min-width: 560px) 35vw, (min-width: 514px) 360px, calc(83vw - 66px)" />
           </div>
           <div className="absolute bottom-[-4%] left-[-19%] w-[45%] aspect-[4/5] border-8 border-cream shadow-xl">
-            <Photo name="hero-logs" sizes="(min-width: 1280px) 194px, (min-width: 768px) 16vw, (min-width: 540px) 146px, 30vw" />
+            <Photo name="hero-logs" sizes="(min-width: 1280px) 194px, (orientation: landscape) and (max-height: 540px) and (min-width: 560px) 10vw, (min-width: 768px) calc(16vw - 16px), (orientation: landscape) and (min-width: 560px) 14vw, (min-width: 514px) 146px, calc(37vw - 46px)" />
           </div>
         </div>
       </div>

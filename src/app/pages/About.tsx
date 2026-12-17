@@ -1,4 +1,4 @@
-import { Photo } from '../components/WorkshopPhoto';
+import { Photo, AssetPhoto } from '../components/WorkshopPhoto';
 import { useTranslation } from 'react-i18next';
 import artisanImg from '../assets/d455cb17ae1190210b91ca432cd6a6d574f3963a.png';
 import { VisualShowcase } from '../components/VisualShowcase';
@@ -20,8 +20,8 @@ export function About() {
         <div className="absolute inset-0 overlay-forest" />
         <div className="relative max-w-6xl mx-auto px-10 lg:px-14 py-16 lg:py-24 grid md:grid-cols-2 gap-10 lg:gap-20 items-center">
           <figure className="w-full max-w-md mx-auto">
-            <div className="arch aspect-[4/5]">
-              <img src={artisanImg} alt="Mr. Alex, owner of Pandawa Furniture" className="w-full h-full object-cover" />
+            <div className="arch relative aspect-[4/5]">
+              <AssetPhoto src={artisanImg} eager sizes="(min-width: 1120px) 448px, (min-width: 768px) calc(50vw - 60px), (min-width: 528px) 448px, calc(100vw - 80px)" alt="Mr. Alex, owner of Pandawa Furniture" className="w-full h-full object-cover" />
             </div>
             <figcaption className="eyebrow text-center mt-5">{t('about.story.owner')}</figcaption>
           </figure>
@@ -46,8 +46,8 @@ export function About() {
             <p className="eyebrow text-espresso">{t('about.stats.experience')}</p>
           </Reveal>
           <Reveal delay={120} className="py-6">
-            <p className="text-[56px] md:text-[64px] font-light leading-none text-espresso mb-4">90%</p>
-            <p className="eyebrow text-espresso">{t('about.stats.wood')}</p>
+            <p className="text-[56px] md:text-[64px] font-light leading-none text-espresso mb-4">8</p>
+            <p className="eyebrow text-espresso">{t('about.stats.countries')}</p>
           </Reveal>
         </div>
       </section>
@@ -89,8 +89,9 @@ export function About() {
           <span className="gold-rule mx-auto mb-10" aria-hidden="true" />
           <p
             className="text-[24px] sm:text-[30px] md:text-[36px] font-light leading-[1.4]"
-            dangerouslySetInnerHTML={{ __html: t('about.mission.quote') }}
-          />
+          >
+            {t('about.mission.quote')}
+          </p>
         </Reveal>
       </section>
     </div>

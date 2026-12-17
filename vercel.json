@@ -4,10 +4,11 @@
   "outputDirectory": "dist",
   "rewrites": [
     { "source": "/", "destination": "/index.html" },
-    { "source": "/privacy", "destination": "/privacy/index.html" },
-    {
-      "source": "/(.*)",
-      "destination": "/app.html"
-    }
+    { "source": "/about", "destination": "/about/index.html" },
+    { "source": "/products", "destination": "/products/index.html" },
+    { "source": "/products/:id", "destination": "/products/:id/index.html" },
+    { "source": "/production", "destination": "/production/index.html" },
+    { "source": "/contact", "destination": "/contact/index.html" },
+    { "source": "/privacy", "destination": "/privacy/index.html" }
   ]
 }

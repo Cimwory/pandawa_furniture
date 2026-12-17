@@ -145,7 +145,7 @@ export const DocsNavSidebar: React.FC<DocsNavSidebarProps> = ({
               <div className="flex items-center justify-between py-1.5 px-2.5 rounded-lg bg-brand-cream/80 border border-brand-dark-earth/8">
                 <span className="text-brand-dark-earth/75 font-medium">{t('products.sidebar.polishAgent')}</span>
                 <span className="font-bold text-sky-900 bg-sky-100/70 border border-sky-300/40 px-2 py-0.5 rounded text-[10px]">
-                  {t('products.sidebar.organicBeeswax')}
+                  {t('products.sidebar.finishType')}
                 </span>
               </div>
             </div>

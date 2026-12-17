@@ -1,4 +1,4 @@
-import { ImageWithFallback } from '../components/figma/ImageWithFallback';
+import { AssetPhoto } from '../components/WorkshopPhoto';
 import { useTranslation } from 'react-i18next';
 import productionHeroImg from '../assets/production-hero.jpeg';
 import image_08deb210930238d0b61573463464031a301d6be3 from '../assets/08deb210930238d0b61573463464031a301d6be3.png';
@@ -48,7 +48,7 @@ export function Production() {
     <div>
       {/* Hero */}
       <section className="frame-inset relative w-full min-h-[min(78vh,760px)] flex items-center justify-center overflow-hidden text-cream">
-        <ImageWithFallback src={productionHeroImg} alt="" className="absolute inset-0 w-full h-full object-cover" />
+        <AssetPhoto src={productionHeroImg} alt="" sizes="100vw" eager />
         <div className="absolute inset-0 overlay-espresso" />
         <Reveal className="relative z-10 text-center px-10 py-24 max-w-4xl mx-auto">
           <h1 className="text-[clamp(44px,6vw,80px)] leading-[1.04] tracking-[-0.02em]">
@@ -76,6 +76,7 @@ export function Production() {
                 <h3 className="text-[22px] text-espresso mb-3">
                   <SplitTitle text={step.title} />
                 </h3>
+                <span className="gold-rule mb-4" aria-hidden="true" />
                 <p className="text-muted text-[15px]">{step.desc}</p>
               </Reveal>
             ))}
@@ -102,10 +103,11 @@ export function Production() {
             </ul>
           </Reveal>
           <Reveal delay={120} className="order-1 md:order-2">
-            <div className="overflow-hidden aspect-[4/5] max-w-md mx-auto bg-cream">
-              <ImageWithFallback
+            <div className="relative overflow-hidden aspect-[4/5] max-w-md mx-auto bg-cream">
+              <AssetPhoto
                 src={image_08deb210930238d0b61573463464031a301d6be3}
                 alt="Artisan Craftsmanship Detail"
+                sizes="(min-width: 1072px) 448px, (min-width: 768px) calc(50vw - 52px), (min-width: 496px) 448px, calc(100vw - 48px)"
                 className="w-full h-full object-cover"
               />
             </div>
@@ -117,8 +119,8 @@ export function Production() {
       <section className="bg-cream py-section-gap-mobile md:py-section-gap-desktop">
         <div className="max-w-7xl mx-auto px-6 lg:px-10 grid grid-cols-1 md:grid-cols-4 gap-4 md:gap-6 md:auto-rows-[300px]">
           {gallery.map((g, i) => (
-            <Reveal key={g.alt} delay={i * 90} className={g.cls}>
-              <ImageWithFallback src={g.src} alt={g.alt} className="w-full h-[300px] md:h-full object-cover" />
+            <Reveal key={g.alt} delay={i * 90} className={`relative h-[300px] md:h-full ${g.cls}`}>
+              <AssetPhoto src={g.src} alt={g.alt} sizes={i === 0 || i === 3 ? "(min-width: 1280px) 588px, (min-width: 768px) calc(50vw - 36px), calc(100vw - 48px)" : "(min-width: 1280px) 282px, (min-width: 768px) calc(25vw - 30px), calc(100vw - 48px)"} />
             </Reveal>
           ))}
         </div>
@@ -135,8 +137,8 @@ export function Production() {
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
             {shippingImages.map((img, i) => (
               <Reveal key={img.alt} delay={i * 90}>
-                <div className="aspect-square overflow-hidden">
-                  <ImageWithFallback src={img.src} alt={img.alt} className="w-full h-full object-cover" />
+                <div className="relative aspect-square overflow-hidden">
+                  <AssetPhoto src={img.src} alt={img.alt} sizes="(min-width: 1280px) 282px, (min-width: 1024px) calc(25vw - 38px), calc(50vw - 32px)" className="w-full h-full object-cover" />
                 </div>
               </Reveal>
             ))}
@@ -165,6 +167,7 @@ export function Production() {
                 <h3 className="text-[22px] mb-3">
                   <SplitTitle text={step.title} />
                 </h3>
+                <span className="gold-rule mx-auto lg:mx-0 mb-4" aria-hidden="true" />
                 <p className="text-cream/80 text-[15px]">{step.desc}</p>
               </Reveal>
             ))}

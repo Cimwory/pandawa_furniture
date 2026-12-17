@@ -1,3 +1,4 @@
+import { AssetPhoto } from '../components/WorkshopPhoto';
 import { whatsappLink } from '../whatsapp';
 import { useEffect } from 'react';
 import { useParams, Link } from 'react-router';
@@ -8,16 +9,16 @@ import { SplitTitle } from '../components/catalogue';
 
 export function ProductDetail() {
   const { id } = useParams<{ id: string }>();
-  const { i18n } = useTranslation();
+  const { t, i18n } = useTranslation();
   const isId = (i18n.resolvedLanguage || i18n.language)?.startsWith('id');
   const product = PRODUCTS.find((p) => p.id === id);
 
   useEffect(() => {
     const previousTitle = document.title;
     if (product) {
-      document.title = `${product.name} | Pandawa Furniture`;
+      document.title = `${product.name}, Pandawa Furniture`;
     } else {
-      document.title = 'Product Not Found | Pandawa Furniture';
+      document.title = 'Product Not Found, Pandawa Furniture';
     }
     return () => { document.title = previousTitle; };
   }, [product]);
@@ -71,11 +72,7 @@ export function ProductDetail() {
       label: isId ? 'Dimensi (P×L×T)' : 'Dimensions (W×D×H)',
       value: product.dimensions || (isId ? 'Sesuai permintaan' : 'On request'),
     },
-    {
-      label: isId ? 'Finishing' : 'Finish',
-      value: product.finish || (isId ? 'Sesuai permintaan' : 'On request'),
-    },
-];
+  ];
 
   return (
     <div className="min-h-screen bg-cream">
@@ -110,7 +107,7 @@ export function ProductDetail() {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-12 lg:gap-20 items-start">
           {/* Image */}
           <div className="relative aspect-[4/5] bg-cream flex items-center justify-center p-8 border border-camel/40">
-            <img src={product.image} alt={product.name} className="w-full h-full object-contain mix-blend-multiply" />
+            <AssetPhoto src={product.image} alt={product.name} eager sizes="(min-width: 1152px) 496px, (min-width: 1024px) calc(50vw - 80px), (min-width: 768px) calc(50vw - 48px), calc(100vw - 48px)" className="object-contain p-8 mix-blend-multiply" />
             {product.badge && (
               <span className="absolute bottom-4 left-1/2 -translate-x-1/2 eyebrow !text-[10px] bg-cream text-espresso px-2 py-1">
                 {product.badge}
@@ -135,14 +132,7 @@ export function ProductDetail() {
             </dl>
 
             <p className="text-espresso/90 mb-10">
-              {product.description ||
-                (isSink
-                  ? isId
-                    ? 'Wastafel batu sungai alami dipahat dengan tangan dari batuan utuh.'
-                    : 'Natural river stone vessel basin hand-carved from solid boulder.'
-                  : isId
-                  ? 'Kriya kayu jati solid dibuat di Kudus, Jawa Tengah dengan sambungan purus & pasak tradisional serta finishing ramah lingkungan.'
-                  : 'Solid teak woodcraft handcrafted in Kudus, Central Java with traditional mortise and tenon joinery and botanical oil finish.')}
+              {t(`products.descriptions.${product.id}`, { defaultValue: product.description ?? '' })}
             </p>
 
             <div className="flex flex-col sm:flex-row gap-4">

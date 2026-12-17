@@ -26,6 +26,7 @@
 
 .drift-wall__plane {
   position: absolute;
+  transform: translate(-50%, -50%);
   top: 50%;
   left: 50%;
   display: flex;
@@ -120,6 +121,12 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .drift-wall__plane { transform: translate(-50%, -50%) !important; }
+  .drift-wall__track,
+  .drift-wall__tile .drift-wall__inner {
+    transform: none !important;
+  }
+  .drift-wall__tile * { transition: none !important; }
   .drift-wall__plane,
   .drift-wall__track {
     will-change: auto;

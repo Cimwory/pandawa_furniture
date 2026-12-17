@@ -5,6 +5,7 @@ import { ChevronDown, MessageCircle } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { PRODUCTS, CATEGORIES } from '../data/products';
 import { SplitTitle } from '../components/catalogue';
+import { Photo, AssetPhoto } from '../components/WorkshopPhoto';
 
 const PRODUCTS_PER_PAGE = 12;
 type SortOption = 'newest' | 'name-az';
@@ -18,7 +19,8 @@ export function Products() {
   // Normalize 'dressoir' param to 'sideboard' internally
   const categoryParam = rawCategoryParam === 'dressoir' ? 'sideboard' : rawCategoryParam;
 
-  const [activeCategory, setActiveCategory] = useState<string>(categoryParam);
+  // The static catalogue starts with all products. Apply URL filters after hydration.
+  const [activeCategory, setActiveCategory] = useState('all');
   const [sortBy, setSortBy] = useState<SortOption>('newest');
   const [currentPage, setCurrentPage] = useState(1);
   const [mobileDrawerOpen, setMobileDrawerOpen] = useState(false);
@@ -112,9 +114,11 @@ export function Products() {
   return (
     <div className="min-h-screen bg-cream">
       {/* Page header */}
-      <header className="border-b border-camel/40">
-        <div className="max-w-7xl mx-auto px-6 lg:px-10 pt-14 pb-12 md:pt-20 md:pb-16 text-center">
-          <h1 className="text-[40px] md:text-[56px] leading-[1.05] text-espresso">
+      <header className="frame-inset bg-forest text-cream">
+        <Photo name="process-warehouse" sizes="100vw" eager />
+        <div className="absolute inset-0 overlay-forest" />
+        <div className="relative max-w-7xl mx-auto px-10 pt-14 pb-12 md:pt-20 md:pb-16 text-center">
+          <h1 className="text-[40px] md:text-[56px] leading-[1.05]">
             <SplitTitle text={activeTitle} />
           </h1>
           <span className="gold-rule mx-auto mt-6" aria-hidden="true" />
@@ -185,10 +189,10 @@ export function Products() {
                 {paginatedProducts.map((product) => (
                   <Link key={product.id} to={`/products/${product.id}`} className="group block">
                     <div className="relative aspect-[4/5] w-full bg-cream border border-espresso/10 overflow-hidden mb-5 flex items-center justify-center">
-                      <img
+                      <AssetPhoto
                         src={product.image}
                         alt={product.name}
-                        loading="lazy"
+                        sizes="(min-width: 1280px) 269px, (min-width: 1024px) calc(26vw - 64px), (min-width: 768px) calc(50vw - 44px), calc(50vw - 34px)"
                         className="w-full h-full object-contain object-center p-4 mix-blend-multiply transition-transform duration-500 ease-out group-hover:scale-[1.03]"
                       />
                       {product.badge && (

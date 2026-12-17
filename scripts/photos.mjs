@@ -15,7 +15,8 @@ for (const file of await readdir(source)) {
   const hero = file === 'hero-workshop.jpg';
   const photo = sharp(input).rotate();
   await Promise.all([...widths.imageSizes, ...widths.deviceSizes].map(async width => {
-    const dest = join(output, file.replace(/\.jpg$/, `-${width}.${hero ? 'avif' : 'webp'}`));
+    const avif = file.startsWith('hero-') || file === 'oldwood-pile.jpg' || file === 'process-warehouse.jpg';
+    const dest = join(output, file.replace(/\.jpg$/, `-${width}.${avif ? 'avif' : 'webp'}`));
     if (hero && width <= 768) {
       // Remove unused roof and floor on narrow screens, preserving the 45% focal point.
       const mobile = join(output, `hero-mobile-${width}.avif`);
@@ -28,6 +29,6 @@ for (const file of await readdir(source)) {
     }
     if ((await stat(dest).catch(() => null))?.mtimeMs >= mtimeMs) return;
     const resized = photo.clone().resize({ width, withoutEnlargement: true });
-    await (hero ? resized.avif({ quality: 43 }) : resized.webp({ quality: 76 })).toFile(dest);
+    await (avif ? resized.avif({ quality: 43 }) : resized.webp({ quality: 76 })).toFile(dest);
   }));
 }

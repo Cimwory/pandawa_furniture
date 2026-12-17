@@ -2,8 +2,18 @@ import { renderToString } from 'react-dom/server';
 import { StaticRouter, useRoutes } from 'react-router';
 import './i18n/config';
 import { routes } from './app/routes';
+import { PRODUCTS } from './app/data/products';
 import { mobileHero } from './app/mobileHero';
 import { homeMeta, privacyMeta } from './app/metadata';
+
+export const staticPaths = [
+  ...routes[0].children!.flatMap(route => {
+    if (route.index) return ['/'];
+    if (route.path === 'products/:id') return PRODUCTS.map(product => '/products/' + product.id);
+    return route.path && route.path !== '*' ? ['/' + route.path] : [];
+  }),
+  '/404',
+];
 
 function Pages() {
   return useRoutes(routes);
@@ -16,7 +26,7 @@ export function render(path: string, template: string) {
     .replace(/<title>.*?<\/title>/, `<title>${meta.title}</title>`)
     .replace(/<meta name="description"[^>]*>/, `<meta name="description" content="${meta.description}" />`)
     .replace('<div id="root"></div>', () => `<div id="root" data-page="${path}">${content}</div>`);
-  if (path === '/privacy') return html;
+  if (path !== '/') return html;
   // Use exactly the candidates rendered by next/image to avoid duplicate downloads.
   const hero = content.match(/<img\b[^>]*fetchpriority="high"[^>]*>/i)?.[0];
   const sizes = hero?.match(/ sizes="([^"]+)"/i)?.[1];

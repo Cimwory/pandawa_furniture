@@ -88,12 +88,12 @@
   },
   "about": {
     "stats": {
-      "experience": "20+ Years of Craftsmanship",
-      "wood": "90% Export",
+      "experience": "Years making furniture",
       "shipped": "Handcrafted Pieces Delivered",
       "artisans": "Master Artisans in Kudus",
-      "furniture": "Heirloom Grade Craftsmanship",
-      "eyebrow": "At a Glance"
+      "furniture": "Handmade teak furniture",
+      "eyebrow": "At a Glance",
+      "countries": "Countries shipped to"
     },
     "foundation": {
       "title": "*Our* Foundation",
@@ -105,14 +105,14 @@
     },
     "pillar2": {
       "title": "Reclaimed & Selected Teak",
-      "desc": "We are committed to sustainability by using reclaimed and premium selected teak wood, protecting Indonesia's forests and honoring responsible, enduring woodcraft."
+      "desc": "We use selected teak and boards recovered from old houses and buildings in Java."
     },
     "pillar3": {
       "title": "The Beauty of Aged Teak",
-      "desc": "Aged recycled teak possesses unique textures and exceptional durability. The marks of history and weather make every piece stronger, more beautiful, and truly one-of-a-kind."
+      "desc": "Old teak boards carry marks from years of use. The colour and grain vary from one board to the next."
     },
     "mission": {
-      "quote": "Our mission is to bridge the gap between ancient Indonesian woodworking <span class=\"font-semibold text-camel\">heritage</span> and <span class=\"font-semibold text-camel\">modern</span>, conscious living. We craft heirloom pieces not just for today, but for generations, ensuring every cut <span class=\"font-semibold text-camel\">respects the earth</span>."
+      "quote": "We give old teak a new use. Boards from houses and buildings in Java become tables, sideboards and cabinets for your home or business."
     },
     "story": {
       "title": "*Pandawa* Story",
@@ -130,7 +130,7 @@
     "notice": {
       "engBadge": "BESPOKE ENGINEERING AVAILABLE",
       "title": "We Specialize in Bespoke & Custom Designs",
-      "desc1": "The catalog below represents a curated selection of our capabilities and furniture categories. However, our true passion lies in creating <strong>custom, made-to-order pieces</strong> tailored specifically to your vision, space, and lifestyle.",
+      "desc1": "The catalogue shows examples of our work. We can also make furniture to your drawing and measurements.",
       "desc2": "We invite you to <strong>discuss your specific needs with us</strong> to create a truly unique piece that reflects your personal style and honors the artisan tradition of Indonesian woodworking.",
       "button": "Start Your Custom Design"
     },
@@ -153,9 +153,9 @@
       "heartwoodA": "HEARTWOOD A",
       "joineryMethod": "JOINERY METHOD",
       "polishAgent": "POLISH AGENT",
-      "organicBeeswax": "ORGANIC BEESWAX",
       "customOrderSpec": "CUSTOM ORDER SPEC →",
-      "joineryType": "Mortise & Tenon"
+      "joineryType": "Mortise & Tenon",
+      "finishType": "Natural oils"
     },
     "card": {
       "badge": "Pandawa Craft",
@@ -181,7 +181,7 @@
       "desc": "At Pandawa Furniture, we don't just build furniture; we preserve history and nature through every piece we create. Here is why we are the trusted partner for your interior needs:",
       "reason1": {
         "title": "Two Decades of Mastery",
-        "desc": "With two decades of dedicated experience, we transform reclaimed timber and selected teak into enduring heirlooms."
+        "desc": "Our family has made teak furniture for about 20 years."
       },
       "reason2": {
         "title": "Global Quality Standards",
@@ -193,7 +193,7 @@
       },
       "reason4": {
         "title": "Empowering Local Artisans",
-        "desc": "Every piece is handcrafted by local Indonesian artisans whose skills have been passed down through generations. Their unparalleled expertise ensures that every joint, texture, and finish is crafted with pride."
+        "desc": "Local craftsmen make each piece by hand. They cut the joints, fit the parts together and sand the wood."
       }
     },
     "proof": {
@@ -215,7 +215,7 @@
       },
       "p3": {
         "name": "Water Sink Stone",
-        "desc": "Hand-carved elegance for your sanctuary"
+        "desc": "A natural stone sink carved by hand"
       },
       "p4": {
         "name": "Coffee Table Minimalist",
@@ -223,38 +223,45 @@
       },
       "p5": {
         "name": "Vintage Sideboard",
-        "desc": "Elegant solutions for organized living"
+        "desc": "A sideboard for storing dishes and table linen"
       },
       "p6": {
         "name": "Bedroom Wardrobe",
-        "desc": "Rest in sustainable elegance"
+        "desc": "A wardrobe made to fit your bedroom"
       }
+    },
+    "descriptions": {
+      "chr-03": "Round solid teak stool with turned legs.",
+      "snk-01": "Oval washbasin carved by hand from a single river stone.",
+      "snk-02": "Vessel washbasin carved from natural granite.",
+      "snk-03": "Hand-carved natural stone washbasin.",
+      "snk-05": "River stone washbasin in warm cream tones."
     }
   },
   "production": {
     "hero": {
       "title": "Production & Shipping",
-      "desc": "From reclaimed wood to your home. A transparent journey of craftsmanship, sustainability and care."
+      "desc": "We make furniture to your drawings, then finish, pack and load it in Kudus."
     },
     "process": {
       "title": "*Our* Transparent Process",
-      "desc": "We believe in complete transparency. Here's exactly how your furniture goes from reclaimed wood to a finished masterpiece.",
+      "desc": "Follow the teak from an old house in Java to a packed shipping container.",
       "steps": {
         "s1": {
           "title": "Sourcing Recycled Teak",
-          "desc": "We carefully source reclaimed teak from old buildings, bridges, and structures across Indonesia. Each piece of wood is inspected for structural integrity and grain character, honoring its rich history."
+          "desc": "We sort teak boards from old houses and buildings in Java and select the ones we can use."
         },
         "s2": {
           "title": "Artisan Crafting",
-          "desc": "Our skilled artisans use traditional techniques passed down through generations. Each joint, curve, and surface is carefully shaped by hand, bringing timeless designs to life while preserving time-honored craftsmanship."
+          "desc": "Local craftsmen cut the joints, assemble the frames and sand each surface by hand."
         },
         "s3": {
           "title": "Quality Packing",
-          "desc": "Each piece is safeguarded with export-grade protective packaging, featuring multi-layer foam wrapping, reinforced corner guards, and custom wooden crating to ensure pristine arrival across any journey."
+          "desc": "We wrap each piece in our warehouse in Kudus before loading it into the container."
         },
         "s4": {
           "title": "Global Shipping",
-          "desc": "We deliver our products across the world with trusted logistic providers to ensure your furniture arrives safely, no matter where you are. We have shipped to the U.S., Spain, the U.K., Belgium, the Netherlands, Taiwan, India and the UAE. Each piece is carefully crated with protective materials and full tracking is provided."
+          "desc": "We have shipped to the U.S., Spain, the U.K., Belgium, the Netherlands, Taiwan, Mauritius and India."
         }
       }
     },
@@ -268,7 +275,7 @@
     },
     "shipping": {
       "title": "*Global* Shipping",
-      "desc": "We ship worldwide, ensuring your furniture arrives in pristine condition."
+      "desc": "Tell us where you need the furniture delivered so we can discuss shipping."
     },
     "ordering": {
       "title": "*Ordering* Process",
@@ -283,11 +290,11 @@
       },
       "s3": {
         "title": "Production",
-        "desc": "Our skilled artisans use traditional techniques passed down through generations. Each joint, curve, and surface is carefully shaped by hand, bringing timeless designs to life while preserving time-honored craftsmanship."
+        "desc": "We send you photos while your furniture is being made. You can ask to see it before we apply the finish."
       },
       "s4": {
         "title": "Shipping",
-        "desc": "Each piece is safeguarded with export-grade protective packaging, featuring multi-layer foam wrapping, reinforced corner guards, and custom wooden crating to ensure pristine arrival across any journey."
+        "desc": "After you pay the balance, we load the packed furniture into a container in Kudus and ship your order."
       }
     }
   },
@@ -314,8 +321,8 @@
       "email": "Email"
     },
     "cta": {
-      "title": "*Ready* to craft your legacy?",
-      "desc": "Every piece tells a story. Let us help you tell yours with sustainable, handcrafted precision.",
+      "title": "*What* would you like us to make?",
+      "desc": "Send us a photo or drawing and the measurements you need.",
       "button": "Start a Project"
     }
   },
