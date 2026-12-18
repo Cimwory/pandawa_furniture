@@ -33,8 +33,7 @@ const photoLoader = ({ src, width }: ImageLoaderProps) => {
 // The second value is the focal point for object-fit: cover.
 const photos = {
   'hero-workshop': ['A man stands among reclaimed teak boards inside an old Javanese house being dismantled.', '0% 45%'],
-  'hero-logs': ['Logs stacked outdoors with their round cut ends facing the camera.', '50% 42%'],
-  'hero-timber-stack': ['Close view of the grain and saw marks on the ends of stacked timber boards.', '50% 50%'],
+  'hero-terrace': ['Two wooden armchairs with woven seats and backs beside a round table on a garden terrace.', '50% 50%'],
   'oldwood-pile': ['Old teak boards, some still painted green, lean against a brick wall.', '70% 65%'],
   'process-joinery': ['A mortise joint above a slatted panel on an unfinished teak cabinet.', '45% 50%'],
   'process-sanding': ['Tools on a workbench and sawdust on the floor in the sanding corner.', '50% 48%'],

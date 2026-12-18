@@ -64,10 +64,10 @@ export function Navigation() {
     <header className="site-header sticky top-0 z-50 w-full bg-cream text-espresso border-b border-camel/40">
       <div className="w-full max-w-7xl mx-auto px-3 sm:px-6 xl:px-10 flex items-center justify-between h-[72px] md:h-[84px]">
         {/* Wordmark */}
-        <Link to="/" className="flex flex-col leading-none" aria-label="Pandawa Furniture, Home">
+        <Link to="/" className="flex flex-col leading-none" aria-label="Home Pandawa, Home">
           <span className="text-[clamp(17px,5vw,22px)] md:text-[26px] tracking-[0.01em]">
-            <span className="font-bold">Pandawa</span>{' '}
-            <span className="font-light">Furniture</span>
+            <span className="font-bold">Home</span>{' '}
+            <span className="font-light">Pandawa</span>
           </span>
           <span className="eyebrow !text-[10px] mt-1.5">{t('nav.place')}</span>
         </Link>

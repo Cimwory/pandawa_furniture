@@ -21,7 +21,7 @@ export function About() {
         <div className="relative max-w-6xl mx-auto px-10 lg:px-14 py-16 lg:py-24 grid md:grid-cols-2 gap-10 lg:gap-20 items-center">
           <figure className="w-full max-w-md mx-auto">
             <div className="arch relative aspect-[4/5]">
-              <AssetPhoto src={artisanImg} eager sizes="(min-width: 1120px) 448px, (min-width: 768px) calc(50vw - 60px), (min-width: 528px) 448px, calc(100vw - 80px)" alt="Mr. Alex, owner of Pandawa Furniture" className="w-full h-full object-cover" />
+              <AssetPhoto src={artisanImg} eager sizes="(min-width: 1120px) 448px, (min-width: 768px) calc(50vw - 60px), (min-width: 528px) 448px, calc(100vw - 80px)" alt="Mr. Alex, owner of Home Pandawa" className="w-full h-full object-cover" />
             </div>
             <figcaption className="eyebrow text-center mt-5">{t('about.story.owner')}</figcaption>
           </figure>

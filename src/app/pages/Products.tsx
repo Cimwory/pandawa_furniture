@@ -262,7 +262,7 @@ export function Products() {
       <a
         {...whatsappLink}
         className="fixed bottom-6 right-6 z-40 w-14 h-14 rounded-[4px] bg-espresso text-cream border border-camel flex items-center justify-center hover:bg-forest transition-colors duration-200"
-        aria-label="Chat with Pandawa Furniture on WhatsApp"
+        aria-label="Chat with Home Pandawa on WhatsApp"
       >
         <MessageCircle size={24} strokeWidth={1.6} />
       </a>

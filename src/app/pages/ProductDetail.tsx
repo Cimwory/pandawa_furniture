@@ -1,6 +1,5 @@
 import { AssetPhoto } from '../components/WorkshopPhoto';
 import { whatsappLink } from '../whatsapp';
-import { useEffect } from 'react';
 import { useParams, Link } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import { PRODUCTS, CATEGORIES } from '../data/products';
@@ -12,16 +11,6 @@ export function ProductDetail() {
   const { t, i18n } = useTranslation();
   const isId = (i18n.resolvedLanguage || i18n.language)?.startsWith('id');
   const product = PRODUCTS.find((p) => p.id === id);
-
-  useEffect(() => {
-    const previousTitle = document.title;
-    if (product) {
-      document.title = `${product.name}, Pandawa Furniture`;
-    } else {
-      document.title = 'Product Not Found, Pandawa Furniture';
-    }
-    return () => { document.title = previousTitle; };
-  }, [product]);
 
   if (!product) {
     return (

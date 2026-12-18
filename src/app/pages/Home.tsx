@@ -1,7 +1,8 @@
 import { whatsappLink } from '../whatsapp';
 import './Home.css';
 import { useTranslation } from 'react-i18next';
-import { Photo, type PhotoName } from '../components/WorkshopPhoto';
+import sinkVanity from '../assets/2874e70677e9347f1c498bc483444526782683b2.png';
+import { AssetPhoto, Photo, type PhotoName } from '../components/WorkshopPhoto';
 import { VisualShowcase } from '../components/VisualShowcase';
 import { SectionHeader, SplitTitle } from '../components/catalogue';
 
@@ -32,10 +33,10 @@ function WorkshopHero() {
         </div>
         <div className="hero-timber relative">
           <div className="arch absolute inset-0">
-            <Photo name="hero-timber-stack" sizes="(min-width: 1280px) 466px, (orientation: landscape) and (max-height: 540px) and (min-width: 560px) 25vw, (min-width: 768px) 36vw, (orientation: landscape) and (min-width: 560px) 35vw, (min-width: 514px) 360px, calc(83vw - 66px)" />
+            <Photo name="hero-terrace" sizes="(min-width: 1280px) 466px, (orientation: landscape) and (max-height: 540px) and (min-width: 560px) 25vw, (min-width: 768px) 36vw, (orientation: landscape) and (min-width: 560px) 35vw, (min-width: 514px) 360px, calc(83vw - 66px)" />
           </div>
           <div className="absolute bottom-[-4%] left-[-19%] w-[45%] aspect-[4/5] border-8 border-cream shadow-xl">
-            <Photo name="hero-logs" sizes="(min-width: 1280px) 194px, (orientation: landscape) and (max-height: 540px) and (min-width: 560px) 10vw, (min-width: 768px) calc(16vw - 16px), (orientation: landscape) and (min-width: 560px) 14vw, (min-width: 514px) 146px, calc(37vw - 46px)" />
+            <AssetPhoto src={sinkVanity} alt="Round stone sink on a wooden vanity with slatted doors." eager sizes="(min-width: 1280px) 194px, (orientation: landscape) and (max-height: 540px) and (min-width: 560px) 10vw, (min-width: 768px) calc(16vw - 16px), (orientation: landscape) and (min-width: 560px) 14vw, (min-width: 514px) 146px, calc(37vw - 46px)" />
           </div>
         </div>
       </div>

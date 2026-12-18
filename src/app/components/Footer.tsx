@@ -12,7 +12,7 @@ export function Footer() {
         <div className="grid gap-8 lg:grid-cols-3 lg:gap-14 text-center lg:text-left">
           <div>
             <Link to="/" className="text-[26px] leading-none">
-              <span className="font-bold">Pandawa</span> <span className="font-light">Furniture</span>
+              <span className="font-bold">Home</span> <span className="font-light">Pandawa</span>
             </Link>
             <span className="gold-rule my-5 mx-auto lg:mx-0" aria-hidden="true" />
             <p>{t('footer.desc')}</p>

@@ -4,7 +4,7 @@ import './i18n/config';
 import { routes } from './app/routes';
 import { PRODUCTS } from './app/data/products';
 import { mobileHero } from './app/mobileHero';
-import { homeMeta, privacyMeta } from './app/metadata';
+import { pageMetadata } from './app/metadata';
 
 export const staticPaths = [
   ...routes[0].children!.flatMap(route => {
@@ -21,9 +21,9 @@ function Pages() {
 
 export function render(path: string, template: string) {
   const content = renderToString(<StaticRouter location={path}><Pages /></StaticRouter>);
-  const meta = path === '/' ? homeMeta : privacyMeta;
+  const meta = pageMetadata(path);
   const html = template
-    .replace(/<title>.*?<\/title>/, `<title>${meta.title}</title>`)
+    .replace(/<title>.*?<\/title>/, `<title>${meta.title.replaceAll('&', '&amp;').replaceAll('<', '&lt;')}</title>`)
     .replace(/<meta name="description"[^>]*>/, `<meta name="description" content="${meta.description}" />`)
     .replace('<div id="root"></div>', () => `<div id="root" data-page="${path}">${content}</div>`);
   if (path !== '/') return html;

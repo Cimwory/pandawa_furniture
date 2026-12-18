@@ -1,5 +1,5 @@
 import { whatsappLink } from '../whatsapp';
-import { homeMeta, privacyMeta } from '../metadata';
+import { pageMetadata } from '../metadata';
 import { useEffect } from 'react';
 import { savedLanguage } from '../../i18n/config';
 import { Outlet, useLocation } from 'react-router';
@@ -35,8 +35,8 @@ export function Root() {
     document.documentElement.lang = i18n.resolvedLanguage || 'en';
   }, [i18n.resolvedLanguage]);
   useEffect(() => {
-    const meta = pathname.replace(/\/$/, '') === '/privacy' ? privacyMeta : homeMeta;
-    if (!pathname.startsWith('/products/')) document.title = meta.title;
+    const meta = pageMetadata(pathname);
+    document.title = meta.title;
     const description = document.querySelector<HTMLMetaElement>('meta[name="description"]');
     if (description) description.content = meta.description;
   }, [pathname]);
